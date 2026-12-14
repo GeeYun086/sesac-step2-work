@@ -174,32 +174,198 @@ day08_hw_03_movie_vibe/
 
 ### 2단계 2026년 개봉 영화 수집
 - 에이전트 추천과 근거:
-- 내 의견:
-- 최종 결정과 이유:
+    확인한 응답과 작은 비교 결과를 바탕으로 추천합니다.
+
+    - **엔드포인트:** `GET /3/discover/movie`
+    - **파라미터:** `language=ko-KR`, `primary_release_date.gte=2026-01-01`, `primary_release_date.lte=2026-12-31`, `page=1`과 `page=2`. 공식 문서에서 날짜 필터와 페이지를 지원하고, 정렬 기본값은 `popularity.desc`입니다. [TMDB Discover Movie 문서](https://developer.themoviedb.org/reference/discover-movie)
+    - **호출 횟수:** 페이지당 최대 20편이 응답했고, 1·2페이지를 각각 한 번씩 조회했습니다. 샘플에서 줄거리가 있고 제목에 한글이 포함된 영화는 1페이지 16편, 2페이지 18편으로 **총 34편**이었습니다.
+    - **빈 줄거리 처리:** `overview`가 비어 있으면 제외하는 방법을 추천합니다. 샘플에서는 1페이지에 3편, 2페이지에 2편이 비어 있었습니다. 빈 줄거리를 채워 넣으면 확인되지 않은 내용을 추천 근거로 쓰게 될 수 있습니다.
+    - **제목 처리:** `language=ko-KR`을 요청해도 일부 제목은 원어로 반환됐습니다. 샘플에서 확인한 것처럼 제목에 한글이 없으면 제외하고, 30편에 못 미칠 때 다음 페이지를 읽는 방식이 안전합니다. 단, 한글이 없는 제목이 모두 번역되지 않은 제목이라고 단정할 수는 없습니다.
+    - **날짜 확인:** 최종 저장 전 `release_date`의 연도가 모두 2026인지 확인합니다. 첫 페이지에는 `2026-12-15` 예정작도 있어, 이 필터는 2026년 전체 개봉일을 대상으로 합니다.
+
+    **추천 방법은 같은 조건으로 1·2페이지를 가져와서, 개봉 연도가 2026이고 줄거리가 있으며 제목에 한글이 있는 영화만 저장하는 것**입니다. 현재 샘플 기준으로 두 번 호출하면 34편을 얻을 수 있습니다.
+
+    이 방법으로 정할까요? 또는 제목에 한글이 없는 항목도 포함하고 싶은지 의견을 알려 주세요.
+- 내 의견: 같은 조건 1-2페이지 가져와서 2026 개봉 및 줄거리/제목 한글인 영화만 저장
+- 최종 결정과 이유: 효율적인 방식이며 결과값 수치도 적당하고 비교 후에 추천된 방식이기 때문
 
 ### 3단계 영화 Document 만들기
 - 에이전트 추천과 근거:
-- 내 의견:
-- 최종 결정과 이유:
-- 임베딩할 글과 비교 실험 결과:
+    모은 영화 35편에서 `genre_ids`는 정수 목록, `release_date`는 `YYYY-MM-DD` 문자열, `vote_average`는 숫자로 들어 있습니다. 조건 검색과 결과 표시를 고려해 다음 구성을 추천합니다.
+
+    | metadata 필드 | 값 종류 | 용도 |
+    |---|---|---|
+    | `movie_id` | 정수 | TMDB 영화 식별 |
+    | `title` | 문자열 | 검색 결과 제목 표시 |
+    | `release_date` | 문자열 | 개봉일 표시 |
+    | `release_month` | 정수 `1`~`12` | 개봉 월 조건 검색 |
+    | `genre_ids` | 정수 목록 | 장르 조건 검색 |
+    | `vote_average` | 실수 | 평점 범위 조건 검색 |
+
+    `overview`는 이미 임베딩할 글에 들어가므로 metadata에서는 빼는 편이 간결합니다. 장르는 이름을 문자열 하나로 합치는 것보다 ID 목록으로 보관하는 편이 명확합니다. 장르 이름은 기존 `outputs/genres.json`으로 ID와 연결하면 됩니다.
+
+    다만 장르 목록처럼 **여러 값을 담는 metadata**를 어떤 필터 방식으로 저장할 수 있는지는 고른 벡터 DB에 따라 다릅니다. 현재는 DB가 선택되지 않았으므로 위 목록은 데이터 구조 추천이고, 실제 저장 형식과 필터 연산자는 4단계에서 선택한 DB 문서로 확인해야 합니다.
+
+    이 metadata 구성으로 정할까요?
+- 내 의견: 추천된 구성으로 하기로함
+- 최종 결정과 이유:중복되는 값 없이 최소한의 필드로 잘 구성되어있기 때문
+- 임베딩할 글과 비교 실험 결과: 제목+줄거리 함께 임베딩,
+    ## 비교실험 결과
+    저장된 영화 파일에서 **앞의 10편**을 뽑아 두 방식으로 비교했습니다. 줄거리만 사용한 방식과 `제목: … / 줄거리: …` 형식을 각각 `solar-embedding-2`로 임베딩하고, 같은 질문 임베딩과의 코사인 유사도로 상위 3편을 정렬했습니다. Upstage는 문서용 passage와 질문용 query 모델을 구분하며, `UpstageEmbeddings`가 메서드에 맞춰 사용합니다. [Upstage Embeddings 문서](https://console.upstage.ai/docs/capabilities/embed), [LangChain Upstage 구현](https://github.com/langchain-ai/langchain-upstage/blob/main/libs/upstage/langchain_upstage/embeddings.py)
+
+    선택된 10편은 어벤져스: 둠스데이, 클레이페이스, 오디세이, 스파이더맨: 브랜드 뉴 데이, 헝거게임 50번째 추첨의 날, 배드 데이, 듄: 파트 3, 은행 털이 가이드, 와일드우드, 가방을 든 남자입니다.
+
+    | 질문 | 순위 | 줄거리만 | 제목 + 줄거리 |
+    |---|---:|---|---|
+    | 우주를 배경으로 한 영화 | 1 | 클레이페이스 (0.5238) | 클레이페이스 (0.5282) |
+    |  | 2 | 은행 털이 가이드 (0.5071) | 어벤져스: 둠스데이 (0.5184) |
+    |  | 3 | 어벤져스: 둠스데이 (0.5052) | 은행 털이 가이드 (0.4915) |
+    | 가족이 함께 볼 영화 | 1 | 배드 데이 (0.5431) | 와일드우드 (0.5360) |
+    |  | 2 | 와일드우드 (0.5350) | 배드 데이 (0.5345) |
+    |  | 3 | 은행 털이 가이드 (0.4863) | 듄: 파트 3 (0.4731) |
+
+    이 10편 안에서는 제목을 추가해도 두 질문 모두에서 일관되게 더 나은 결과를 보이지 않았습니다. 우주 질문에서는 어벤져스의 순위가 올랐지만, 가족 질문에서는 듄이 상위권에 들어왔습니다. 작은 표본의 비교 결과이므로 두 방식의 우열을 확정하기는 어렵습니다. 영화 파일은 [movies_2026.json](/C:/Users/HOME/Desktop/sesac/sesac-step2-practice/내작업/day08_RAG_문서구조화_벡터검색/day08_hw_03_movie_vibe/outputs/movies_2026.json)입니다.
 - metadata 필드와 값의 종류:
+    | metadata 필드 | 값 종류 | 용도 |
+    |---|---|---|
+    | `movie_id` | 정수 | TMDB 영화 식별 |
+    | `title` | 문자열 | 검색 결과 제목 표시 |
+    | `release_date` | 문자열 | 개봉일 표시 |
+    | `release_month` | 정수 `1`~`12` | 개봉 월 조건 검색 |
+    | `genre_ids` | 정수 목록 | 장르 조건 검색 |
+    | `vote_average` | 실수 | 평점 범위 조건 검색 |
 
 ### 4단계 임베딩과 적재
 - 에이전트 추천과 근거:
-- 내 의견:
-- 최종 결정과 이유:
+    지난 단계에서 확인한 35개 Document의 metadata는 `movie_id` 정수, `title` 문자열, `release_date` 문자열, `release_month` 정수, `genre_ids` 정수 목록, `vote_average` 실수입니다. 앞선 임베딩 실험에서는 Solar Embedding 2로 두 텍스트 구성을 실제 비교했고, 순위 계산에는 코사인 유사도를 사용했습니다.
+
+    **추천 조합은 `UpstageEmbeddings(solar-embedding-2)` + 로컬 Chroma + 코사인 거리입니다.**
+
+    | 선택지 | 장점 | 고려할 점 |
+    |---|---|---|
+    | Upstage `solar-embedding-2` | 이전 실험에서 실제 사용했고, 공식 문서가 새 통합에 권장하는 모델입니다. 문서와 질문에 맞는 passage/query 모델을 구분합니다. [Upstage 임베딩 문서](https://console.upstage.ai/docs/capabilities/embed) | Upstage API 키와 원격 API 호출이 필요합니다. |
+    | HuggingFace `hotchpotch/bekko-embedding-v1-a25m` | 로컬에서 임베딩할 수 있습니다. | 모델 다운로드와 로컬 실행 환경이 필요합니다. |
+    | Chroma | 35편 규모의 과제에 쓰기 간단하고 `chroma_db/`에 로컬 저장할 수 있습니다. | 로컬 폴더를 보관하고 관리해야 합니다. |
+    | Supabase PGVectorStore | 원격 PostgreSQL에 저장할 수 있습니다. | Supabase 연결 설정과 새 테이블이 필요합니다. |
+
+    Chroma는 현재 metadata의 `genre_ids: list[int]`를 지원하고, `$contains`로 특정 장르 ID를 필터링할 수 있습니다. `release_month`와 `vote_average`는 숫자형 metadata로 범위 조건에 사용할 수 있습니다. [Chroma metadata 필터 문서](https://github.com/chroma-core/chroma/blob/1.5.9/docs/mintlify/docs/querying-collections/metadata-filtering.mdx)
+
+    중복 방지는 영화마다 `str(movie_id)`를 고정 ID로 쓰고 **upsert**하면 됩니다. 같은 ID로 다시 넣을 때 기존 항목을 갱신하므로 중복 항목이 쌓이지 않습니다. 코사인 거리는 이전 실험에서 사용한 비교 기준이며, Chroma 컬렉션 설정에서도 선택할 수 있습니다. [Chroma upsert 문서](https://github.com/chroma-core/chroma/blob/1.5.9/docs/mintlify/docs/collections/update-data.mdx), [Chroma 거리 설정 문서](https://github.com/chroma-core/chroma/blob/1.5.9/docs/mintlify/docs/collections/configure.mdx)
+
+    이 조합으로 정할까요?
+- 내 의견: UpstageEmbeddings(solar-embedding-2)` + 로컬 Chroma + 코사인 거리
+- 최종 결정과 이유: 35편 규모에서 실제로 써 본 Solar Embedding 2와 코사인 검색을 이어 쓰고, Chroma가 genre_ids 정수 목록 metadata와 movie_id 기반 중복 방지를 지원하면서 로컬 저장도 간단하기 때문
 
 ### 5단계 의미 검색과 메타데이터 필터링
 - 에이전트 추천과 근거:
-- 내 의견:
-- 최종 결정과 이유:
+    좋아요. **미션 A·B·C는 앞서 정한 질문과 조건으로 확정**하겠습니다.
+
+    검색 결과 수는 **상위 3편**을 추천합니다. 35편 데이터에서 비교하기 알맞고 앞선 임베딩 실험에서도 상위 3편을 확인했습니다. 필터 뒤 후보가 3편보다 적으면 남은 후보만 보여 주면 됩니다.
+
+    Chroma에서 정한 metadata 타입에 맞춰 필터를 쓸 수 있습니다. `release_month`는 정수, `vote_average`는 실수, `genre_ids`는 정수 목록이고, Chroma는 목록의 `$contains` 필터도 지원합니다. [Chroma metadata 필터 문서](https://github.com/chroma-core/chroma/blob/1.5.9/docs/mintlify/docs/querying-collections/metadata-filtering.mdx)
+
+    ```python
+    # 값이 같은지
+    {"release_month": {"$eq": 11}}
+
+    # 기준 이상인지
+    {"vote_average": {"$gte": 7.5}}
+
+    # 여러 값 가운데 하나인지
+    {"release_month": {"$in": [10, 11, 12]}}
+
+    # 장르 ID가 목록에 들어 있는지
+    {"genre_ids": {"$contains": 10751}}  # 가족
+    ```
+
+    여러 조건은 `$and`와 `$or`로 묶습니다. 앞서 정한 미션 C의 조건은 다음처럼 표현할 수 있습니다.
+
+    ```python
+    {
+        "$and": [
+            {"release_month": {"$in": [10, 11, 12]}},
+            {"vote_average": {"$gte": 7.0}},
+            {
+                "$or": [
+                    {"genre_ids": {"$contains": 10751}},  # 가족
+                    {"genre_ids": {"$contains": 16}},     # 애니메이션
+                ]
+            },
+        ]
+    }
+    ```
+
+    실제 DB에서 `release_month == 11`은 11편, `vote_average >= 7.5`는 17편, 개봉 월이 10·11·12월 중 하나인 영화는 26편이었습니다. 미션 C 조합은 **와일드우드와 스텝스, 총 2편**에 해당했습니다.
+
+    상위 결과 수는 3편으로 정하면 될까요?
+- 내 의견: 3편
+- 최종 결정과 이유: 전체 35편 중 상위 3편이면 선택지를 충분히 보여 주면서도 결과가 너무 많아지지 않기 때문
 
 ### 6단계 질문에서 조건 뽑기와 추천 답
 - 에이전트 추천과 근거:
-- 내 의견:
-- 최종 결정과 이유:
+    ## 질문 3개
+    질문은 **검색하고 싶은 내용과 metadata 조건을 자연스럽게 함께 말하게** 하고, 실제 DB에서 조건을 만족하는 영화가 있는지 확인해 고르면 좋습니다. 벡터 DB에서 세 조합을 확인했고, 모두 결과가 나옵니다.
+
+    | 질문 제안 | 조건으로 뽑을 내용 | 실제 후보 |
+    |---|---|---:|
+    | **봄에 개봉한 평점 8점 이상 SF 영화를 추천해 줘.** | 월 3·4·5월, 평점 ≥ 8.0, SF 장르 | 1편 |
+    | **10~12월에 개봉한 가족 또는 애니메이션 영화 중 평점 7점 이상을 추천해 줘.** | 월 10·11·12월, 가족 **또는** 애니메이션, 평점 ≥ 7.0 | 2편 |
+    | **11월에 개봉한 평점 7.5 이상 액션 영화를 추천해 줘.** | 월 = 11월, 평점 ≥ 7.5, 액션 장르 | 3편 |
+
+    이렇게 하면 세 질문 모두 조건 추출을 연습하고, 월 범위·월 일치·평점 기준·장르 조건과 여러 조건의 AND/OR도 확인할 수 있습니다. 질문 3개로 정할까요?
+
+    ## 조건 스키마 및 답 출력 형식
+    질문 조건을 모델에게 Chroma 필터 문법으로 직접 만들게 하기보다, **질문 의도와 조건을 Pydantic 스키마로 추출한 뒤 Python에서 필터로 변환하는 방식**을 추천합니다. 모델 출력이 DB 문법에 묶이지 않고, 월·장르 값을 검증하기 쉽습니다. `ChatUpstage.with_structured_output`은 Pydantic 스키마를 받아 검증된 결과를 반환하는 방식으로 쓸 수 있습니다. [ChatUpstage 구현 안내](https://github.com/langchain-ai/langchain-upstage/blob/main/libs/upstage/langchain_upstage/chat_models.py)
+
+    ### 조건 스키마
+
+    - `search_query`: 줄거리 의미 검색에 쓸 검색어
+    - `genre_names`: 질문에서 추출한 한국어 장르 목록
+    - `genre_match`: 여러 장르의 `any` 또는 `all` 조건
+    - `release_months`: 개봉 월 목록, 각 값은 1~12
+    - `min_vote_average`: 최소 평점, 조건이 없으면 비움
+
+    예를 들어 “가족 또는 애니메이션 영화”는 `genre_names=["가족", "애니메이션"]`, `genre_match="any"`로 표현합니다. 장르 이름은 `outputs/genres.json`에서 ID로 바꿉니다.
+
+    ### Chroma 필터 변환
+
+    - 월 하나는 `$eq`, 여러 월은 `$in`으로 변환합니다.
+    - 최소 평점은 `$gte`로 변환합니다.
+    - 장르 하나는 `genre_ids`의 `$contains`로 찾고, 여러 장르의 `any`는 `$or`, `all`은 `$and`로 묶습니다.
+    - 활성 조건들은 최상위 `$and`로 결합합니다.
+
+    정한 세 질문을 이 방식으로 표현하면 봄·평점·SF 조건은 후보 1편, 가족/애니메이션·가을 분기·평점 조건은 2편, 11월·평점·액션 조건은 3편이 DB에 있습니다.
+
+    ### 추천 답 만들기
+
+    검색된 Document의 **제목, 개봉일, 장르 이름, 평점, 줄거리**만 간결한 컨텍스트로 만들어 `ChatPromptTemplate`에 넣습니다. 프롬프트에는 후보에 없는 영화를 추가하거나 근거에 없는 내용을 만들지 말라고 지시합니다. `ChatPromptTemplate`의 메시지 템플릿에 질문과 후보 컨텍스트를 전달하는 구성을 권합니다. [LangChain ChatPromptTemplate 사용 예](https://docs.langchain.com/oss/python/integrations/chat/crusoe)
+
+    답은 다음처럼 제목과 근거가 분명한 목록으로 출력하는 편이 좋습니다.
+
+    ```text
+    - **{제목}** ({개봉일} · {장르} · 평점 {평점})
+    {제공된 줄거리에 근거한 한 문장 추천 이유}
+    ```
+
+    검색 결과가 없으면 조건에 맞는 영화를 찾지 못했다고 답하게 합니다. 이 스키마와 답 형식으로 구현을 진행할까요?
+- 내 의견: 질문 의도와 조건을 Pydantic 스키마로 추출한 뒤 Python에서 필터로 변환하는 방식
+- 최종 결정과 이유: 모델은 질문의 뜻과 조건만 구조화하고 Python이 검증된 값으로 Chroma 필터를 만들면 잘못된 필터를 줄이고 DB와 LLM 역할도 분명해지기 때문
 
 ### 7단계 Streamlit 대화 화면
 - 에이전트 추천과 근거:
-- 내 의견:
-- 최종 결정과 이유:
+    현재 화면은 `make_reply`가 문자열 답변만 돌려주고, `recommend_movie_report`는 검색 결과에 줄거리 앞부분을 담지 않습니다. 원본 Document에는 `제목:`과 `줄거리:`가 있고, 검색 함수가 반환하는 결과에는 `page_content`가 있으므로 추천 보고서에 줄거리 요약을 포함하면 카드에 쓸 수 있습니다.
+
+    **화면 구성은 이렇게 추천합니다.**
+
+    - 답변 말풍선 맨 위에 추천 답을 표시합니다.
+    - 접을 수 있는 **“질문에서 뽑은 조건”** 영역에 검색어, 장르 조건, 개봉 월, 최소 평점을 보여 줍니다.
+    - 아래에 영화마다 테두리 카드 하나를 두고 제목, 개봉일, 장르, 평점과 줄거리 앞부분을 표시합니다. 줄거리는 약 180자에서 잘라 말줄임표를 붙이면 카드가 길어지지 않습니다.
+    - 검색 결과가 없으면 카드 대신 “조건에 맞는 영화를 찾지 못했습니다”라는 답만 표시합니다. 카드와 조건을 같은 `st.chat_message` 안에 넣고, 말풍선 자체를 중첩하지 않는 구성이 적절합니다. Streamlit 채팅 메시지에는 다른 화면 요소를 넣을 수 있고 중첩된 채팅 메시지는 권장하지 않습니다. [Streamlit `st.chat_message` 문서](https://docs.streamlit.io/develop/api-reference/chat/st.chat_message), [Streamlit `st.container` 문서](https://docs.streamlit.io/develop/api-reference/layout/st.container)
+
+    **질문마다 모델과 벡터 DB를 다시 만들지 않는 방법**은 `streamlit_app.py`에서 `@st.cache_resource` 함수로 `ChatUpstage`, `Chroma`, `UpstageEmbeddings`를 한 번 만들고, 그 객체를 6단계 추천 함수에 전달하는 방식입니다. 현재 화면에는 모델 캐시가 있지만 6단계 함수는 호출할 때마다 자체적으로 모델·Chroma·임베딩 객체를 새로 생성하므로, 추천 함수가 이 객체들을 외부에서 받도록 연결해야 합니다. `st.cache_resource`는 DB 연결이나 모델처럼 공유할 자원을 캐시하는 용도이며, 전역 캐시는 세션 간 공유되므로 해당 객체가 스레드 안전해야 합니다. [Streamlit `st.cache_resource` 문서](https://docs.streamlit.io/develop/api-reference/caching-and-state/st.cache_resource)
+
+    대화 기록에는 문자열 답만 저장하지 말고 **답변·추출 조건·영화 목록을 담은 보고서**를 저장하면, 화면이 다시 그려질 때도 카드와 조건이 유지됩니다.
+
+    이 화면 구성과 자원 캐시 방식으로 구현할까요?
+- 내 의견: 추천한 방식과 화면 구성으로 결정
+- 최종 결정과 이유: 추천 답과 조건, 영화 카드를 한 말풍선에서 함께 보여 주고, 무거운 모델과 벡터 DB 객체는 캐시해 질문마다 다시 만드는 비용을 줄일 수 있기 때문

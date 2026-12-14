@@ -90,7 +90,7 @@ def movie_matches_conditions(movie, conditions, genre_name_to_id):
     return True
 
 
-def recommend_movie_report(question):
+def recommend_movie_report(question, chat_model=None, vector_store=None):
     load_dotenv()
     if not os.getenv("UPSTAGE_API_KEY"):
         raise ValueError("UPSTAGE_API_KEY가 설정되지 않았습니다.")
@@ -103,7 +103,8 @@ def recommend_movie_report(question):
     genre_data_by_id = {genre["id"]: genre["name"] for genre in genre_data["genres"]}
     allowed_genres = ", ".join(genre_name_to_id)
 
-    chat_model = ChatUpstage(model="solar-mini-4-5")
+    if chat_model is None:
+        chat_model = ChatUpstage(model="solar-mini-4-5")
     condition_prompt = ChatPromptTemplate.from_messages(
         [
             (
@@ -125,12 +126,13 @@ def recommend_movie_report(question):
     )
 
     filters = conditions_to_filter(conditions, genre_name_to_id)
-    vector_store = Chroma(
-        collection_name="movie_vibe_2026",
-        embedding_function=UpstageEmbeddings(model="solar-embedding-2"),
-        persist_directory=str(folder / "chroma_db"),
-        collection_configuration={"hnsw": {"space": "cosine"}},
-    )
+    if vector_store is None:
+        vector_store = Chroma(
+            collection_name="movie_vibe_2026",
+            embedding_function=UpstageEmbeddings(model="solar-embedding-2"),
+            persist_directory=str(folder / "chroma_db"),
+            collection_configuration={"hnsw": {"space": "cosine"}},
+        )
     movies = search_movies(
         vector_store,
         conditions.search_query,
@@ -185,6 +187,7 @@ def recommend_movie_report(question):
             "genre_names": [genre_data_by_id[genre_id] for genre_id in movie["genre_ids"]],
             "vote_average": movie["vote_average"],
             "similarity": movie["similarity"],
+            "overview": movie["page_content"].partition("줄거리: ")[2],
         }
         for movie in movies
     ]
