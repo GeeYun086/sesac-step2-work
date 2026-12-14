@@ -1,0 +1,241 @@
+{
+  "missions": [
+    {
+      "mission": "A",
+      "query": "우주를 배경으로 한 영화",
+      "filters": null,
+      "results": [
+        {
+          "title": "프로젝트 헤일메리",
+          "release_date": "2026-03-15",
+          "release_month": 3,
+          "genre_ids": [
+            878,
+            12,
+            35
+          ],
+          "vote_average": 8.602,
+          "similarity": 0.597
+        },
+        {
+          "title": "유 캔 씨 에브리씽",
+          "release_date": "2026-10-16",
+          "release_month": 10,
+          "genre_ids": [
+            99
+          ],
+          "vote_average": 8.3,
+          "similarity": 0.553
+        },
+        {
+          "title": "호프",
+          "release_date": "2026-07-15",
+          "release_month": 7,
+          "genre_ids": [
+            878,
+            9648,
+            28
+          ],
+          "vote_average": 7.083,
+          "similarity": 0.5391
+        }
+      ]
+    },
+    {
+      "mission": "B",
+      "query": "가족이 함께 볼 영화",
+      "filters": {
+        "release_month": {
+          "$eq": 11
+        }
+      },
+      "results": [
+        {
+          "title": "인헤릿",
+          "release_date": "2026-11-19",
+          "release_month": 11,
+          "genre_ids": [
+            27,
+            53,
+            9648
+          ],
+          "vote_average": 6.0,
+          "similarity": 0.5327
+        },
+        {
+          "title": "스텝스",
+          "release_date": "2026-11-20",
+          "release_month": 11,
+          "genre_ids": [
+            16,
+            10751,
+            35,
+            12,
+            14
+          ],
+          "vote_average": 7.386,
+          "similarity": 0.5285
+        },
+        {
+          "title": "미트 페어런츠 4",
+          "release_date": "2026-11-21",
+          "release_month": 11,
+          "genre_ids": [
+            35,
+            10749
+          ],
+          "vote_average": 7.006,
+          "similarity": 0.5058
+        }
+      ]
+    },
+    {
+      "mission": "C",
+      "query": "가족이 함께 볼 영화",
+      "filters": {
+        "$and": [
+          {
+            "release_month": {
+              "$in": [
+                10,
+                11,
+                12
+              ]
+            }
+          },
+          {
+            "vote_average": {
+              "$gte": 7.0
+            }
+          },
+          {
+            "$or": [
+              {
+                "genre_ids": {
+                  "$contains": 10751
+                }
+              },
+              {
+                "genre_ids": {
+                  "$contains": 16
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "results": [
+        {
+          "title": "와일드우드",
+          "release_date": "2026-10-22",
+          "release_month": 10,
+          "genre_ids": [
+            16,
+            14,
+            12
+          ],
+          "vote_average": 8.3,
+          "similarity": 0.5356
+        },
+        {
+          "title": "스텝스",
+          "release_date": "2026-11-20",
+          "release_month": 11,
+          "genre_ids": [
+            16,
+            10751,
+            35,
+            12,
+            14
+          ],
+          "vote_average": 7.386,
+          "similarity": 0.5285
+        }
+      ]
+    }
+  ],
+  "spring_rating_comparison": {
+    "query": "봄에 개봉한 평점 7점 이상 영화",
+    "filters": {
+      "$and": [
+        {
+          "release_month": {
+            "$in": [
+              3,
+              4,
+              5
+            ]
+          }
+        },
+        {
+          "vote_average": {
+            "$gte": 7.0
+          }
+        }
+      ]
+    },
+    "unfiltered_results": [
+      {
+        "title": "유 캔 씨 에브리씽",
+        "release_date": "2026-10-16",
+        "release_month": 10,
+        "genre_ids": [
+          99
+        ],
+        "vote_average": 8.3,
+        "similarity": 0.4947
+      },
+      {
+        "title": "씬",
+        "release_date": "2026-11-05",
+        "release_month": 11,
+        "genre_ids": [
+          35,
+          53
+        ],
+        "vote_average": 7.6,
+        "similarity": 0.4863
+      },
+      {
+        "title": "스텝스",
+        "release_date": "2026-11-20",
+        "release_month": 11,
+        "genre_ids": [
+          16,
+          10751,
+          35,
+          12,
+          14
+        ],
+        "vote_average": 7.386,
+        "similarity": 0.4848
+      }
+    ],
+    "filtered_results": [
+      {
+        "title": "옵세션",
+        "release_date": "2026-05-13",
+        "release_month": 5,
+        "genre_ids": [
+          27,
+          53
+        ],
+        "vote_average": 8.143,
+        "similarity": 0.4567
+      },
+      {
+        "title": "프로젝트 헤일메리",
+        "release_date": "2026-03-15",
+        "release_month": 3,
+        "genre_ids": [
+          878,
+          12,
+          35
+        ],
+        "vote_average": 8.602,
+        "similarity": 0.4485
+      }
+    ],
+    "all_filtered_results_match": true
+  }
+}
