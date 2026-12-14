@@ -24,6 +24,7 @@ def search_movies(vector_store, query, filters=None, k=3):
                 "genre_ids": metadata["genre_ids"],
                 "vote_average": metadata["vote_average"],
                 "similarity": round(float(1.0 - distance), 4),
+                "page_content": document.page_content,
             }
         )
     return results
