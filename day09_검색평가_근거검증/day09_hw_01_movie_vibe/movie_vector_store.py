@@ -36,6 +36,39 @@ def search_movies(query: str, k: int = 3) -> list[tuple[Document, float]]:
     return get_vector_store().similarity_search_with_relevance_scores(query, k=k)
 
 
+def search_movies_with_metadata_filter(
+    question: str, k: int = 3
+) -> tuple[list[tuple[Document, float]], dict]:
+    from movie_metadata_filter import build_chroma_filter, extract_movie_filter
+
+    spec = extract_movie_filter(question)
+    where, filter_reason = build_chroma_filter(spec)
+    if where is None:
+        return search_movies(question, k=k), {
+            "spec": spec.model_dump(),
+            "requested_where": None,
+            "applied_where": None,
+            "fallback_reason": filter_reason,
+        }
+
+    results = get_vector_store().similarity_search_with_relevance_scores(
+        question, k=k, filter=where
+    )
+    if not results:
+        return search_movies(question, k=k), {
+            "spec": spec.model_dump(),
+            "requested_where": where,
+            "applied_where": None,
+            "fallback_reason": "no_movies_matched_filter",
+        }
+    return results, {
+        "spec": spec.model_dump(),
+        "requested_where": where,
+        "applied_where": where,
+        "fallback_reason": None,
+    }
+
+
 if __name__ == "__main__":
     document_count = ingest_movies()
     vector_store = get_vector_store()
