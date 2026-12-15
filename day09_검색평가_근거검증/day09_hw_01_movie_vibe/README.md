@@ -321,13 +321,70 @@ Supabase(PostgreSQL)와 일반 벡터 DB(Chroma)는 하이브리드 검색 방�
     후보는 `outputs/movies_golden_candidates.jsonl`, 검수 완료본은 `outputs/movies_golden_set.jsonl`로 나누어 두는 구성을 권합니다. 다만 저장소 `uv.lock`의 DeepEval은 **4.3.2**이고 공식 문서 페이지는 현재 **4.3.7**을 표시합니다. 구현 때는 설치된 4.3.2 API에 맞는지 먼저 확인하겠습니다.
 
     이 생성·검수 방식으로 진행할까요?
+    
+    # 후보를 Document 글과 견줘 검수한 결과
+    movies_golden_candidates.jsonl의 64개 항목을 연결된 Document 글과 대조했습니다. 문서 근거 후보 60개 모두 source_movie_id에 해당하는 Document 글을 정확히 참조하고, 근거 영화는 45편입니다.
+    유형	검수 결과와 권장 조치
+    줄거리 세부 확인	10개 모두 답변이 줄거리에서 확인됩니다. 유지 권장입니다.
+    줄거리 단서로 영화 찾기	6개는 유형에 맞습니다. 스트리트 파이터·제로 A.D.·이성과 감성·아바타 아앙 4개는 질문이 영화 제목을 묻지 않거나 답변이 질문에 맞지 않아 수정 권장입니다.
+    감독으로 영화 찾기	10개 모두 감독 이름과 영화 제목이 문서에 있습니다. 헥스: 마녀왕국 질문은 이름 표기가 섞여 있어 간결하게 고치고, 답변에 질문을 반복한 항목은 제목만 남기는 것을 권합니다.
+    출연진으로 영화 찾기	대부분 이름과 영화 제목이 문서에 있습니다. 베헤모스!와 더 몽구스 후보는 질문 대신 생성 지시문이 들어가 수정이 필요합니다.
+    장르 확인	9개는 장르가 문서와 맞습니다. 어벤져스: 둠스데이 항목은 질문 대신 생성 지시문이 있어 수정이 필요합니다.
+    한국어 제목과 원제 확인	5개는 원제가 문서와 맞습니다. 나머지는 생성 지시문이나 “영화 Document”처럼 어색한 표현이 있어 실제 제목을 넣어 고치는 것을 권합니다.
+
+
+    영문 이름 질문으로는 더 몽구스 항목을 이렇게 고치면 좋겠습니다. Marcus Thomas는 Document의 출연 이름에 한글 표기 없이 저장돼 있습니다.
+    - 질문: Marcus Thomas가 출연한 영화 제목은 무엇인가요?
+    - 정답 후보: 더 몽구스
+    문서 밖 질문 후보 4개는 모두 확인 불가 문장을 정답으로 갖고 있습니다. 그중 실제 촬영지와 제작비 질문 두 개를 남기는 것을 권합니다. 정답 문장은 **“검색된 영화 정보만으로는 답변할 수 없습니다.”**입니다.
+
+    후보 파일은 검수 전 상태로 두었습니다. 특히 유형이 어긋난 문항과 생성 지시문이 섞인 문항은 위 권고대로 고친 뒤 최종 골든셋에 반영하는 것을 추천합니다.
+
+    # 질문유형, 문서밖 질문 추천
+    추천한 질문 유형 6개는 줄거리 세부 확인, 줄거리 단서로 영화 찾기, 감독으로 찾기, 출연진으로 찾기, 장르 확인, 한국어 제목과 원제 확인입니다.
+
+    문서 밖 질문 2개는 다음과 같습니다.
+    1. 어벤져스: 둠스데이의 실제 촬영지는 어디야?
+    2. 어벤져스: 둠스데이의 제작비는 얼마야?
+    두 질문의 확인 불가 답변 문장은 **“검색된 영화 정보만으로는 답변할 수 없습니다.”**입니다.
 - 내 의견: 추천 방식대로 진행
 - 최종 결정과 이유: 영화별 Document에 근거한 후보를 유형·영화별로 넉넉히 만들고 검수 후 최소 개수를 채우면, 답의 근거를 지키면서 문항 수와 영화 다양성을 확보할 수 있기 때문
 
 ### 5단계 베이스라인 6지표
 - 에이전트 추천과 근거:
+    현재 골든셋은 **62문항**이고, `actual_output`과 `retrieval_context`는 아직 비어 있습니다. 따라서 각 질문에 RAG가 실제로 답하게 하고, 그 답과 검색 문서까지 수집해야 평가를 시작할 수 있습니다. 골든셋의 `context`는 정답 영화 문서이고, `retrieval_context`에는 매 질문마다 실제 검색된 문서가 들어가야 합니다. DeepEval도 RAG 평가용 테스트 케이스에 실제 답과 검색 컨텍스트를 전달하도록 안내합니다. [DeepEval 테스트 케이스 입력 안내](https://deepeval.com/docs/evaluation-end-to-end-llm-evals)
+
+    **추천 방식**
+
+    1. 62개 질문 모두에 현재 RAG의 기본값인 `k=3`을 적용합니다. 한 번의 검색 결과로 답을 만들고, 그때 사용한 문서와 답변을 함께 저장해야 답과 검색 근거가 일치합니다.
+    2. 각 평가 케이스에 `input`, `actual_output`, `expected_output`, `retrieval_context`를 넣습니다. `Faithfulness`는 답변이 검색 문서에 근거하는지, `Answer Relevancy`는 답변이 질문에 맞는지, `Context Precision/Recall/Relevancy`는 검색 문서의 순위·정답 포함 여부·질문 관련성을 평가합니다. [Faithfulness](https://deepeval.com/docs/metrics-faithfulness), [Answer Relevancy](https://deepeval.com/docs/metrics-answer-relevancy), [Context Precision](https://deepeval.com/docs/metrics-contextual-precision), [Context Recall](https://deepeval.com/docs/metrics-contextual-recall), [Context Relevancy](https://deepeval.com/docs/metrics-contextual-relevancy)
+    3. `Answer Correctness`는 DeepEval의 `GEval`로 실제 답과 정답 후보를 비교하도록 구성합니다. DeepEval 공식 가이드는 정답 평가에 `actual_output`과 `expected_output`을 쓰고, 평가 기준을 직접 지정하는 방식을 안내합니다. [DeepEval G-Eval 정답 평가 가이드](https://deepeval.com/guides/guides-answer-correctness-metric)
+    4. 과제 지침에 맞춰 Jev 점수도 별도 산출합니다. Jev용 5개 기본 지표는 `eval_mode="system_one"`, `Answer Correctness`는 `JevEval`로 계산합니다. 두 평가 결과는 섞지 않고 `outputs/`에 문항별 점수·판정 이유와 지표별 평균을 각각 저장하는 구성이 좋습니다. 문서 밖 2문항도 같은 방식으로 RAG에 답하게 하되, 정답은 정해 둔 확인 불가 문장으로 비교합니다.
+    5. 9단계와 비교할 수 있도록 `k`, RAG 프롬프트, 골든셋, 평가 설정과 평가 모델을 고정하고, 평가 동시 호출은 지침에 따라 최대 5개로 제한합니다.
+
+    설치 버전은 `uv.lock`의 DeepEval **4.3.2**입니다. Context7에서 확인한 공식 문서는 현재 버전 문서였으므로, 구현할 때는 4.3.2의 API와 맞는지 먼저 확인해야 합니다. **이 구성으로 구현 계획을 잡을까요?**
 - 내 의견:
+    큰 흐름은 맞지만, 문서 밖 질문 2개에도 6개 지표를 전부 적용하자는 부분은 고치는 게 좋습니다.
+
+    기존 9일차 평가 도구는 문서 밖 질문에는 Answer Correctness만 적용합니다. 검색 지표 3개는 맞는 근거 문서가 없어서 의미가 없고, Faithfulness와 Answer Relevancy도 확인 불가 답변이 적절했는지를 안정적으로 판정하지 못한다는 이유입니다. 따라서 이 골든셋은 문서 안 질문 60개에 6개 지표를 적용하고, 문서 밖 질문 2개에는 Answer Correctness만 적용하는 구성이 기존 평가 방식과도 맞습니다. 평균을 낼 때 지표별 문항 수도 구분해야 합니다.
+
+    답변과 검색 결과는 한 번의 검색으로 함께 확보해야 합니다. 현재 RAG 함수는 답변만 반환하므로, 평가할 때는 검색 결과를 받아 그 문서들로 답변을 만들고, 실제 검색 문서들을 retrieval_context에 넣는 흐름이 필요합니다. 모델이 붙인 [근거 N] 표시는 원본 답변에는 보존하되 점수 판정용 답변에서는 제거하는 편이 좋습니다. 기존 평가 도구도 인용 표지를 제거한 뒤 판정합니다.
+
+    평가 모델은 두 결과를 분리하는 것을 권합니다.
+    - DeepEval 판정: 기존 방식처럼 5개 지표에 Solar 판사 모델을 쓰고, Answer Correctness는 GEval로 실제 답변과 정답 후보를 비교합니다. DeepEval 공식 가이드도 정답 평가에 이 방식을 설명합니다. G-Eval 정답 평가 가이드
+    - Jev 판정: 같은 5개 지표는 eval_mode="system_one"으로, Answer Correctness는 JevEval로 잽니다. 두 판정 방식은 점수 산출 방법이 다르므로 결과를 합치지 않고 각각 저장합니다.
+    Faithfulness는 답변과 실제 검색 문서를 대조하고, Answer Relevancy는 질문과 답변을 비교합니다. Context Precision과 Context Recall에는 정답 후보도 필요합니다. Faithfulness, Answer Relevancy, Context Precision, Context Recall
+
+    결론적으로 기본 검색값 k=3을 고정하고, 문서 안 60문항은 6개 지표, 문서 밖 2문항은 정답 일치 지표만 적용하며, DeepEval과 Jev 결과를 따로 저장하는 계획이 더 타당합니다.
 - 최종 결정과 이유:
+    ## 5단계 최종 방향
+
+    골든셋 62문항을 각각 현재 RAG에 넣고, 기본 검색값 `k=3`을 고정해 답변과 검색 결과를 함께 수집합니다. 지금 RAG 함수는 답변만 반환하므로, 평가에서는 검색 결과를 받아 그 문서들로 답변을 생성해야 `retrieval_context`와 실제 답변이 같은 검색을 기준으로 만들어집니다.
+
+    문서 안 질문 60개에는 RAGAS 6지표를 모두 적용하고, 문서 밖 질문 2개에는 **Answer Correctness만** 적용합니다. 근거 문서가 없는 질문에는 검색 품질 지표를 적용하기 어렵고, 확인 불가 답변이 적절했는지는 정답 답변과 직접 비교하는 것이 기존 9일차 평가 방식에 맞습니다. 따라서 다른 5개 지표는 각 60문항 평균, Answer Correctness는 62문항 평균으로 문항 수를 함께 기록합니다.
+
+    DeepEval 결과는 5개 기본 지표에 Solar 판사 모델을 쓰고, Answer Correctness는 `GEval`로 정답 후보와 비교합니다. Jev 결과는 별도로 저장합니다. Jev는 기본 5개 지표를 `eval_mode="system_one"`으로, Answer Correctness를 `JevEval`로 채점합니다. 점수와 판정 이유는 문항별로 보존하고, 평균과 적용 문항 수도 함께 저장합니다. 점수 판정용 답변에서는 `[근거 N]` 표지를 제거하되 원본 답변은 보존합니다.
+
 
 ### 6단계 메타데이터 필터링
 - 에이전트 추천과 근거:
