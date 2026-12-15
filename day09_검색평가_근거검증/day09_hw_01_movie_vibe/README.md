@@ -232,8 +232,45 @@ Supabase(PostgreSQL)와 일반 벡터 DB(Chroma)는 하이브리드 검색 방�
 
 ### 2단계 임베딩과 적재
 - 에이전트 추천과 근거:
-- 내 의견:
+    ## 두 선택지를 비교하면
+
+    **임베딩 모델**은 한국어 줄거리와 영어 원어 이름이 섞인 영화 데이터를 어떻게 검색할지, **벡터 DB**는 재적재 때 중복을 막고 7단계 하이브리드 검색을 어떻게 붙일지를 기준으로 봤습니다.
+
+    | 선택 | 장점 | 고려할 점 |
+    |---|---|---|
+    | Solar Embedding 2 | Upstage가 새 연동에 권장하며, 문서용과 질문용 모델을 따로 제공합니다. 두 모델 모두 8천 토큰 문맥과 1,024차원 벡터를 지원합니다. | Upstage API 연결이 필요합니다. 확인한 공식 문서에는 이 영화 데이터처럼 한국어 질문으로 영어 이름이 든 문서를 찾는 비교 결과가 없습니다. [Upstage 문서](https://console.upstage.ai/docs/capabilities/embed) |
+    | `bekko-embedding-v1-a25m` | 모델 카드에 100개 이상 언어 지원과 언어가 다른 질문·문서 간 검색 예시가 있습니다. 384차원이며 CPU에서도 실행할 수 있는 소형 모델입니다. | 모델을 내려받아 실행해야 합니다. 공식 모델 카드의 성능 표와 Solar 수치는 같은 조건에서 비교한 결과가 아닙니다. [Hugging Face 모델 카드](https://huggingface.co/hotchpotch/bekko-embedding-v1-a25m) |
+    | Chroma | `chroma_db/`에 로컬 저장할 수 있습니다. 영화 `id`를 ID로 지정하고 같은 ID로 다시 적재하면 기존 항목을 갱신하는 방식으로 중복을 막을 수 있습니다. 7단계에서는 BM25와 Chroma 검색 순위를 RRF로 합칠 수 있습니다. 현재 `uv.lock`의 Chroma 버전은 `1.5.9`이고, Chroma 1.5 이상은 장르처럼 문자열 목록인 메타데이터도 지원합니다. [LangChain Chroma 구현](https://github.com/langchain-ai/langchain/blob/master/libs/partners/chroma/langchain_chroma/vectorstores.py), [Chroma 메타데이터 문서](https://cookbook.chromadb.dev/core/filters/), [LangChain 하이브리드 검색 안내](https://docs.langchain.com/oss/python/langchain/retrieval-optimization) |
+    | Supabase pgvector | `PGVectorStore`에서 의미 검색과 PostgreSQL 전문 검색을 `HybridSearchConfig`와 RRF로 합칠 수 있습니다. [LangChain Postgres 문서](https://github.com/langchain-ai/langchain-postgres) | 새 테이블과 DB 연결을 설정해야 합니다. 과제 규칙상 기존 `chunks` 테이블은 그대로 두고 새 테이블을 써야 합니다. |
+
+    ## 제 추천
+
+    **Bekko 임베딩 + Chroma**를 추천합니다. 영화 줄거리와 제목은 한국어이고 일부 감독·출연 이름은 영어 표기라, 모델 카드에 교차 언어 검색을 명시한 Bekko가 이 데이터에 잘 맞습니다. DB는 87편을 로컬에서 다루므로 Chroma가 설정이 간단하고, 영화 ID로 재적재 중복도 방지할 수 있습니다. 7단계 하이브리드 검색도 과제에서 정한 BM25·Chroma·RRF 방식으로 이어집니다.
+
+    두 모델의 영화 데이터 검색 성능을 직접 비교한 자료는 확인하지 못했습니다. 실제 검색 결과로 정하고 싶다면 구현 전에 영화 5편을 대상으로 같은 질문을 넣어 두 모델의 상위 3개 검색 결과를 비교할 수 있습니다.
+
+    **Bekko와 Chroma로 정할까요, 아니면 먼저 작은 비교 실험을 할까요?** 다른 조합을 원하시면 모델과 DB를 각각 골라 주세요. 결정 전에는 구현하지 않겠습니다.
+- 내 의견: 비교실험 후 결정
 - 최종 결정과 이유:
+    ## 비교실험 결과
+    첫 실행에서 PowerShell이 한국어 질문을 `?`로 바꾼 것을 발견해, 그 결과는 버리고 UTF-8 입력으로 다시 비교했습니다. 수정한 실험에서는 **같은 영화 87개 Document**를 두 모델로 임베딩하고, 같은 질문 5개에서 코사인 유사도 상위 3편을 비교했습니다. 질문 벡터와 문서 벡터를 직접 비교해 **DB의 영향은 분리**했습니다.
+
+    | 질문 유형과 정답 영화 | Solar Embedding 2 상위 3편 | Bekko 상위 3편 |
+    |---|---|---|
+    | 한국어 줄거리: 오디세우스의 귀향 여정 | **오디세이** 1위, 하트 오브 비스트, 만달로리안과 그로구 | **오디세이** 1위, 호프, 하트 오브 비스트 |
+    | 영어 감독 이름 + 한국어 줄거리: 배드 데이 | **배드 데이** 1위, 아더 마미, 미트 페어런츠 4 | **배드 데이** 1위, 아더 마미, 크리스마스에 홀리다 |
+    | 영어 질문: 클레이페이스 | **클레이페이스** 1위, 오크 스트리트의 마지막 날, 레지던트 이블: 0번째 밤 | **클레이페이스** 1위, 스파이더맨: 브랜드 뉴 데이, 프로젝트 헤일메리 |
+    | 한국어 줄거리: 닥터 둠에 맞서는 히어로들 | **어벤져스: 둠스데이** 1위, 호프, 디거 | **어벤져스: 둠스데이** 1위, 미니언즈 & 몬스터즈, 듄: 파트 3 |
+    | 한국어 줄거리: 고양이 요원의 임무 | **모자 쓴 고양이** 1위, 토이 스토리 5, 슈퍼 마리오 갤럭시 | **모자 쓴 고양이** 1위, 토이 스토리 5, 코요테 vs. 애크미 |
+
+    두 모델 모두 **정답 영화가 5개 질문에서 전부 1위**였습니다. 이 표본에서는 검색 순위 차이가 없으므로, 모델 간 점수 자체를 직접 비교해 우열을 말할 수는 없습니다. 실행 시간은 이번 한 번의 임베딩에서 Solar 2.62초, Bekko 9.83초였지만, API와 로컬 실행 차이가 있어 일반적인 속도 비교로 보기는 어렵습니다.
+
+    **추천은 Bekko + Chroma**입니다. 검색 성능은 이번 실험에서 동률이었고, Bekko 모델 카드는 100개 이상 언어와 교차 언어 검색을 명시합니다. 한국어 줄거리와 영어 이름이 섞인 데이터에 맞고, 로컬에서 실행할 수 있습니다. [Bekko 모델 카드](https://huggingface.co/hotchpotch/bekko-embedding-v1-a25m) Solar Embedding 2는 Upstage가 새 연동에 권장하고 질문·문서용 모델을 따로 제공하므로, API 사용과 빠른 실행을 우선하면 좋은 선택입니다. [Upstage 문서](https://console.upstage.ai/docs/capabilities/embed)
+
+    DB 실험은 이번 비교에 포함하지 않았습니다. 저장소의 Chroma 1.5.9는 현재 메타데이터 목록을 지원하고, 안정적인 영화 ID로 다시 적재하는 방식도 쓸 수 있습니다. 7단계는 BM25와 Chroma 순위를 RRF로 합치도록 안내되어 있어 **Chroma 선택도 추천**합니다. [Chroma 메타데이터 문서](https://cookbook.chromadb.dev/core/filters/), [LangChain 하이브리드 검색 안내](https://docs.langchain.com/oss/python/langchain/retrieval-optimization)
+
+    질문 5개뿐인 작은 실험이므로 전체 골든셋 성능을 뜻하지는 않습니다. 이 결과와 근거를 바탕으로 **Bekko + Chroma**로 정할까요, 아니면 Solar Embedding 2나 Supabase pgvector를 선택하시겠어요? 결정 전까지 구현하지 않겠습니다.
+    ->Bekko + Chroma로 결정
 
 ### 3단계 근거 답변
 - 에이전트 추천과 근거:
