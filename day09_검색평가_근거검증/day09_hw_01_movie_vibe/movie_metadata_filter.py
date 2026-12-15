@@ -151,6 +151,8 @@ def _apply_explicit_conditions(question: str, spec: MovieFilterSpec) -> MovieFil
     language_context = any(word in text for word in ("원어", "언어")) or bool(
         re.search(r"한국영화(중|에서|만|의)", text)
     )
+    if not language_context:
+        spec.original_language = None
     for label, code in language_names.items():
         if label.replace(" ", "") in text and language_context:
             spec.original_language = code
