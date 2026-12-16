@@ -1,7 +1,8 @@
 """한국 특일 정보와 날짜 계산 도구."""
 
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 from dotenv import dotenv_values
@@ -10,6 +11,7 @@ from pydantic import BaseModel, Field
 
 
 HERE = Path(__file__).resolve().parent
+SEOUL = ZoneInfo("Asia/Seoul")
 API_BASE_URL = "http://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService"
 
 
@@ -119,7 +121,8 @@ def count_days_until(target_date: str) -> str:
     except (TypeError, ValueError):
         return "날짜를 YYYY-MM-DD 형식의 올바른 날짜로 입력해 주세요."
 
-    remaining_days = (target - date.today()).days
+    today = datetime.now(SEOUL).date()
+    remaining_days = (target - today).days
     if remaining_days < 0:
         return f"{target_date}은(는) 지난 날짜입니다. 미래 날짜를 입력해 주세요."
     if remaining_days == 0:
