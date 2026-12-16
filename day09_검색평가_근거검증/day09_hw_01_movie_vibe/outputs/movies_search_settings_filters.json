@@ -1,0 +1,792 @@
+{
+  "questions": [
+    "레지던트 이블: 0번째 밤에서 의료 택배 기사 브라이언이 긴급 배달을 위해 향하는 병원은 어디인가요?",
+    "영화 '위커'에서 주인공 여성이 바구니 장인에게 무엇을 부탁했나요?",
+    "모스키토 볼: 전장의 마지막 터치다운의 줄거리에 따르면, 진주만 공습 이후 미국 해병대에 자원입대한 대학 미식축구 스타 네 명은 전쟁 중 어떤 것을 깨닫게 되는가?",
+    "영화 '아이 플레이 록키'에서 실베스터가 집세를 내지 못해 처한 상황은 무엇인가요?",
+    "양떼들이 직접 해결하기로 결심한 살인 사건은 무엇 때문인가?",
+    "영화 '스트리트 파이터'의 줄거리에서 주인공들이 참여하게 되는 토너먼트는 무엇인가요?",
+    "영화 '스텝스'에서 신데렐라의 못된 의붓자매 릴리스가 요정 대모의 요술봉을 훔치면서 어떤 일이 벌어지나요?",
+    "영화 로즈부시 프루닝에서 둘째 에드가 파헤치기 시작하는 것은 무엇인가요?",
+    "베켓 레드펠로가 자신의 정당한 유산을 되찾기 위해 어떤 태도를 보이는가?",
+    "모자 쓴 고양이가 잃어버린 '돌림시계'를 되찾기 위해 떠나는 새로운 모험에서, 이 임무에 함께 도움을 요청하는 남매는 누구인가요?",
+    "류와 켄이 춘리의 제안으로 세계 최강의 파이터들이 모인 대회에 참가하는 영화는 무엇인가요?",
+    "악명 높은 제국이 무너진 뒤에도 은하계 곳곳에서 잔당 군벌들이 활개를 치고, 현상금 사냥꾼 딘 자린이 어린 제자 그로구와 함께 공화국의 의뢰로 위험한 임무를 받는 영화는 무엇인가?",
+    "유능한 형사가 경찰 일을 떠나려 하던 중 과거의 연쇄 살인 사건이 드러나 괴짜 팀의 도움을 받아 수사를 시작하는 영화는 무엇일까요?",
+    "할리우드 배우가 한 순간의 실수로 얼굴이 크게 훼손된 뒤, 과학자의 나노 기술로 예전의 얼굴을 되찾지만 몸에는 이상한 변화가 시작되고 결국 자신을 공격한 조직에 복수하는 영화는 무엇일까요?",
+    "서울 도심의 초고층 빌딩에서 정체불명의 집단 감염사태가 발생하고, 감염자들이 점차 진화해 사람을 식별하며 무리를 지어 생존자들을 공격한다면, 이 영화의 제목은 무엇일까?",
+    "헤로데 대왕이 새 유대 왕의 탄생 예언을 두려워하고 2세 이하 영아 제거 명령을 내리는 영화는 무엇인가요?",
+    "줄거리 단서를 보면, 푸들 사육사가 연구 자금을 지원하겠다는 약속으로 대학생을 외딴 목장으로 유인하는 영화는 무엇인가요?",
+    "아버지의 죽음 뒤 새로운 삶을 시작하는 자매 엘리너와 메리앤의 이야기를 다룬 영화는 무엇인가요?",
+    "마법 제어 팔찌가 풀리면서 마법의 힘을 깨우게 된 소녀가 마녀들의 세계 ‘헥스’로 향하게 되는 영화는 무엇인가요?",
+    "마지막 에어벤더인 아바타 아앙이 고대의 거대한 힘을 찾아 나서는 영화는 무엇인가요?",
+    "감독 John Hamburg가 맡은 영화 제목은 무엇인가요?",
+    "감독 John Patton Ford가 맡은 영화 제목은 무엇인가요?",
+    "Jason Hand가 감독한 영화 제목은 무엇인가요?",
+    "Erica Rivinoja와 Alessandro Carloni가 감독한 영화의 제목은 무엇인가요?",
+    "감독 Jake Szymanski가 맡은 영화 제목은 무엇인가요?",
+    "감독 Scott Waugh가 맡은 영화 제목은 무엇인가요?",
+    "감독 Lance Oppenheim이 맡은 영화 제목은 무엇인가요?",
+    "감독 Alyce Tzue가 맡은 영화 제목은 무엇인가요?",
+    "Georgia Oakley가 감독한 영화 제목은 무엇인가요?",
+    "Jean-François Richet이 감독한 영화 제목은 무엇인가요?",
+    "빌 헤이더가 출연한 영화 제목은 무엇인가요?",
+    "출연자 제이슨 스타뎀의 영화 제목을 알려주세요.",
+    "Pedro Pascal이 출연한 영화 제목은 무엇인가요?",
+    "출연자 Christy Tate가 출연한 영화 제목은 무엇인가요?",
+    "출연자 John Malkovich가 출연한 영화 제목은 무엇인가요?",
+    "뱅상 카셀, Karim Leklou, Daphné Patakia, Benjamin Voisin, Noémie Lvovsky가 출연한 영화 제목은 무엇인가요?",
+    "Marcus Thomas가 출연한 영화 제목은 무엇인가요?",
+    "피오르의 출연자 중 Sebastian Stan이 출연한 영화 제목을 알려주세요.",
+    "출연자 이름 Jordan Firstman이 출연한 영화 제목은 무엇인가요?",
+    "Aran Murphy가 출연한 영화 제목은 무엇인가요?",
+    "영화 디거의 장르가 뭐야?",
+    "영화 마이클의 장르가 뭐야?",
+    "영화 코요테 vs. 애크미의 장르가 뭐예요?",
+    "영화 '모스키토 볼: 전장의 마지막 터치다운'의 장르를 알려줘.",
+    "어벤져스: 둠스데이의 장르는 무엇인가요?",
+    "영화 폴2: 데드포인트의 장르가 뭐예요?",
+    "영화 'A Dog's Perfect Christmas'의 장르가 무엇인가요?",
+    "영화 제목이 뮤티니인데, 장르가 뭐야?",
+    "영화 웨일폴: 고래에 먹힌 남자의 장르가 뭐야?",
+    "영화 라마야나의 장르가 무엇인지 알려 주세요.",
+    "한국어 영화 제목 '와일드 호스 나인'의 원제는 무엇인가요?",
+    "클라라와 태양의 원제는 무엇인가요?",
+    "영화 '코요테 vs. 애크미'의 원제는 무엇인가요?",
+    "영화 '토이 스토리 5'의 원제는 무엇인가요?",
+    "폴2: 데드포인트의 원제는 무엇인가요?",
+    "드러머 보이 영화의 한국어 제목과 원제 사이의 대응을 알려주세요.",
+    "쉘터의 원제는 무엇인가요?",
+    "영화 '페르마프로스트'의 원제는 무엇인가요?",
+    "스텝스의 원제는 무엇인가요?",
+    "헝거게임 50번째 추첨의 날의 원제는 무엇인가요?",
+    "어벤져스: 둠스데이의 실제 촬영지는 어디야?",
+    "어벤져스: 둠스데이의 제작비는 얼마야?"
+  ],
+  "filters": {
+    "레지던트 이블: 0번째 밤에서 의료 택배 기사 브라이언이 긴급 배달을 위해 향하는 병원은 어디인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 '위커'에서 주인공 여성이 바구니 장인에게 무엇을 부탁했나요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "모스키토 볼: 전장의 마지막 터치다운의 줄거리에 따르면, 진주만 공습 이후 미국 해병대에 자원입대한 대학 미식축구 스타 네 명은 전쟁 중 어떤 것을 깨닫게 되는가?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 '아이 플레이 록키'에서 실베스터가 집세를 내지 못해 처한 상황은 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "양떼들이 직접 해결하기로 결심한 살인 사건은 무엇 때문인가?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 '스트리트 파이터'의 줄거리에서 주인공들이 참여하게 되는 토너먼트는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 '스텝스'에서 신데렐라의 못된 의붓자매 릴리스가 요정 대모의 요술봉을 훔치면서 어떤 일이 벌어지나요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 로즈부시 프루닝에서 둘째 에드가 파헤치기 시작하는 것은 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "베켓 레드펠로가 자신의 정당한 유산을 되찾기 위해 어떤 태도를 보이는가?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "모자 쓴 고양이가 잃어버린 '돌림시계'를 되찾기 위해 떠나는 새로운 모험에서, 이 임무에 함께 도움을 요청하는 남매는 누구인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "류와 켄이 춘리의 제안으로 세계 최강의 파이터들이 모인 대회에 참가하는 영화는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "악명 높은 제국이 무너진 뒤에도 은하계 곳곳에서 잔당 군벌들이 활개를 치고, 현상금 사냥꾼 딘 자린이 어린 제자 그로구와 함께 공화국의 의뢰로 위험한 임무를 받는 영화는 무엇인가?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "유능한 형사가 경찰 일을 떠나려 하던 중 과거의 연쇄 살인 사건이 드러나 괴짜 팀의 도움을 받아 수사를 시작하는 영화는 무엇일까요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "any",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "할리우드 배우가 한 순간의 실수로 얼굴이 크게 훼손된 뒤, 과학자의 나노 기술로 예전의 얼굴을 되찾지만 몸에는 이상한 변화가 시작되고 결국 자신을 공격한 조직에 복수하는 영화는 무엇일까요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "서울 도심의 초고층 빌딩에서 정체불명의 집단 감염사태가 발생하고, 감염자들이 점차 진화해 사람을 식별하며 무리를 지어 생존자들을 공격한다면, 이 영화의 제목은 무엇일까?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "any",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "헤로데 대왕이 새 유대 왕의 탄생 예언을 두려워하고 2세 이하 영아 제거 명령을 내리는 영화는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "줄거리 단서를 보면, 푸들 사육사가 연구 자금을 지원하겠다는 약속으로 대학생을 외딴 목장으로 유인하는 영화는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "아버지의 죽음 뒤 새로운 삶을 시작하는 자매 엘리너와 메리앤의 이야기를 다룬 영화는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "마법 제어 팔찌가 풀리면서 마법의 힘을 깨우게 된 소녀가 마녀들의 세계 ‘헥스’로 향하게 되는 영화는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "마지막 에어벤더인 아바타 아앙이 고대의 거대한 힘을 찾아 나서는 영화는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "감독 John Hamburg가 맡은 영화 제목은 무엇인가요?": {
+      "director_names": [
+        "John Hamburg"
+      ],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "감독 John Patton Ford가 맡은 영화 제목은 무엇인가요?": {
+      "director_names": [
+        "John Patton Ford"
+      ],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "Jason Hand가 감독한 영화 제목은 무엇인가요?": {
+      "director_names": [
+        "Jason Hand"
+      ],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "Erica Rivinoja와 Alessandro Carloni가 감독한 영화의 제목은 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "감독 Jake Szymanski가 맡은 영화 제목은 무엇인가요?": {
+      "director_names": [
+        "Jake Szymanski"
+      ],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "감독 Scott Waugh가 맡은 영화 제목은 무엇인가요?": {
+      "director_names": [
+        "Scott Waugh"
+      ],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "감독 Lance Oppenheim이 맡은 영화 제목은 무엇인가요?": {
+      "director_names": [
+        "Lance Oppenheim"
+      ],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "감독 Alyce Tzue가 맡은 영화 제목은 무엇인가요?": {
+      "director_names": [
+        "Alyce Tzue"
+      ],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "Georgia Oakley가 감독한 영화 제목은 무엇인가요?": {
+      "director_names": [
+        "Georgia Oakley"
+      ],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "Jean-François Richet이 감독한 영화 제목은 무엇인가요?": {
+      "director_names": [
+        "Jean-François Richet"
+      ],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "빌 헤이더가 출연한 영화 제목은 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [
+        "Bill Hader"
+      ],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "출연자 제이슨 스타뎀의 영화 제목을 알려주세요.": {
+      "director_names": [],
+      "cast_names": [
+        "Jason Statham"
+      ],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "Pedro Pascal이 출연한 영화 제목은 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [
+        "Pedro Pascal"
+      ],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "출연자 Christy Tate가 출연한 영화 제목은 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [
+        "Christy Tate"
+      ],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "출연자 John Malkovich가 출연한 영화 제목은 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [
+        "John Malkovich"
+      ],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "뱅상 카셀, Karim Leklou, Daphné Patakia, Benjamin Voisin, Noémie Lvovsky가 출연한 영화 제목은 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [
+        "뱅상 카셀",
+        "Karim Leklou",
+        "Daphné Patakia",
+        "Benjamin Voisin",
+        "Noémie Lvovsky"
+      ],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "Marcus Thomas가 출연한 영화 제목은 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [
+        "Marcus Thomas"
+      ],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "피오르의 출연자 중 Sebastian Stan이 출연한 영화 제목을 알려주세요.": {
+      "director_names": [],
+      "cast_names": [
+        "Sebastian Stan"
+      ],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "출연자 이름 Jordan Firstman이 출연한 영화 제목은 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [
+        "Jordan Firstman"
+      ],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "Aran Murphy가 출연한 영화 제목은 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [
+        "Aran Murphy"
+      ],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 디거의 장르가 뭐야?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 마이클의 장르가 뭐야?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 코요테 vs. 애크미의 장르가 뭐예요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 '모스키토 볼: 전장의 마지막 터치다운'의 장르를 알려줘.": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "어벤져스: 둠스데이의 장르는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 폴2: 데드포인트의 장르가 뭐예요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 'A Dog's Perfect Christmas'의 장르가 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 제목이 뮤티니인데, 장르가 뭐야?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 웨일폴: 고래에 먹힌 남자의 장르가 뭐야?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 라마야나의 장르가 무엇인지 알려 주세요.": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "한국어 영화 제목 '와일드 호스 나인'의 원제는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "클라라와 태양의 원제는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 '코요테 vs. 애크미'의 원제는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 '토이 스토리 5'의 원제는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": 2026,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "폴2: 데드포인트의 원제는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "드러머 보이 영화의 한국어 제목과 원제 사이의 대응을 알려주세요.": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "쉘터의 원제는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "영화 '페르마프로스트'의 원제는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "스텝스의 원제는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "헝거게임 50번째 추첨의 날의 원제는 무엇인가요?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "어벤져스: 둠스데이의 실제 촬영지는 어디야?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    },
+    "어벤져스: 둠스데이의 제작비는 얼마야?": {
+      "director_names": [],
+      "cast_names": [],
+      "genres": [],
+      "genre_match": "all",
+      "release_year": null,
+      "release_months": [],
+      "original_language": null,
+      "min_vote_average": null,
+      "max_vote_average": null
+    }
+  }
+}

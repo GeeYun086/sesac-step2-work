@@ -1,0 +1,2715 @@
+{
+  "settings": {
+    "selected_search_setting": "둘 다",
+    "baseline": "5단계 DeepEval 판사 모델",
+    "document_backed_questions": 60,
+    "out_of_document_questions": 2,
+    "out_of_document_metrics": [
+      "Answer Correctness"
+    ],
+    "max_concurrent": 5
+  },
+  "comparison": {
+    "Faithfulness": {
+      "baseline_mean": 0.7722,
+      "selected_mean": 0.8911,
+      "selected_minus_baseline": 0.1189,
+      "baseline_n": 60,
+      "selected_n": 60
+    },
+    "Answer Relevancy": {
+      "baseline_mean": 0.8514,
+      "selected_mean": 0.8633,
+      "selected_minus_baseline": 0.0119,
+      "baseline_n": 60,
+      "selected_n": 60
+    },
+    "Answer Correctness": {
+      "baseline_mean": 0.8468,
+      "selected_mean": 0.9129,
+      "selected_minus_baseline": 0.0661,
+      "baseline_n": 62,
+      "selected_n": 62
+    },
+    "Context Precision": {
+      "baseline_mean": 0.8222,
+      "selected_mean": 0.975,
+      "selected_minus_baseline": 0.1528,
+      "baseline_n": 60,
+      "selected_n": 60
+    },
+    "Context Recall": {
+      "baseline_mean": 0.85,
+      "selected_mean": 1.0,
+      "selected_minus_baseline": 0.15,
+      "baseline_n": 60,
+      "selected_n": 60
+    },
+    "Context Relevancy": {
+      "baseline_mean": 0.2055,
+      "selected_mean": 0.3581,
+      "selected_minus_baseline": 0.1526,
+      "baseline_n": 60,
+      "selected_n": 60
+    }
+  },
+  "baseline_question_type_means": {
+    "감독으로 영화 찾기": {
+      "mean": 0.527,
+      "n_scores": 60,
+      "n_questions": 10
+    },
+    "문서 밖 질문": {
+      "mean": 1.0,
+      "n_scores": 2,
+      "n_questions": 2
+    },
+    "장르 확인": {
+      "mean": 0.8656,
+      "n_scores": 60,
+      "n_questions": 10
+    },
+    "줄거리 단서로 영화 찾기": {
+      "mean": 0.8543,
+      "n_scores": 60,
+      "n_questions": 10
+    },
+    "줄거리 세부 확인": {
+      "mean": 0.8337,
+      "n_scores": 60,
+      "n_questions": 10
+    },
+    "출연진으로 영화 찾기": {
+      "mean": 0.462,
+      "n_scores": 60,
+      "n_questions": 10
+    },
+    "한국어 제목과 원제 확인": {
+      "mean": 0.8004,
+      "n_scores": 60,
+      "n_questions": 10
+    }
+  },
+  "selected_report": {
+    "metrics": {
+      "Faithfulness": {
+        "mean": 0.8911,
+        "n": 60
+      },
+      "Answer Relevancy": {
+        "mean": 0.8633,
+        "n": 60
+      },
+      "Answer Correctness": {
+        "mean": 0.9129,
+        "n": 62
+      },
+      "Context Precision": {
+        "mean": 0.975,
+        "n": 60
+      },
+      "Context Recall": {
+        "mean": 1.0,
+        "n": 60
+      },
+      "Context Relevancy": {
+        "mean": 0.3581,
+        "n": 60
+      }
+    },
+    "question_types": {
+      "감독으로 영화 찾기": {
+        "Faithfulness": 0.98,
+        "Answer Relevancy": 0.88,
+        "Answer Correctness": 0.98,
+        "Context Precision": 0.95,
+        "Context Recall": 1.0,
+        "Context Relevancy": 0.759
+      },
+      "문서 밖 질문": {
+        "Faithfulness": null,
+        "Answer Relevancy": null,
+        "Answer Correctness": 1.0,
+        "Context Precision": null,
+        "Context Recall": null,
+        "Context Relevancy": null
+      },
+      "장르 확인": {
+        "Faithfulness": 1.0,
+        "Answer Relevancy": 1.0,
+        "Answer Correctness": 1.0,
+        "Context Precision": 1.0,
+        "Context Recall": 1.0,
+        "Context Relevancy": 0.1194
+      },
+      "줄거리 단서로 영화 찾기": {
+        "Faithfulness": 0.9667,
+        "Answer Relevancy": 0.85,
+        "Answer Correctness": 0.97,
+        "Context Precision": 1.0,
+        "Context Recall": 1.0,
+        "Context Relevancy": 0.3679
+      },
+      "줄거리 세부 확인": {
+        "Faithfulness": 0.9,
+        "Answer Relevancy": 0.85,
+        "Answer Correctness": 0.99,
+        "Context Precision": 1.0,
+        "Context Recall": 1.0,
+        "Context Relevancy": 0.2192
+      },
+      "출연진으로 영화 찾기": {
+        "Faithfulness": 0.7,
+        "Answer Relevancy": 0.6,
+        "Answer Correctness": 0.52,
+        "Context Precision": 0.9,
+        "Context Recall": 1.0,
+        "Context Relevancy": 0.5583
+      },
+      "한국어 제목과 원제 확인": {
+        "Faithfulness": 0.8,
+        "Answer Relevancy": 1.0,
+        "Answer Correctness": 1.0,
+        "Context Precision": 1.0,
+        "Context Recall": 1.0,
+        "Context Relevancy": 0.1247
+      }
+    }
+  },
+  "selected_score_records": [
+    {
+      "question_id": 1,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 동일하게 '라쿤 시티 종합 병원'을 정확히 언급하여 핵심 사실이 일치합니다. 다만 정답 답변에는 없는 '브라이언은 긴급 배달을 맡아 심야에 그 병원으로 향합니다'라는 추가 서술이 포함되어 있으나, 이는 입력 질문의 맥락과 부합하며 핵심 사실을 왜곡하지 않으므로 감점 사유가 되지 않습니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 1,
+      "metric": "Answer Relevancy",
+      "score": 0.3333333333333333,
+      "passed": false,
+      "reason": "점수가 0.33인 이유는 질문에 대한 답변이 일부 관련은 있지만 완전하지 않기 때문입니다. 1번 문서에서 브라이언이 향하는 병원에 대한 정보가 일부 언급되었으나, 질문에서 요구하는 구체적인 병원 이름이 명확히 제시되지 않아 감점되었습니다."
+    },
+    {
+      "question_id": 1,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 첫 번째 문서가 질문에 필요한 정보를 정확히 포함하고 있어 정답 도출에 완전히 기여했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 1,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 1번 문서의 내용으로 뒷받침되어 감점 항목이 전혀 없기 때문입니다."
+    },
+    {
+      "question_id": 1,
+      "metric": "Context Relevancy",
+      "score": 0.058823529411764705,
+      "passed": false,
+      "reason": "점수가 0.06으로 낮은 이유는 검색된 문서 중 1번 문서에서 질문과 관련 있다고 판단된 문장이 단 하나뿐이고, 나머지 15개 문서는 질문과 무관하다고 평가되었기 때문입니다. 감점된 항목은 관련 문장이 1개뿐이라는 점으로, 의료 택배 기사 브라이언이 긴급 배달을 위해 라쿤 시티 종합 병원으로 향한다는 내용만 확인되었고 다른 문서에서는 해당 정보를 찾을 수 없어 점수가 낮게 산출되었습니다."
+    },
+    {
+      "question_id": 1,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없으므로 점수가 1.00입니다. 검색된 문서와 충돌하는 주장이 전혀 없어 모든 주장이 검색된 문서로 뒷받침됩니다."
+    },
+    {
+      "question_id": 2,
+      "metric": "Answer Correctness",
+      "score": 0.9,
+      "passed": true,
+      "reason": "답은 '주인공 여성이 바구니 장인에게 무엇을 부탁했는지'에 대해 '고리버들로 남편을 엮어 달라고 부탁했다'고 서술하여 정답 답변의 핵심 사실(고리버들로 남편을 엮어 달라고 부탁)과 일치합니다. 다만 정답 답변에 포함된 '마을의 바구니 장인을 찾아가'라는 맥락이 답에는 생략되어 있어 세부 정보의 완전성 측면에서 약간의 감점 사유가 됩니다. 그러나 핵심 요청 내용은 정확히 일치하므로 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 2,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없었기 때문입니다. 검색된 문서들이 영화 '위커'에서 주인공 여성이 바구니 장인에게 부탁한 내용에 대해 정확히 답변하고 있어 감점 요소가 없었습니다."
+    },
+    {
+      "question_id": 2,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서가 질문에서 묻는 주인공 여성의 바구니 장인 부탁 내용을 정확히 명시하고 있어 정답 답변 작성에 직접 쓸모 있다고 판정되었고, 2번과 3번 문서는 질문과 전혀 관련 없는 다른 영화 정보라 쓸모 없다고 판정되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 2,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변의 모든 문장이 1번 문서의 줄거리에 명시된 내용과 일치하여 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 2,
+      "metric": "Context Relevancy",
+      "score": 0.35714285714285715,
+      "passed": false,
+      "reason": "검색된 문서에서 질문과 직접 관련된 문장이 1개뿐이어서 점수가 0.36으로 낮게 나왔습니다. 1번 문서의 첫 문장만 주인공이 바구니 장인에게 고리버들로 남편을 엮어 달라고 부탁한 내용을 담고 있고, 나머지 문장들은 주인공의 배경이나 마을 반응 등 질문의 핵심과 거리가 있어 감점되었습니다."
+    },
+    {
+      "question_id": 2,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없으므로 점수는 1.00입니다. 검색된 문서와 모순되는 주장이 하나도 없어 감점 없이 만점을 받았습니다."
+    },
+    {
+      "question_id": 3,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변의 핵심 사실인 '전우애의 힘과 전쟁의 대가'를 모두 포함하고 있으며, 추가적인 맥락(진주만 공습 이후 해병대 자원입대, 대학 미식축구 스타 네 명, 전쟁을 겪으며)을 덧붙여 서술했을 뿐 내용상 모순이나 누락이 없다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 3,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 irrelevant_statements가 빈 목록이므로 질문과 관련 없다고 판단된 문장이 하나도 없기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 3,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서가 질문에서 묻는 전쟁 중 깨닫게 되는 내용을 줄거리에 직접 명시하고 있어 정답 구성에 쓸모 있다고 판정되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 3,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 뒷받침되기 때문입니다. 감점된 항목은 없으며, 1번 문서의 줄거리 부분에 정답 답변과 동일한 문장이 그대로 등장하여 직접 인용된 문장으로 확인되었기 때문입니다."
+    },
+    {
+      "question_id": 3,
+      "metric": "Context Relevancy",
+      "score": 0.5714285714285714,
+      "passed": true,
+      "reason": "점수가 0.57인 이유는 검색된 문서에서 질문과 관련된 문장들이 포함되어 있지만, 질문에서 묻는 '전쟁 중 깨닫게 되는 것'에 대한 직접적인 답변이 일부 문장에서만 부분적으로 언급되고 다른 문장들은 자원입대 사실이나 경기 출전 같은 배경 정보만 제공하기 때문입니다. 특히 '전우애의 힘과 전쟁의 대가를 깨닫는다'는 문장이 관련 근거로 포함되었으나, 이 내용이 질문의 핵심을 완전히 충족하지 못하고 다른 문장들은 깨달음보다는 사건 서술에 치중되어 있어 관련도 점수가 감점된 것으로 보입니다."
+    },
+    {
+      "question_id": 3,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 주장이 없어 점수가 1.00입니다. 검색된 문서에서 모순되는 내용이 발견되지 않았고, 모든 주장이 검색된 문서로 뒷받침됩니다."
+    },
+    {
+      "question_id": 4,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "실제 출력(답)은 정답 답변의 핵심 사실인 '집세를 내지 못해 거리에서 잠을 청하는 신세가 된다'는 내용을 정확히 포함하고 있습니다. 다만 정답 답변에는 없는 '오디션마다 깡패 2 같은 단역만 전전하다'라는 추가 정보가 포함되어 있으나, 이는 핵심 사실과 충돌하지 않으며 질문의 요지에 부합하는 내용입니다. 따라서 평가 기준에 따라 핵심 사실이 누락되지 않았고 다른 사실로 인한 감점 사유도 없으므로 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 4,
+      "metric": "Answer Relevancy",
+      "score": 0.6666666666666666,
+      "passed": true,
+      "reason": "점수가 0.67인 이유는 답변이 질문에 포함된 핵심 정보인 영화 제목 '아이 플레이 록키'와 실베스터의 집세 미납 상황을 정확히 다루었으나, 해당 상황에 대한 설명이 다소 불완전하거나 구체적이지 않아 감점되었기 때문입니다."
+    },
+    {
+      "question_id": 4,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 첫 번째 문서가 질문에 정확히 부합하는 정보를 포함하고 있어 정답 도출에 쓸모가 있다고 판정되었고, 나머지 문서들은 질문과 무관하여 쓸모가 없다고 판정되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 4,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 문장이 1번 문서의 줄거리 내용과 정확히 일치하여 모든 문장이 검색된 문서로 뒷받침되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 4,
+      "metric": "Context Relevancy",
+      "score": 0.25,
+      "passed": false,
+      "reason": "검색된 1번 문서에서 집세를 내지 못해 거리에서 잠을 청하는 신세가 되었다는 관련 문장이 확인되어 기본 점수가 부여되었으나, 질문이 묻는 '아이 플레이 록키'라는 영화 제목과 실베스터가 처한 상황에 대한 직접적인 언급이 문서에 포함되어 있지 않아 점수가 0.25로 낮게 산출되었습니다."
+    },
+    {
+      "question_id": 4,
+      "metric": "Faithfulness",
+      "score": 0.5,
+      "passed": true,
+      "reason": "검색된 문서로 확인되지 않는 주장이 있어 감점되었고, 그 외 감점된 주장의 이유는 따로 적히지 않아 점수가 0.50입니다."
+    },
+    {
+      "question_id": 5,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답과 정답 답변은 모두 양떼가 아끼던 양치기가 의문의 죽임을 당한 채 발견된 것이 살인 사건 해결의 계기라는 핵심 사실을 동일하게 전달하고 있다. 정답 답변의 주요 사실(양치기, 의문의 죽음, 발견)이 답에 모두 포함되어 있으며, 누락된 핵심 사실이나 다른 사실이 없다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 5,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 답변이 질문의 핵심을 정확히 짚어냈기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 5,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 첫 번째 문서가 질문에 정확히 답하는 내용을 담고 있어 가장 높은 유용성 판정을 받았고, 나머지 문서들은 질문과 무관하여 유용하지 않다고 판정되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 5,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 문장이 1번 문서의 줄거리에 명시된 내용과 정확히 일치하여 모든 문장이 검색된 문서로 뒷받침되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 5,
+      "metric": "Context Relevancy",
+      "score": 0.25,
+      "passed": false,
+      "reason": "검색된 1번 문서에서 질문과 관련 있다고 판단한 문장이 하나뿐이고, 해당 문장이 질문에 대한 직접적인 답변(살인 사건의 원인)을 포함하지 않아 점수가 0.25로 낮게 산출되었습니다. 감점된 항목은 관련 문장이 하나뿐이며 원인 정보가 누락된 점입니다."
+    },
+    {
+      "question_id": 5,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 주장이 없어 점수가 1.00입니다. 검색된 문서와 충돌하는 내용이 전혀 없으므로 감점 없이 만점을 받았습니다."
+    },
+    {
+      "question_id": 6,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 핵심 사실인 '월드 워리어 토너먼트'가 정확히 일치하며, 질문의 의도에 맞게 주인공들이 참여하는 토너먼트를 올바르게 제시했습니다. expected_output의 핵심 내용이 누락되지 않았고 다른 사실도 없으므로 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 6,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 정확히 답하고 있으며, 질문과 관련 없다고 판단된 문장이 없기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 6,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서에서 '월드 워리어 토너먼트'가 직접 명시되어 있어 정답을 명확히 뒷받침하므로 점수가 1.00입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 6,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 문장이 1번 문서의 줄거리에 명시된 내용과 정확히 일치하여 모든 문장이 검색된 문서로 뒷받침되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 6,
+      "metric": "Context Relevancy",
+      "score": 0.1111111111111111,
+      "passed": false,
+      "reason": "점수가 0.11인 이유는 관련 문장이 1개뿐이고, 나머지 7개 문서는 질문과 무관하다고 판단되어 대부분 감점되었기 때문입니다. 감점된 항목은 1번 문서를 제외한 모든 문서가 질문과 관련이 없다는 점입니다."
+    },
+    {
+      "question_id": 6,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 주장이 없어 점수가 1.00입니다. 검색된 문서와 충돌하는 내용이 전혀 없으므로 감점 사유가 없습니다."
+    },
+    {
+      "question_id": 7,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변의 핵심 내용인 '우리가 알던 동화 속 이야기가 완전히 뒤집힙니다'를 포함하고 있으며, 영화 제목과 인물 이름 등 부가 설명을 덧붙였지만 정답 답변과 배치되는 다른 사실은 없습니다. 평가 기준에 따라 핵심 사실이 빠지지 않았고 다른 사실이 없으므로 높은 점수를 줍니다."
+    },
+    {
+      "question_id": 7,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 완전히 부합하여 감점 요소가 전혀 없었기 때문입니다. 질문과 관련 없다고 판단된 문장이 없고, 답변이 영화 '스텝스'에서 릴리스가 요정 대모의 요술봉을 훔친 후 벌어지는 사건을 정확히 설명하여 모든 평가 기준을 충족했습니다."
+    },
+    {
+      "question_id": 7,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색 순위 1번 문서가 질문의 상황을 직접적으로 뒷받침하여 감점 없이 1.00점을 받았습니다. 2번 문서와 3번 문서는 질문과 무관하여 감점 대상이었으나, 1번 문서의 명확한 근거 덕분에 최종 점수는 1.00으로 유지되었습니다."
+    },
+    {
+      "question_id": 7,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변의 문장이 1번 문서의 줄거리 부분에 그대로 등장하여 완전히 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 7,
+      "metric": "Context Relevancy",
+      "score": 0.09090909090909091,
+      "passed": false,
+      "reason": "점수가 0.09인 이유는 검색된 문서 중 1번 문서의 관련 문장 하나만 질문과 직접적으로 연결되고, 나머지 문서들은 질문과 무관한 내용이기 때문입니다. 감점된 항목은 질문과 관련 없는 문서들이 다수 포함되어 있어 전체적인 관련성이 낮았기 때문입니다."
+    },
+    {
+      "question_id": 7,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없으므로 점수가 1.00입니다. 검색된 문서와 충돌하는 주장이 하나도 없어 모든 주장이 검색된 문서로 뒷받침됩니다."
+    },
+    {
+      "question_id": 8,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변의 핵심 사실인 '어머니의 죽음을 둘러싼 잔혹한 진실'을 정확히 포함하고 있으며, 표현 방식만 다를 뿐 내용이 완전히 일치한다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 8,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 정확히 부합하여 감점된 항목이 없기 때문입니다. 검색된 문서 중 1번 문서에서 영화 로즈부시 프루팅의 둘째 에드가가 파헤치기 시작하는 대상이 명확히 제시되어 답변이 정확하게 생성되었습니다."
+    },
+    {
+      "question_id": 8,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서에 둘째 에드가 어머니의 죽음을 둘러싼 잔혹한 진실을 파헤치기 시작한다는 내용이 정확히 포함되어 있어 질문에 대한 답변을 제공할 수 있으므로 점수가 1.00입니다. 2번 문서와 3번 문서는 각각 다른 영화의 정보로 질문과 무관하여 감점 대상이지만, 1번 문서가 충분한 정보를 제공했기 때문에 감점이 반영되지 않았습니다."
+    },
+    {
+      "question_id": 8,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 문장이 1번 문서의 줄거리에 명시된 내용과 정확히 일치하여 모든 문장이 검색된 문서로 뒷받침되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 8,
+      "metric": "Context Relevancy",
+      "score": 0.1,
+      "passed": false,
+      "reason": "점수가 0.10인 이유는 질문과 관련 있다고 판단된 문장이 하나뿐이고, 나머지 9개 문장은 모두 관련 없다고 평가되어 대부분의 검색 결과가 질문과 무관했기 때문입니다. 감점된 항목은 관련 없는 문장이 다수 포함된 것으로, 검색된 문서들 중 1번 문서를 제외한 대부분의 문서에서 질문과 연결되는 내용을 찾지 못한 것이 문제입니다."
+    },
+    {
+      "question_id": 8,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없으므로 점수는 1.00입니다. 검색된 문서와 충돌하는 주장이 전혀 없어 감점이 발생하지 않았습니다."
+    },
+    {
+      "question_id": 9,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답과 정답 답변은 베켓 레드펠로의 태도에 대해 거의 동일한 내용을 담고 있다. '그 어떤 수단도 가리지 않으며, 가로막는 친척이 몇 명이든 상관없이 행동한다'는 핵심 사실이 모두 포함되어 있고, 사실 관계도 일치한다. 유일한 차이는 종결 어미('행동합니다' 대 '행동한다')로, 이는 의미상 차이가 없는 사소한 표현 차이이므로 감점할 만한 사항이 아니다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 9,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 감점 항목이 하나도 없기 때문입니다. irrelevant_statements가 빈 목록이므로 질문과 관련 없다고 판단된 문장이 없고, 베켓 레드펠로가 정당한 유산을 되찾기 위해 보이는 태도를 묻는 질문에 대해 검색된 문서들이 모두 적절한 근거를 제공하여 감점 없이 만점을 받았습니다."
+    },
+    {
+      "question_id": 9,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서가 베켓 레드펠로가 정당한 유산을 되찾기 위해 어떤 수단도 가리지 않는다는 태도를 정확히 명시하고 있어 기대 출력과 완전히 일치하기 때문입니다. 2번 문서와 3번 문서는 각각 위커와 로즈부시 프루닝이라는 영화의 줄거리로 질문과 무관하여 쓸모가 없지만, 첫 번째 검색 문서가 정답을 만드는 데 충분히 기여했으므로 감점 없이 만점을 받았습니다."
+    },
+    {
+      "question_id": 9,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 1번 문서의 줄거리 부분에서 그대로 인용되어 완전히 뒷받침되었기 때문입니다. 감점된 항목은 없으며, unsupportive_reasons가 빈 목록인 것에서 알 수 있듯이 검색된 문서로 뒷받침되지 않는 문장이 하나도 없습니다."
+    },
+    {
+      "question_id": 9,
+      "metric": "Context Relevancy",
+      "score": 0.125,
+      "passed": false,
+      "reason": "검색된 문서에서 질문과 관련된 문장이 하나 포함되어 있지만, 해당 문장이 베켓 레드펠로의 구체적인 태도를 명시적으로 서술하지 않고 수단과 방법을 가리지 않는다는 포괄적인 표현만 담고 있어 관련성이 낮게 평가되어 0.12점이 부여되었습니다."
+    },
+    {
+      "question_id": 9,
+      "metric": "Faithfulness",
+      "score": 0.5,
+      "passed": true,
+      "reason": "점수가 0.50인 이유는 감점된 주장의 이유가 (Ambiguous) None으로 기록되어, 검색된 문서로 확인되지 않는 주장이 있었으나 판사가 구체적인 이유를 따로 적지 않았기 때문입니다."
+    },
+    {
+      "question_id": 10,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답과 정답 답변 모두 가비와 세바스찬 남매를 정확히 언급하고 있어 핵심 사실이 일치합니다. expected_output의 주요 정보인 남매의 이름(가비, 세바스찬)이 actual_output에 누락되지 않았으며, 다른 사실 관계도 없습니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 10,
+      "metric": "Answer Relevancy",
+      "score": 0.5,
+      "passed": true,
+      "reason": "점수가 0.50인 이유는 답변이 질문에 완전히 답하지 못했기 때문입니다. 질문에서 묻는 '함께 도움을 요청하는 남매'의 이름을 구체적으로 제시하지 않고, 모자 쓴 고양이와 돌림시계에 대한 일반적인 설명만 포함되어 있어 핵심 정보가 누락되었습니다."
+    },
+    {
+      "question_id": 10,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 첫 번째 문서가 질문에 필요한 남매의 이름을 정확히 제공하여 정답 구성에 완전히 기여했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 10,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 완전히 뒷받침되기 때문입니다. 감점된 항목이 없으며, 1번 문서의 줄거리에 '가비'와 '세바스찬'이 남매로 등장한다는 내용이 명시되어 있어 해당 문장을 뒷받침합니다."
+    },
+    {
+      "question_id": 10,
+      "metric": "Context Relevancy",
+      "score": 0.2777777777777778,
+      "passed": false,
+      "reason": "점수가 0.28인 이유는 검색된 문서 중 1번 문서와 4번 문서에서 남매의 이름이 언급되지 않아 질문의 핵심 정보를 충분히 제공하지 못했기 때문입니다. 감점된 항목은 남매 '가비'와 '세바스찬'을 구체적으로 지목하지 않은 문장들로, 이들이 임무에 함께 도움을 요청하는 대상이라는 점을 명확히 밝히지 못한 것이 문제입니다."
+    },
+    {
+      "question_id": 10,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서들과 답변의 주장이 모두 일치하여 모순이 전혀 발견되지 않았기 때문입니다."
+    },
+    {
+      "question_id": 11,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 '스트리트 파이터(Street Fighter)'를 정확히 언급하여 정답 답변과 핵심 사실이 일치한다. 다만 '월드 워리어 토너먼트'라는 세부 명칭이 추가되었으나, 이는 정답 답변의 핵심 사실(영화 제목)을 훼손하지 않으므로 감점 사유가 되지 않는다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 11,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없었기 때문입니다. 검색된 문서들이 질문에 필요한 정보를 충분히 포함하고 있어 감점된 항목이 없습니다."
+    },
+    {
+      "question_id": 11,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색 순위 1번 문서가 질문과 정확히 일치하여 정답을 완전히 뒷받침하므로 감점 없이 1.00점을 받았습니다. 2번 문서와 3번 문서는 질문과 무관하여 쓸모가 없었지만, 이미 1번 문서에서 충분한 근거가 확보되어 점수에 영향을 주지 않았습니다."
+    },
+    {
+      "question_id": 11,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 1번 문서의 제목 정보에서 '제목: 스트리트 파이터'라고 명시된 내용으로 직접 뒷받침되어 감점된 항목이 없기 때문입니다."
+    },
+    {
+      "question_id": 11,
+      "metric": "Context Relevancy",
+      "score": 0.08333333333333333,
+      "passed": false,
+      "reason": "점수가 0.08로 낮은 이유는 검색된 문서에서 질문과 관련 있다고 판단한 문장이 단 하나뿐이고, 나머지 10개 문장은 모두 질문과 무관하다고 평가되었기 때문입니다. 관련 문장은 류와 켄이 춘리의 제안으로 세계 최강의 파이터들이 모인 대회에 참가한다는 내용을 담고 있어 질문과 일치하지만, 다른 문서들은 해당 정보를 제공하지 못해 점수가 크게 감점되었습니다."
+    },
+    {
+      "question_id": 11,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 모순이 발견되지 않아 점수가 1.00입니다."
+    },
+    {
+      "question_id": 12,
+      "metric": "Answer Correctness",
+      "score": 0.7,
+      "passed": true,
+      "reason": "답은 정답 답변과 영화 제목이 일치하지만, 정답 답변에 없는 '감독은 존 파브로입니다'라는 정보를 추가로 포함하고 있다. 평가 단계 3에 따라 정답 답변과 다른 사실이 있으면 크게 감점해야 하므로, 불필요한 추가 정보로 인해 감점한다. 다만 핵심 사실인 영화 제목은 정확히 일치하므로 완전히 틀린 것은 아니다."
+    },
+    {
+      "question_id": 12,
+      "metric": "Answer Relevancy",
+      "score": 0.75,
+      "passed": true,
+      "reason": "점수가 0.75인 이유는 답변이 질문에 포함된 핵심 요소(제국 멸망 후 잔당 군벌, 현상금 사냥꾼 딘 자린과 그로구, 공화국 의뢰 임무)를 대부분 정확히 반영하여 기본 점수는 높았으나, 답변에 포함된 감독 정보가 질문에서 요구하는 영화 식별과 직접적인 관련이 없는 부가 정보로 판단되어 감점되었기 때문입니다."
+    },
+    {
+      "question_id": 12,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 검색된 문서 중 1번 문서만 정답 도출에 쓸모 있다고 판정되었고, 1번 문서가 첫 번째 순위에 배치되어 가장 높은 가중치를 받았기 때문입니다. 감점된 항목은 없습니다. 2번 문서와 3번 문서는 각각 듄과 호프에 대한 내용으로 입력의 은하계 배경, 현상금 사냥꾼, 딘 자린, 그로구, 공화국 의뢰 등의 요소와 무관하여 쓸모 없다고 판정되었으나, 모두 1번 문서보다 낮은 순위에 있어 점수에 영향을 주지 않았습니다."
+    },
+    {
+      "question_id": 12,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변의 모든 문장이 검색된 문서로 뒷받침되어 감점 항목이 없으므로 점수가 1.00입니다."
+    },
+    {
+      "question_id": 12,
+      "metric": "Context Relevancy",
+      "score": 0.3333333333333333,
+      "passed": false,
+      "reason": "검색된 문서에서 질문과 관련 있다고 판단한 문장이 1개뿐이어서 점수가 0.33으로 낮게 나왔습니다. 감점된 이유는 관련 문장이 제목, 원제, 장르, 감독, 출연, 줄거리 등 여러 항목으로 나뉘어 있지만, 평가에서는 이를 하나의 관련 진술로만 세었기 때문입니다. 줄거리 문장은 질문의 제국 잔당 군벌, 현상금 사냥꾼 딘 자린, 어린 제자 그로구, 공화국의 의뢰 등 핵심 요소를 모두 담고 있어 내용은 정확하지만, 관련 진술 수가 적어 점수가 낮아졌습니다."
+    },
+    {
+      "question_id": 12,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 점수가 1.00인 것은 생성된 답변이 검색된 문서들과 모순되지 않으며, 모든 주장이 검색된 문서에 의해 뒷받침되거나 문서와 충돌하지 않기 때문입니다."
+    },
+    {
+      "question_id": 13,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 '씬'이라는 영화 제목을 정확히 제시했고, 정답 답변과 일치한다. 다만 원제 표기(சீன்)와 줄거리 설명이 추가되었으나 핵심 사실(제목)에 오류가 없고 빠진 핵심 사실도 없으므로 감점 사유가 없다."
+    },
+    {
+      "question_id": 13,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 정확히 부합하여 감점 요소가 전혀 없었기 때문입니다. 질문과 관련 없다고 판단된 문장이 없고, 답변이 영화 제목을 올바르게 제시하여 모든 평가 기준을 충족했습니다."
+    },
+    {
+      "question_id": 13,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서가 질문의 핵심 요소인 유능한 형사, 경찰 일을 떠나려는 상황, 과거 연쇄 살인 사건, 괴짜 팀의 도움이라는 줄거리를 정확히 제공하여 정답 도출에 직접적으로 유용했기 때문입니다. 2번 문서와 3번 문서는 각각 양 떼가 살인 사건을 해결하는 코미디 영화와 특수부대 출신 인물이 음모를 추적하는 액션 영화로, 질문에서 요구하는 설정과 전혀 관련이 없어 유용하지 않았지만, 가장 유용한 1번 문서가 검색 순위 첫 번째에 있어 감점 없이 만점을 받았습니다."
+    },
+    {
+      "question_id": 13,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변의 유일한 문장이 1번 문서의 '제목: 씬' 부분에서 영화 제목이 '씬'임을 확인할 수 있어 완전히 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 13,
+      "metric": "Context Relevancy",
+      "score": 0.2,
+      "passed": false,
+      "reason": "점수가 0.20인 이유는 검색된 문서 중 1번 문서만 질문과 관련이 있다고 판단되었고, 나머지 문서들은 관련 문장이 없어 감점되었기 때문입니다. 1번 문서의 줄거리 문장은 질문의 핵심 내용과 일치하지만, 제목과 감독·출연진 정보만 있는 다른 문서들은 질문과 무관하여 점수가 낮게 산출되었습니다."
+    },
+    {
+      "question_id": 13,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없어 점수가 1.00입니다. 검색된 문서와 충돌하는 주장이 전혀 없었기 때문입니다."
+    },
+    {
+      "question_id": 14,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 동일하게 '클레이페이스'를 제시했으므로 핵심 영화 제목이 정확히 일치한다. 다만 정답 답변은 제목만 요구한 반면, 답은 줄거리 설명을 추가로 포함하고 있다. 이는 평가 기준에서 감점 사유로 명시된 다른 사실이나 누락에 해당하지 않으며, 핵심 사실이 빠지지 않았고 다른 사실도 없으므로 높은 점수를 준다."
+    },
+    {
+      "question_id": 14,
+      "metric": "Answer Relevancy",
+      "score": 0.0,
+      "passed": false,
+      "reason": "점수가 0.00인 이유는 검색된 문서들이 질문과 전혀 관련이 없기 때문입니다. 질문에서 요구하는 할리우드 배우의 얼굴 훼손, 나노 기술을 통한 얼굴 복원, 몸의 이상 변화, 복수라는 핵심 요소들이 어떤 문서에도 포함되어 있지 않아 감점 없이 전체 점수가 0점이 되었습니다."
+    },
+    {
+      "question_id": 14,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서가 질문의 핵심 요소인 할리우드 배우의 얼굴 훼손, 나노 기술을 통한 얼굴 복원, 몸의 이상 변화, 조직에 대한 복수라는 줄거리를 정확히 담고 있어 예상 출력인 '클레이페이스'를 도출하는 데 직접적으로 유용했기 때문에 점수가 1.00입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 14,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 '클레이페이스'가 1번 문서의 제목과 정확히 일치하여 1번 문서에서 직접 확인 가능하므로, 모든 문장이 검색된 문서로 뒷받침되어 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 14,
+      "metric": "Context Relevancy",
+      "score": 0.125,
+      "passed": false,
+      "reason": "점수가 0.12로 낮은 이유는 검색된 문서 중 1번 문서의 줄거리 문장이 질문의 핵심 요소들과 대부분 일치하지만, 제목과 출연진 등 부가 정보가 함께 포함되어 있어 관련 문장만으로 보기에는 일부 불필요한 내용이 감점 요인으로 작용했기 때문입니다."
+    },
+    {
+      "question_id": 14,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 검색된 문서와 모순되는 주장이 전혀 없어 점수가 1.00입니다."
+    },
+    {
+      "question_id": 15,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 정확히 일치하여 '군체'라는 영화 제목을 올바르게 제시했습니다. 평가 기준에 따라 핵심 사실(제목)이 누락되지 않았고, 다른 사실이 포함되지도 않았으며, 답변 불가 상황도 아니므로 모든 평가 단계를 충족합니다."
+    },
+    {
+      "question_id": 15,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 완전히 부합하여 감점된 항목이 없기 때문입니다. 질문에서 요구한 영화 제목을 정확히 제시하였고, 관련 없는 진술도 없어 모든 평가 기준을 충족했습니다."
+    },
+    {
+      "question_id": 15,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서가 입력의 상황과 정확히 일치하여 정답 답변 작성에 유용하다고 판정되었고, 나머지 문서들은 모두 무관하다고 판정되어 감점 없이 만점 1.00점이 부여되었습니다."
+    },
+    {
+      "question_id": 15,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 유일한 문장이 1번 문서의 제목 '군체'와 정확히 일치하여 해당 문서에서 직접 추출할 수 있기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 15,
+      "metric": "Context Relevancy",
+      "score": 0.9333333333333333,
+      "passed": true,
+      "reason": "점수가 0.93인 이유는 검색된 문서 중 1번 문서의 줄거리가 질문에서 묘사한 서울 도심 초고층 빌딩의 집단 감염, 감염자의 진화 및 무리 공격, 생존자 구조 시도 등 핵심 설정과 거의 일치하여 높은 관련성을 보였기 때문입니다. 다만 2번 문서도 공포·SF 장르와 정체불명 존재의 증가라는 점에서 일부 유사성이 있어 완벽한 일치에는 미치지 못해 소폭 감점된 것으로 보입니다."
+    },
+    {
+      "question_id": 15,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서와 답변 사이에 모순이 전혀 발견되지 않았기 때문입니다."
+    },
+    {
+      "question_id": 16,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 핵심 영화 제목이 일치하며, 입력의 세부 조건(헤로데 대왕, 새 유대 왕 탄생 예언, 2세 이하 영아 제거 명령)을 모두 반영하고 있다. 다만 정답 답변에는 없는 부제와 영어 제목이 추가되었으나, 이는 핵심 사실을 훼손하지 않으므로 감점 사유가 되지 않는다."
+    },
+    {
+      "question_id": 16,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 정확히 부합하여 질문과 관련 없는 문장이 하나도 없고, 헤로데 대왕이 새 유대 왕의 탄생 예언을 두려워하며 2세 이하 영아 제거 명령을 내리는 영화로 '네티비티 스토리'나 '헤로데의 아기 학살' 등을 올바르게 제시했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 16,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색된 문서 중 1번 문서만 질문에 정확히 부합하여 감점 없이 1.00점을 받았습니다. 2번 문서와 3번 문서는 질문과 무관하여 도움이 되지 않았지만, 관련 있는 1번 문서가 가장 높은 순위로 검색되어 감점 요인이 발생하지 않았습니다."
+    },
+    {
+      "question_id": 16,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 '제로 A.D.: 새로운 시대'가 1번 문서의 제목과 정확히 일치하여 1번 문서에서 직접 확인 가능하므로, 모든 문장이 검색된 문서로 뒷받침되어 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 16,
+      "metric": "Context Relevancy",
+      "score": 0.75,
+      "passed": true,
+      "reason": "검색된 1번 문서에서 헤로데 대왕이 새 유대 왕의 탄생 예언을 두려워하고 2세 이하 영아 제거 명령을 내리는 내용이 질문과 정확히 일치하여 관련성을 인정받았지만, 해당 영화가 질문에 제시된 '영화'라는 조건을 완전히 충족하는지(예: 개봉 연도나 공식 영화 분류 등)에 대한 추가 정보가 부족해 0.25점이 감점되어 0.75점이 되었습니다."
+    },
+    {
+      "question_id": 16,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 모순된 주장이 발견되지 않아 점수가 1.00입니다. 검색된 문서와 충돌하는 내용이 전혀 없어 감점 없이 만점입니다."
+    },
+    {
+      "question_id": 17,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 동일하게 영화 《브리더》(Breeder)를 정확히 지목했다. 줄거리 단서의 핵심 요소인 푸들 사육사, 연구 자금 지원 약속, 대학생, 외딴 목장이라는 세부 정보도 모두 포함되어 있어 사실 관계가 일치한다. 핵심 사실 누락 없이 정답 답변의 내용을 충실히 반영했으므로 높은 점수를 준다."
+    },
+    {
+      "question_id": 17,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 정확히 부합하여 감점된 항목이 없기 때문입니다. 검색된 문서에서 푸들 사육사가 연구 자금 지원 약속으로 대학생을 외딴 목장으로 유인하는 영화 정보를 정확히 찾아내어 질문에 완전히 답변했습니다."
+    },
+    {
+      "question_id": 17,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서가 입력의 단서와 정확히 일치하여 정답 도출에 직접적으로 기여했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 17,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 뒷받침되었기 때문입니다. 감점된 항목은 없으며, 1번 문서에 '제목: 브리더, 원제: Breeder'라는 정보가 명시되어 있어 정답 답변의 영화 제목과 원제를 정확히 뒷받침합니다."
+    },
+    {
+      "question_id": 17,
+      "metric": "Context Relevancy",
+      "score": 0.25,
+      "passed": false,
+      "reason": "점수가 0.25인 이유는 검색된 1번 문서에서 질문과 관련 있다고 판단된 문장이 하나 있지만, 질문과 완전히 일치하지 않는 부분이 있어 감점되었기 때문입니다. 구체적으로, 질문에서는 '푸들 사육사'가 '연구 자금을 지원하겠다는 약속'으로 대학생을 유인한다고 했지만, 관련 문장에는 '연구 자금을 지원해 주겠다는 약속'이라고 표현되어 있어 '지원하겠다는'과 '지원해 주겠다는'의 미묘한 차이로 인해 완벽한 일치로 보지 않았습니다. 또한 irrelevant_statements가 모두 None이므로 질문과 관련 없다고 판단된 문장은 없었습니다."
+    },
+    {
+      "question_id": 17,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없어 점수가 1.00입니다. 검색된 문서와 충돌하는 주장이 전혀 없으므로 감점 사유가 존재하지 않습니다."
+    },
+    {
+      "question_id": 18,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 핵심 사실(영화 제목 '이성과 감성')이 정확히 일치한다. 다만 정답 답변에는 없는 감독 이름(Georgia Oakley)과 장르 정보가 추가되었으나, 이는 핵심 사실을 부정하거나 왜곡하지 않으므로 큰 감점 사유가 되지 않는다. 평가 기준에 따라 핵심 사실이 누락되지 않았고 다른 사실도 없으므로 높은 점수를 준다."
+    },
+    {
+      "question_id": 18,
+      "metric": "Answer Relevancy",
+      "score": 0.75,
+      "passed": true,
+      "reason": "점수가 0.75인 이유는 답변이 질문에 완전히 부합하지 않거나 일부 정보가 누락되었기 때문입니다. 감점된 구체적인 항목은 제시되지 않았으나, 자매의 새로운 삶을 다룬 영화라는 핵심 요소를 정확히 짚지 못해 점수가 낮아진 것으로 보입니다."
+    },
+    {
+      "question_id": 18,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 첫 번째 문서가 질문의 핵심 요소인 엘리너와 메리앤 자매, 아버지의 죽음, 새로운 삶 시작이라는 줄거리를 정확히 담고 있어 정답인 '이성과 감성'을 도출하는 데 직접적으로 기여했기 때문입니다. 두 번째와 세 번째 문서는 질문과 무관하여 감점 요인이 될 수 있었으나, 첫 번째 문서가 충분한 정보를 제공하여 최종 점수에 영향을 주지 않았습니다."
+    },
+    {
+      "question_id": 18,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 핵심 문장이 1번 문서의 제목과 정확히 일치하여 모든 문장이 검색된 문서로 뒷받침되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 18,
+      "metric": "Context Relevancy",
+      "score": 0.3333333333333333,
+      "passed": false,
+      "reason": "검색된 1번 문서에서 질문과 관련된 문장이 하나 발견되어 기본 점수를 얻었지만, 해당 문장이 질문에 대한 정확한 영화 제목을 명시적으로 제시하지 않아 점수가 0.33으로 낮게 산출되었습니다. 감점된 항목은 관련 문장이 줄거리와 등장인물만 설명할 뿐 '이성과 감성'이라는 제목을 질문과 직접 연결해 답변으로 제시하지 못한 점입니다."
+    },
+    {
+      "question_id": 18,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없어 점수가 1.00입니다. 검색된 문서로 확인되지 않는 주장이나 모순된 내용이 전혀 없기 때문에 감점 없이 만점을 받았습니다."
+    },
+    {
+      "question_id": 19,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 '헥스: 마녀왕국(원제: Hexed)'이라고 제시했고, 정답 답변은 '헥스: 마녀왕국입니다.'이다. 핵심 사실인 영화 제목이 일치하며, 원제 정보가 추가로 포함되었으나 정답 답변의 핵심 내용을 누락하거나 다르게 진술하지 않았다. 따라서 평가 기준에 부합한다."
+    },
+    {
+      "question_id": 19,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 완전히 부합하여 감점된 항목이 없기 때문입니다. 마법 제어 팔찌가 풀리면서 마법의 힘을 깨우게 된 소녀가 마녀들의 세계 '헥스'로 향하게 되는 영화를 정확히 답변했습니다."
+    },
+    {
+      "question_id": 19,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서가 마법 제어 팔찌, 마법의 힘 각성, 마녀들의 세계 '헥스'라는 핵심 조건을 모두 충족하는 줄거리를 제공하여 정답 도출에 매우 유용했기 때문에 점수가 1.00으로 산출되었습니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 19,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 유일한 문장이 1번 문서의 제목과 정확히 일치하여 검색된 문서로 완전히 뒷받침되기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 19,
+      "metric": "Context Relevancy",
+      "score": 0.2,
+      "passed": false,
+      "reason": "검색된 1번 문서에서 질문과 관련된 문장이 하나 포함되어 있어 기본 점수는 확보되었으나, 질문과 무관한 문장도 함께 존재하여 감점되었기 때문에 0.20점이 되었습니다."
+    },
+    {
+      "question_id": 19,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서들과 생성된 답변 사이에 모순되는 내용이 전혀 발견되지 않았기 때문입니다."
+    },
+    {
+      "question_id": 20,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 동일하게 '아바타 아앙: 라스트 에어벤더'를 정확히 제시했습니다. 다만 정답 답변에는 없는 줄거리 설명이 추가로 포함되어 있으나, 핵심 영화 제목이라는 주요 사실은 일치하므로 감점할 만한 오류는 없습니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 20,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 정확히 부합하여 감점된 항목이 전혀 없기 때문입니다. 검색된 문서 중 1번 문서에서 아바타 아앙이 고대의 거대한 힘을 찾아 나서는 영화가 '아바타: 아앙의 전설'임을 명확히 확인할 수 있어 질문과 완전히 일치합니다."
+    },
+    {
+      "question_id": 20,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서가 질문의 조건(마지막 에어벤더 아바타 아앙이 고대의 거대한 힘을 찾아 나서는 영화)과 정확히 일치하여 유용하다고 판정되었고, 2번과 3번 문서는 관련 없는 내용이라 유용하지 않다고 판정되었으나, 가장 관련성 높은 1번 문서가 검색 순위 첫 번째에 있어 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 20,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변의 모든 문장이 1번 문서에서 직접 확인되어 감점된 항목이 없으므로 점수가 1.00입니다."
+    },
+    {
+      "question_id": 20,
+      "metric": "Context Relevancy",
+      "score": 0.47058823529411764,
+      "passed": false,
+      "reason": "검색된 문서 1번에서 질문과 관련된 문장들이 다수 포함되어 있어 기본 점수는 확보되었으나, irrelevant_statements가 모두 None으로 표시되어 질문과 무관한 문장에 대한 감점이 적용되지 않았고, 관련 문장 중 일부가 질문의 핵심인 '고대의 거대한 힘을 찾아 나서는 영화'라는 구체적 내용과 정확히 일치하지 않아 점수가 0.47로 산출되었습니다."
+    },
+    {
+      "question_id": 20,
+      "metric": "Faithfulness",
+      "score": 0.6666666666666666,
+      "passed": true,
+      "reason": "검색된 문서로 확인되지 않는 주장이 있어 감점되었고, 점수가 0.67인 이유는 해당 감점이 반영되었기 때문입니다."
+    },
+    {
+      "question_id": 21,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변의 핵심 사실인 '미트 페어런츠 4'를 포함하고 있으며, 원제(Focker In-Law)와 같은 추가 정보를 덧붙였으나 정답 답변과 배치되는 다른 사실은 없다. 따라서 평가 기준에 따라 높은 점수를 준다."
+    },
+    {
+      "question_id": 21,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 검색된 문서에서 감독 John Hamburg가 맡은 영화 제목을 정확히 찾아 답변했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 21,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서에 '제목: 미트 페어런츠 4'와 '감독: John Hamburg'가 명시되어 있어, John Hamburg 감독이 맡은 영화가 미트 페어런츠 4임을 직접적으로 확인할 수 있기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 21,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변의 모든 문장이 검색된 문서로 뒷받침되어 감점된 항목이 없으며, 1번 문서의 '제목: 미트 페어런츠 4' 부분에서 해당 문장을 확인할 수 있어 점수가 1.00입니다."
+    },
+    {
+      "question_id": 21,
+      "metric": "Context Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 검색된 1번 문서에서 질문과 관련 있다고 판단된 문장들에 감독 John Hamburg가 맡은 영화 제목인 '미트 페어런츠 4'가 명확히 포함되어 있기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 21,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없어 점수가 1.00입니다. 검색된 문서와 모순되는 주장이 전혀 없었기 때문입니다."
+    },
+    {
+      "question_id": 22,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 핵심 영화 제목이 일치하며, 감독 이름도 정확히 포함하고 있다. 다만 원제 표기와 일본어 제목 표기가 추가되었으나 이는 핵심 사실을 해치지 않으므로 감점 사유가 되지 않는다. 따라서 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 22,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없었기 때문입니다. 검색된 문서에서 감독 John Patton Ford가 맡은 영화 제목에 대한 정보가 정확히 제공되어 감점된 항목이 없습니다."
+    },
+    {
+      "question_id": 22,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색된 1번 문서에 감독 John Patton Ford가 맡은 영화 제목이 '하우 투 메이크 어 킬링'으로 명확히 나와 있어 질문에 대한 정답을 바로 찾을 수 있으므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 22,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 문장이 1번 문서의 제목과 정확히 일치하여 해당 문서가 답변을 완전히 뒷받침하기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 22,
+      "metric": "Context Relevancy",
+      "score": 0.5,
+      "passed": true,
+      "reason": "검색된 문서에서 질문과 관련 있다고 판단한 문장이 4개 모두 포함되어 관련성은 높았으나, 질문과 무관한 문장이 없다는 점에서 감점 요소가 없었음에도 점수가 0.50으로 나온 것은 관련 문장들이 질문에 대한 직접적인 답변인 영화 제목을 명시적으로 제시하지 않고 제목, 원제, 감독 정보만 나열했기 때문입니다. 1번 문서부터 4번 문서까지 모두 감독 이름이 John Patton Ford임을 확인시켜 주지만, 정작 질문의 핵심인 영화 제목을 한 문장으로 명확히 답하지 못해 완전한 점수를 받지 못했습니다."
+    },
+    {
+      "question_id": 22,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 모순된 주장이 발견되지 않아 점수가 1.00입니다. 검색된 문서와 충돌하는 내용이 없으므로 감점 없이 만점을 받았습니다."
+    },
+    {
+      "question_id": 23,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 '헥스: 마녀왕국입니다.'로, 정답 답변인 '헥스: 마녀왕국'과 핵심 영화 제목이 일치한다. 다만 정답 답변에 없는 종결 어미 '입니다'가 추가되었으나, 이는 핵심 사실(영화 제목)의 일치 여부에 영향을 주지 않으므로 감점하지 않는다. 평가 기준에 따라 핵심 사실이 정확히 포함되어 있으므로 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 23,
+      "metric": "Answer Relevancy",
+      "score": 0.0,
+      "passed": false,
+      "reason": "점수가 0.00인 이유는 질문에 대한 답변에 Jason Hand가 감독한 영화 제목이 전혀 포함되지 않았기 때문입니다. 검색된 문서에서 해당 정보를 찾지 못해 답변이 공백으로 생성되었고, 이로 인해 관련 내용이 전무하여 감점 없이 최저 점수가 부여되었습니다."
+    },
+    {
+      "question_id": 23,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 검색된 1번 문서가 질문에 필요한 정보를 정확히 포함하고 있어 감점 없이 만점을 받았기 때문입니다. 1번 문서는 '제목: 헥스: 마녀왕국'과 '감독: Jason Hand'를 명시하고 있어 Jason Hand가 감독한 영화 제목이 '헥스: 마녀왕국'임을 직접적으로 확인할 수 있습니다."
+    },
+    {
+      "question_id": 23,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 '헥스: 마녀왕국'이 1번 문서의 '제목: 헥스: 마녀왕국' 부분에서 정확히 일치하는 정보로 완전히 뒷받침되어 감점된 항목이 없으므로 점수가 1.00입니다."
+    },
+    {
+      "question_id": 23,
+      "metric": "Context Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 검색된 1번 문서에서 질문과 관련 있다고 판단된 문장에 Jason Hand가 감독한 영화 제목인 '헥스: 마녀왕국'이 명확히 포함되어 있어, 질문에 대한 답변이 문서 내에서 충분히 확인되기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 23,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 감점된 주장이 하나도 없기 때문입니다. 검색된 문서와 충돌하는 내용이 전혀 없어 모든 주장이 검색된 문서에 부합합니다."
+    },
+    {
+      "question_id": 24,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답과 정답 답변 모두 Erica Rivinoja와 Alessandro Carloni가 감독한 영화가 '모자 쓴 고양이'임을 정확히 일치하게 전달하고 있습니다. 정답 답변에 비해 답에는 영문 제목과 따옴표가 추가로 포함되었으나, 핵심 사실(영화 제목)은 누락되지 않았고 다른 사실도 없습니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 24,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 1번 문서에서 Erica Rivinoja와 Alessandro Carloni가 감독한 영화 제목을 정확히 찾았기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 24,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서가 질문에서 요구한 두 감독의 영화 제목을 정확히 포함하고 있어 정답 도출에 직접 기여했고, 2번과 3번 문서는 질문과 무관하여 도움이 되지 않았지만, 가장 관련성 높은 1번 문서가 검색 순위 첫 번째에 배치되어 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 24,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 유일한 문장이 1번 문서의 제목과 일치하여 검색된 문서로 완전히 뒷받침되기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 24,
+      "metric": "Context Relevancy",
+      "score": 0.19047619047619047,
+      "passed": false,
+      "reason": "점수가 0.19인 이유는 검색된 문서에서 질문과 관련 있다고 판단된 문장이 '제목: 모자 쓴 고양이', '원제: The Cat in the Hat', '감독: Erica Rivinoja, Alessandro Carloni', '감독 원어: Erica Rivinoja, Alessandro Carloni' 단 4개뿐이고, 나머지 14개 문장은 질문과 관련이 없다고 평가되었기 때문입니다. 감점된 항목은 2번 문서의 장르 정보, 4번과 5번 문서의 출연진 및 출연진 원어 정보, 7번 문서의 줄거리 정보로, 이들은 감독의 영화 제목을 묻는 질문과 직접적인 관련이 없어 관련도 점수에서 제외되었습니다."
+    },
+    {
+      "question_id": 24,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 감점된 주장이 하나도 없기 때문입니다. 검색된 문서와 충돌하는 내용이 전혀 없어 모든 주장이 문서와 일치하므로 만점을 받았습니다."
+    },
+    {
+      "question_id": 25,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답과 정답 답변 모두 '배드 데이'라는 영화 제목을 포함하고 있어 핵심 사실이 일치합니다. 다만 정답 답변은 '배드 데이'만 제시한 반면, 답에는 영어 제목 '(Bad Day)'이 추가로 기재되어 있으나 이는 핵심 사실을 훼손하지 않는 부가 정보입니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 25,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 완전히 부합하여 감점된 항목이 없기 때문입니다. 감독 Jake Szymanski가 맡은 영화 제목을 정확히 제시했습니다."
+    },
+    {
+      "question_id": 25,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 검색된 1번 문서가 질문에서 요구한 감독 Jake Szymanski가 맡은 영화 제목을 정확히 포함하고 있어 정답 도출에 완전히 쓸모 있었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 25,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 '배드 데이'가 1번 문서의 '제목: 배드 데이' 부분에서 직접 확인되어 모든 문장이 검색된 문서로 뒷받침되므로 감점 없이 1.00점입니다."
+    },
+    {
+      "question_id": 25,
+      "metric": "Context Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색된 문서에서 질문과 관련 있다고 본 문장에 감독 Jake Szymanski가 맡은 영화 제목이 '배드 데이'로 명확히 제시되어 있어 정답이 정확히 일치하므로 점수가 1.00입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 25,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서에서 생성된 답변의 모든 주장이 모순 없이 뒷받침되었기 때문입니다."
+    },
+    {
+      "question_id": 26,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "실제 출력(답)은 정답 답변과 핵심 사실에서 일치합니다. 정답 답변에 명시된 영화 제목 '러너'가 답에 포함되어 있으며, 추가적으로 원제 'Runner'를 괄호로 보충한 것은 정답 답변과 충돌하지 않는 부가 정보입니다. 감독 Scott Waugh라는 인물 정보도 입력과 동일하게 유지되어, 평가 기준에서 요구하는 사실 일치와 핵심 정보 누락 없음 조건을 충족합니다."
+    },
+    {
+      "question_id": 26,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문에 대한 답변이 정확하고 관련성이 높기 때문입니다. 감독 Scott Waugh가 맡은 영화 제목에 대해 검색된 문서들이 적절한 정보를 제공했으며, 질문과 관련 없다고 판단된 문장이 없어 감점된 항목이 없습니다."
+    },
+    {
+      "question_id": 26,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서가 감독 Scott Waugh와 영화 제목 '러너'를 직접 명시하고 있어 정답 답변 작성에 완전히 부합하므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 26,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 유일한 문장이 1번 문서에 직접 기재되어 있어 모든 문장이 검색된 문서로 완전히 뒷받침되기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 26,
+      "metric": "Context Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색된 1번 문서에서 질문과 관련 있다고 판단한 문장에 감독 Scott Waugh가 맡은 영화 제목인 '러너'가 명확히 포함되어 있어 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 26,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 감점된 주장이 하나도 없어 검색된 문서와 충돌하는 내용이 없기 때문입니다."
+    },
+    {
+      "question_id": 27,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변인 '프라임타임'을 정확히 포함하고 있으며, 원제와 장르 등 추가 정보를 제공했지만 핵심 사실을 누락하거나 다르게 진술하지 않았다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 27,
+      "metric": "Answer Relevancy",
+      "score": 0.8,
+      "passed": true,
+      "reason": "점수가 0.80인 이유는 답변이 질문에 적절히 응답했지만, 감독 Lance Oppenheim이 맡은 영화 제목을 완전히 정확하게 제시하지 못했기 때문입니다. 감점된 항목은 답변이 질문의 핵심 정보를 충분히 포함하지 못한 점입니다."
+    },
+    {
+      "question_id": 27,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서가 Lance Oppenheim이 감독한 영화 제목을 명시적으로 포함하고 있어 정답 도출에 직접적으로 쓸모 있다고 판정되었기 때문입니다. 감점된 항목은 없으며, 2번 문서는 공동 감독 작품을 다루어 단일 감독 작품을 묻는 질문과 직접적인 관련이 없어 쓸모 없다고 판정되었지만, 1번 문서의 충분한 근거 덕분에 감점 없이 만점입니다."
+    },
+    {
+      "question_id": 27,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 '프라임타임'이 1번 문서의 제목 정보에 명시되어 있어 모든 문장이 검색된 문서로 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 27,
+      "metric": "Context Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색된 문서에서 질문과 관련 있다고 판단한 문장들이 모두 질문에 정확히 답하고 있어 감점 없이 1.00점을 받았습니다. 1번 문서는 Lance Oppenheim이 감독한 영화 '프라임타임'을, 2번 문서는 그가 공동 감독한 다큐멘터리 '유 캔 씨 에브리씽'을 각각 제시하여 질문의 요구를 완전히 충족했습니다."
+    },
+    {
+      "question_id": 27,
+      "metric": "Faithfulness",
+      "score": 0.8,
+      "passed": true,
+      "reason": "검색된 문서로 확인되지 않는 모호한 주장이 있어 감점되었고, 점수는 0.80입니다."
+    },
+    {
+      "question_id": 28,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답과 정답 답변 모두 Alyce Tzue 감독이 맡은 영화 제목으로 '스텝스(Steps)'를 제시하고 있어 핵심 사실이 정확히 일치한다. 정답 답변에 비해 답에는 '감독 Alyce Tzue가 맡은 영화 제목은'이라는 문장이 추가로 포함되어 있지만, 이는 질문의 맥락을 그대로 반영한 표현일 뿐 사실 관계에는 차이가 없다. 따라서 expected_output 의 핵심 내용이 actual_output 에 누락되지 않았고, 다른 사실도 없으므로 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 28,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 검색된 문서에서 감독 Alyce Tzue가 맡은 영화 제목을 정확히 찾아 질문에 완전히 부합하는 답변을 제공했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 28,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서에서 Alyce Tzue가 감독한 영화 제목으로 스텝스(Steps)를 명시적으로 확인할 수 있어 질문에 대한 정답을 바로 도출할 수 있기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 28,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 '스텝스(Steps)입니다'가 1번 문서의 '제목: 스텝스' 부분에서 '스텝스'라는 제목과 'Steps'라는 원제로 직접 확인되어 모든 문장이 검색된 문서로 완전히 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 28,
+      "metric": "Context Relevancy",
+      "score": 0.5,
+      "passed": true,
+      "reason": "검색된 문서에서 질문과 관련된 문장이 확인되어 기본 점수를 받았으나, 감독 이름이 두 명으로 함께 표기되어 Alyce Tzue 단독 감독 여부를 명확히 확인할 수 없는 부분이 감점되어 0.50점이 되었습니다."
+    },
+    {
+      "question_id": 28,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 주장이 없어 점수가 1.00입니다. 검색된 문서와 충돌하는 내용이 전혀 없으므로 감점 없이 만점입니다."
+    },
+    {
+      "question_id": 29,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 핵심 사실에서 일치합니다. Georgia Oakley가 감독한 영화 제목으로 '이성과 감성'을 정확히 제시했으며, 영문 제목(Sense and Sensibility)을 추가로 표기했지만 이는 정답 답변의 핵심 사실을 훼손하지 않습니다. 빠진 핵심 사실이 없고, 다른 사실도 없으므로 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 29,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 완전히 부합하며, 질문과 관련 없다고 판단된 문장이 하나도 없었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 29,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서가 질문과 관련된 정보를 명시적으로 포함하고 있어 정답을 도출하는 데 완전히 유용하다고 판정되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 29,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 '이성과 감성'이 1번 문서에서 '제목: 이성과 감성'으로 직접 명시되어 있어 모든 문장이 검색된 문서로 완전히 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 29,
+      "metric": "Context Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 검색된 1번 문서에 Georgia Oakley가 감독한 영화 제목이 '이성과 감성'으로 명확히 포함되어 있어 질문과 완전히 일치하기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 29,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 모순이 발견되지 않아 점수가 1.00입니다."
+    },
+    {
+      "question_id": 30,
+      "metric": "Answer Correctness",
+      "score": 0.8,
+      "passed": true,
+      "reason": "답은 정답 답변인 '콰지모도, 파리의 영혼'을 포함하고 있어 사실 관계가 일치합니다. 그러나 정답 답변에는 없는 '뮤티니'라는 추가 영화가 언급되어 있어, 평가 단계 3에 따라 다른 사실이 포함된 것으로 간주되어 감점 사유가 됩니다. 핵심 사실인 영화 제목은 누락되지 않았으므로, 추가 정보로 인한 감점을 반영하여 점수를 산정합니다."
+    },
+    {
+      "question_id": 30,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문에 대한 답변이 정확하고 관련성이 높으며, 질문과 관련 없다고 판단된 문장이 하나도 없기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 30,
+      "metric": "Context Precision",
+      "score": 0.5,
+      "passed": true,
+      "reason": "검색된 문서 중 1번 문서는 질문과 관련 없는 다른 영화를 다루고 있어 감점되었고, 2번 문서는 정답과 정확히 일치하여 유용했기 때문에 0.50점이 되었습니다."
+    },
+    {
+      "question_id": 30,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 뒷받침되기 때문입니다. 감점된 항목은 없으며, 1번 문서의 제목 '콰지모도, 파리의 영혼'과 정확히 일치하여 해당 문장이 1번 문서에서 직접 확인 가능합니다."
+    },
+    {
+      "question_id": 30,
+      "metric": "Context Relevancy",
+      "score": 0.4,
+      "passed": false,
+      "reason": "검색된 문서에서 질문과 관련된 문장이 두 개 확인되었지만, 첫 번째 문서는 제목과 감독 정보가 모두 일치하여 관련성이 높은 반면 두 번째 문서는 감독만 일치하고 제목 정보가 불완전하여 관련성이 낮아 평균 점수가 0.40으로 산출되었습니다. 감점된 항목은 두 번째 문서의 불완전한 제목 정보로, 질문과 정확히 일치하는 영화 제목을 제공하지 못했기 때문입니다."
+    },
+    {
+      "question_id": 30,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 주장이 없어 점수가 1.00입니다. 검색된 문서에서 모순되는 내용이 발견되지 않았습니다."
+    },
+    {
+      "question_id": 31,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "실제 출력(답)은 '모자 쓴 고양이'를 영문 제목과 함께 정확히 제시했으며, 정답 답변의 핵심 사실인 영화 제목과 일치한다. 핵심 정보가 누락되지 않았고 다른 사실도 없으므로 평가 기준에 부합한다."
+    },
+    {
+      "question_id": 31,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 검색된 문서들이 질문과 직접적으로 관련되어 있고, 질문과 무관한 문장이 전혀 발견되지 않았기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 31,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서에서 빌 헤이더의 출연 정보와 영화 제목이 명확하게 확인되어 정답을 도출하는 데 완벽하게 기여했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 31,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변의 모든 문장이 1번 문서의 제목과 줄거리에 등장하는 '모자 쓴 고양이' 내용으로 직접 확인되어 뒷받침되므로 감점 없이 1.00점입니다."
+    },
+    {
+      "question_id": 31,
+      "metric": "Context Relevancy",
+      "score": 0.5,
+      "passed": true,
+      "reason": "검색된 문서에서 빌 헤이더가 출연한 영화 제목을 찾을 수 있어 관련성은 인정되지만, 질문이 요구한 영화 제목만 정확히 답변하지 않고 출연진 전체 목록 등 불필요한 정보까지 함께 제시했기 때문에 점수가 0.50으로 감점되었습니다."
+    },
+    {
+      "question_id": 31,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 모순된 주장이 존재하지 않아 점수가 1.00입니다."
+    },
+    {
+      "question_id": 32,
+      "metric": "Answer Correctness",
+      "score": 0.3,
+      "passed": false,
+      "reason": "실제 답변(답)은 제이슨 스타뎀이 출연한 영화로 「쉘터」와 「뮤티니」를 제시했으나, 정답 답변(expected_output)은 「뮤티니(Mutiny)」만을 정답으로 명시하고 있다. 핵심 사실인 영화 제목 '뮤티니'는 포함되었으나, 정답 답변에 없는 '쉘터'가 추가로 언급되어 정답 답변과 다른 사실이 포함되었다. 평가 기준에 따라 정답 답변과 다른 사실이 있으면 크게 감점해야 하므로, 점수가 낮다."
+    },
+    {
+      "question_id": 32,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 검색된 문서들이 질문과 관련된 내용을 포함하고 있으며, 질문과 관련 없다고 판단된 문장이 없기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 32,
+      "metric": "Context Precision",
+      "score": 0.5,
+      "passed": true,
+      "reason": "1번 문서는 제이슨 스타뎀이 출연한 다른 영화 정보를 제공해 기대 출력과 맞지 않아 감점되었고, 2번 문서는 기대 출력 도출에 직접 기여했지만 첫 번째 문서의 유용성 부족으로 점수가 0.50이 되었습니다."
+    },
+    {
+      "question_id": 32,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 충분히 뒷받침되었기 때문입니다. 감점된 항목은 없으며, 2번 문서의 제목 '뮤티니'와 원제 'Mutiny'를 통해 영화 제목과 영문 표기가 명확히 확인되어 정답이 완벽하게 검증되었습니다."
+    },
+    {
+      "question_id": 32,
+      "metric": "Context Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색된 1번 문서와 2번 문서 모두 제이슨 스타뎀이 출연한 영화 정보를 포함하고 있어 질문과 관련성이 높게 평가되었으며, 감점된 항목이 없어 점수가 1.00으로 산출되었습니다."
+    },
+    {
+      "question_id": 32,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 모순된 주장이 발견되지 않아 점수가 1.00입니다."
+    },
+    {
+      "question_id": 33,
+      "metric": "Answer Correctness",
+      "score": 0.7,
+      "passed": true,
+      "reason": "정답 답변은 '베헤모스!' 하나만 제시했으나, 답에서는 이 외에도 『만달로리안과 그로구』, 『어벤져스: 둠스데이』 등 두 편의 영화를 추가로 나열했다. 핵심 사실인 '베헤모스!'는 포함되어 있으므로 완전히 틀린 것은 아니지만, expected_output이 요구한 단일 정답 범위를 벗어난 정보를 제공했고, 해당 추가 영화들이 실제로 페드로 파스칼 출연작인지와 무관하게 정답 답변의 범위를 초과했다. 따라서 핵심 사실은 포함했으나 불필요한 추가 정보로 인해 정확성과 간결성 측면에서 감점이 필요하다."
+    },
+    {
+      "question_id": 33,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 검색된 문서들이 페드로 파스칼이 출연한 영화 제목을 정확히 제공했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 33,
+      "metric": "Context Precision",
+      "score": 0.5,
+      "passed": true,
+      "reason": "점수가 0.50인 이유는 첫 번째와 세 번째 문서가 기대 출력과 다른 영화를 소개하여 관련 없음으로 판정되어 감점되었기 때문입니다. 두 번째 문서만 Pedro Pascal이 출연한 '베헤모스!'를 정확히 명시하여 정답 답변에 쓸모가 있다고 평가되었습니다."
+    },
+    {
+      "question_id": 33,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 '베헤모스!'가 2번 문서에 '제목: 베헤모스!'라는 제목 정보로 명시되어 있어, 정답 답변의 문장이 검색된 문서로 완전히 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 33,
+      "metric": "Context Relevancy",
+      "score": 0.5,
+      "passed": true,
+      "reason": "검색된 문서 중 1번 문서와 2번 문서, 4번 문서에서 페드로 파스칼의 출연 정보를 확인할 수 있어 관련 문장이 일부 존재했지만, 3번 문서는 질문과 무관한 내용으로 판단되어 감점되었습니다. 관련 문장과 무관 문장이 혼재되어 있어 점수가 0.50으로 산출되었습니다."
+    },
+    {
+      "question_id": 33,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서와 답변 사이에 모순이 전혀 발견되지 않았기 때문입니다."
+    },
+    {
+      "question_id": 34,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "실제 출력(답)은 '핸젤과 그레텔: 핼러윈'을 포함하고 있으며, 이는 정답 답변의 핵심 사실과 일치한다. 다만 정답 답변에는 없는 'Hansel & Gretel's Halloween'이라는 원제와 '검색 결과에 따르면'이라는 부가 표현이 추가되었으나, 핵심 영화 제목이 정확히 일치하므로 감점할 만한 다른 사실이나 누락은 없다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 34,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 검색된 문서에서 출연자 Christy Tate가 출연한 영화 제목을 정확히 찾아 답변했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 34,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서에서 Christy Tate의 출연 정보와 영화 제목 '핸젤과 그레텔: 핼러윈'을 직접적으로 확인할 수 있어 기대 출력과 정확히 일치했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 34,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변의 모든 문장이 1번 문서의 줄거리 내용으로 충분히 뒷받침되어 감점된 항목이 없으므로 점수가 1.00입니다."
+    },
+    {
+      "question_id": 34,
+      "metric": "Context Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색된 1번 문서에서 질문과 관련 있다고 판단된 문장들이 출연자 Christy Tate가 출연한 영화 제목을 정확히 포함하고 있어 감점 없이 1.00점이 부여되었습니다."
+    },
+    {
+      "question_id": 34,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서와 충돌하는 주장이 하나도 없어 모든 주장이 문서 내용과 일치했기 때문입니다."
+    },
+    {
+      "question_id": 35,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 핵심 사실(영화 제목 '와일드 호스 나인')이 정확히 일치한다. expected_output의 핵심 정보가 actual_output에 누락되지 않았고, 다른 사실도 없다. 따라서 평가 기준에 따라 높은 점수를 준다."
+    },
+    {
+      "question_id": 35,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 완전히 부합하여 감점 요소가 전혀 없었기 때문입니다. 출연자 John Malkovich가 출연한 영화 제목을 정확히 제시했으므로 관련 없는 진술이나 모순된 내용이 없습니다."
+    },
+    {
+      "question_id": 35,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서가 John Malkovich가 출연한 영화임을 출연진 정보로 명확히 확인하고, 영화 제목 '와일드 호스 나인'을 직접 제시하여 예상 출력과 정확히 일치했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 35,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 '와일드 호스 나인'이 1번 문서에 '제목: 와일드 호스 나인'으로 명시되어 있어 모든 문장이 검색된 문서로 직접 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 35,
+      "metric": "Context Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색된 1번 문서에서 존 말코비치가 출연한 영화 제목인 '와일드 호스 나인'을 명확히 확인할 수 있어 질문과 완전히 일치하므로 점수가 1.00입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 35,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없어 점수가 1.00입니다. 검색된 문서에서 주장과 모순되는 내용이 발견되지 않았습니다."
+    },
+    {
+      "question_id": 36,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 핵심 사실(영화 제목 《콰지모도, 파리의 영혼》)이 정확히 일치한다. 다만 정답 답변에는 없는 출연진 이름을 답에 반복한 점은 있으나, 이는 핵심 사실 누락이 아니며 다른 사실도 없으므로 감점 사유가 아니다. 따라서 평가 기준에 따라 높은 점수를 준다."
+    },
+    {
+      "question_id": 36,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문에 언급된 뱅상 카셀, Karim Leklou, Daphné Patakia, Benjamin Voisin, Noémie Lvovsky가 모두 출연한 영화가 검색된 문서에서 정확히 확인되었고, 질문과 관련 없는 문장이 하나도 없었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 36,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색된 1번 문서가 질문에서 요구한 출연진(뱅상 카셀, Karim Leklou, Daphné Patakia, Benjamin Voisin, Noémie Lvovsky)을 정확히 포함하고 있으며, 해당 출연진이 참여한 영화 제목(콰지모도, 파리의 영혼)을 명시적으로 제시하고 있어 정답 도출에 직접적으로 유용했기 때문에 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 36,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 1번 문서에 명시된 내용으로 완전히 뒷받침되고, 뒷받침되지 않는 문장이 하나도 없기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 36,
+      "metric": "Context Relevancy",
+      "score": 0.3333333333333333,
+      "passed": false,
+      "reason": "검색된 문서에서 출연 배우 정보가 질문과 일치하여 관련성을 인정받았지만, 1번 문서에 포함된 장르, 감독, 줄거리 같은 부가 정보가 질문과 직접 관련이 없다고 판단되어 감점되었기 때문에 점수가 0.33이 되었습니다."
+    },
+    {
+      "question_id": 36,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서와 충돌하는 주장이 하나도 없어서입니다."
+    },
+    {
+      "question_id": 37,
+      "metric": "Answer Correctness",
+      "score": 0.0,
+      "passed": false,
+      "reason": "정답 답변은 '더 몽구스'라는 구체적인 영화 제목을 제시했으나, 답은 '검색된 영화 정보만으로는 답변할 수 없습니다'라고 하여 핵심 사실을 누락했다. 평가 단계 2에 따라 핵심 사실이 빠졌으므로 감점 대상이며, 단계 4에 따라 정답 답변이 답변 가능함을 전제로 하는데 답이 답변 불가로 응답했으므로 높은 점수를 줄 수 없다. 따라서 0점을 부여한다."
+    },
+    {
+      "question_id": 37,
+      "metric": "Answer Relevancy",
+      "score": 0.0,
+      "passed": false,
+      "reason": "점수가 0.00인 이유는 1번 문서가 Marcus Thomas가 출연한 영화 제목을 직접 제시하지 않고 검색된 정보만으로는 답변할 수 없다고만 진술하여 질문과 관련 없는 내용으로 판단되었기 때문입니다."
+    },
+    {
+      "question_id": 37,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서가 Marcus Thomas의 출연 사실을 명시하고 영화 제목이 '더 몽구스'임을 직접적으로 제시하여 질문에 필요한 정보를 모두 갖추고 있기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 37,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 '더 몽구스'가 1번 문서에 '제목: 더 몽구스'로 직접 명시되어 있어 모든 문장이 검색된 문서로 완전히 뒷받침되므로 감점 없이 만점(1.00)을 받았습니다."
+    },
+    {
+      "question_id": 37,
+      "metric": "Context Relevancy",
+      "score": 0.5,
+      "passed": true,
+      "reason": "검색된 1번 문서에서 Marcus Thomas가 출연한 영화 제목이 '더 몽구스'로 명확히 확인되어 관련성은 인정되지만, 질문에 대한 직접적인 답변 형식이 아닌 영화 정보 나열로 제공되어 점수가 0.50으로 산출되었습니다."
+    },
+    {
+      "question_id": 37,
+      "metric": "Faithfulness",
+      "score": 0.0,
+      "passed": false,
+      "reason": "점수가 0.00인 이유는 감점된 주장의 이유가 [None]으로 기록되어 있어, 검색된 문서와 배치되는 구체적인 모순 내용이 확인되지 않았기 때문입니다."
+    },
+    {
+      "question_id": 38,
+      "metric": "Answer Correctness",
+      "score": 0.2,
+      "passed": false,
+      "reason": "실제 출력(답)은 \"피오르(Fjord)\"라는 영화 제목을 제시했으나, 이는 정답 답변(expected_output)인 \"피오르\"와 일치하지 않는다. 정답 답변은 단순히 \"피오르\"만을 언급하고 있으며, 이는 영화 제목이 아닌 다른 대상을 가리킬 가능성이 높다. 또한 실제 출력은 정답 답변에 없는 \"Fjord\"라는 영문 표기를 추가로 포함하고 있어 핵심 사실에서 벗어났다. 따라서 두 출력 간 사실 관계가 일치하지 않아 낮은 점수를 부여한다."
+    },
+    {
+      "question_id": 38,
+      "metric": "Answer Relevancy",
+      "score": 0.0,
+      "passed": false,
+      "reason": "점수가 0.00인 이유는 1번 문서가 질문에 답하지 못하고 피오르를 영화가 아닌 TV 시리즈로 잘못 설명했으며, Sebastian Stan의 영화 출연 정보를 제공하지 않아 질문과 무관한 내용으로 판단되었기 때문입니다."
+    },
+    {
+      "question_id": 38,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서에 '제목: 피오르'라고 명시되어 있고 출연자 목록에 세바스찬 스탠이 포함되어 있어, 질문에서 요청한 Sebastian Stan이 출연한 영화 제목을 직접적으로 확인할 수 있기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 38,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변인 '피오르'가 1번 문서의 '제목: 피오르' 부분에서 직접 확인되어 모든 문장이 검색된 문서로 완전히 뒷받침되기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 38,
+      "metric": "Context Relevancy",
+      "score": 0.0,
+      "passed": false,
+      "reason": "검색된 문서에서 질문과 관련 있다고 판단된 문장이 하나도 없어서 점수가 0.00입니다. 피오르의 출연자 중 Sebastian Stan이 출연한 영화 제목을 찾을 수 있는 정보가 문서에 포함되지 않았습니다."
+    },
+    {
+      "question_id": 38,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서들과 충돌하는 주장이 전혀 없었기 때문입니다."
+    },
+    {
+      "question_id": 39,
+      "metric": "Answer Correctness",
+      "score": 0.0,
+      "passed": false,
+      "reason": "정답 답변은 조던 퍼스트만이 출연한 영화로 〈클럽 키드(Club Kid)〉를 명시하고 있으나, 답에서는 검색된 정보만으로는 답변할 수 없다고 하여 핵심 사실(영화 제목)이 누락되었다. 평가 단계 2와 3에 따라 핵심 정보가 빠졌고, 답변 불가로 처리되어 정답과 다르므로 크게 감점한다."
+    },
+    {
+      "question_id": 39,
+      "metric": "Answer Relevancy",
+      "score": 0.0,
+      "passed": false,
+      "reason": "점수가 0.00인 이유는 검색된 정보가 출연자 이름 Jordan Firstman이 출연한 영화 제목을 묻는 질문에 대해 실제 영화 제목을 제공하지 않고 답변할 수 없다고만 말했기 때문입니다. 이로 인해 질문과 관련 없는 진술로 판단되어 감점되었습니다."
+    },
+    {
+      "question_id": 39,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색된 1번 문서가 질문에 필요한 정보를 정확히 포함하고 있어 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 39,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 완전히 뒷받침되기 때문입니다. 1번 문서에 '제목: 클럽 키드'와 '출연: 조던 퍼스트만'이 명시되어 있어, 조던 퍼스트만이 출연한 영화 제목이 〈클럽 키드〉라는 문장을 직접적으로 뒷받침합니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 39,
+      "metric": "Context Relevancy",
+      "score": 0.5,
+      "passed": true,
+      "reason": "검색된 1번 문서에서 질문과 관련 있다고 판단한 문장이 감독 정보를 출연자 정보로 잘못 인식해 출연자 이름 Jordan Firstman이 출연한 영화 제목을 정확히 제공하지 못했기 때문에 0.50점이 되었습니다."
+    },
+    {
+      "question_id": 39,
+      "metric": "Faithfulness",
+      "score": 0.0,
+      "passed": false,
+      "reason": "점수가 0.00인 이유는 감점된 주장의 이유가 [None]으로 기록되어 있어, 검색된 문서와 답변 간의 모순이나 근거 부족 문제가 구체적으로 명시되지 않았기 때문입니다."
+    },
+    {
+      "question_id": 40,
+      "metric": "Answer Correctness",
+      "score": 0.0,
+      "passed": false,
+      "reason": "정답 답변은 '클라라와 태양'인데, 답에서는 검색된 정보만으로는 답변할 수 없다고 하여 핵심 사실을 전혀 제시하지 못했다. expected_output의 핵심 사실(영화 제목)이 actual_output에 빠졌고, 답변 불가 문장에 대해 expected_output이 명확한 답을 제시했음에도 actual_output이 동일하게 답변 불가로 응답했으므로 평가 기준에 따라 낮은 점수를 준다."
+    },
+    {
+      "question_id": 40,
+      "metric": "Answer Relevancy",
+      "score": 0.0,
+      "passed": false,
+      "reason": "점수가 0.00인 이유는 검색된 정보가 Aran Murphy가 출연한 영화 제목을 구체적으로 제공하지 않고 답변할 수 없다고만 언급하여 질문에 직접 대응하지 못했기 때문입니다."
+    },
+    {
+      "question_id": 40,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서가 Aran Murphy가 출연한 영화로 '클라라와 태양'을 명시적으로 제시하여 질문에 대한 정답을 직접적으로 확인할 수 있게 해주기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 40,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 '클라라와 태양'이 1번 문서의 '제목: 클라라와 태양' 부분과 정확히 일치하여 모든 문장이 검색된 문서로 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 40,
+      "metric": "Context Relevancy",
+      "score": 0.25,
+      "passed": false,
+      "reason": "검색된 문서 중 1번 문서만 질문과 관련 있다고 판단되었고, 나머지 문서는 관련 정보가 없어 점수가 0.25로 낮게 나왔습니다. 관련 있다고 본 문장은 Aran Murphy가 영화 '클라라와 태양'에 출연했다는 내용이지만, 질문에 정확히 답하기에는 정보가 충분하지 않아 감점되었습니다."
+    },
+    {
+      "question_id": 40,
+      "metric": "Faithfulness",
+      "score": 0.0,
+      "passed": false,
+      "reason": "점수가 0.00인 이유는 감점된 주장의 이유가 기록되지 않아(None) 모델이 답변에서 검색된 문서와 충돌하는 내용을 전혀 생성하지 않았기 때문입니다. 따라서 모순이 없어 감점이 발생하지 않았고, 이에 따라 점수가 0.00으로 산출되었습니다."
+    },
+    {
+      "question_id": 41,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답과 정답 답변이 영화 '디거'의 장르를 코미디, 드라마, SF로 동일하게 제시하고 있어 핵심 사실이 정확히 일치한다. expected_output의 모든 핵심 요소(장르 목록)가 actual_output에 누락 없이 포함되어 있으며, 다른 사실이 존재하지 않는다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 41,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문이 영화 디거의 장르를 묻고 있고, 검색된 문서들이 이 질문에 정확히 부합하는 정보를 포함하고 있어 감점된 항목이 없기 때문입니다."
+    },
+    {
+      "question_id": 41,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서가 영화 디거의 장르를 정확히 명시하고 있어 정답 도출에 쓸모 있다고 판정되었고, 2번과 3번 문서는 관련 없는 다른 영화 정보라 쓸모 없다고 판정되었지만, 쓸모 있는 문서가 가장 높은 순위에 배치되어 감점 없이 만점을 받았기 때문입니다."
+    },
+    {
+      "question_id": 41,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 완전히 뒷받침되기 때문입니다. 감점된 항목은 없습니다. 1번 문서의 '장르: 코미디, 드라마, SF' 부분에서 정답 답변의 내용이 직접 확인되므로 attribution이 가능합니다."
+    },
+    {
+      "question_id": 41,
+      "metric": "Context Relevancy",
+      "score": 0.15,
+      "passed": false,
+      "reason": "점수가 0.15인 이유는 검색된 문서에서 질문과 관련 있다고 판단된 문장이 3개뿐이고, 나머지 17개 문장은 관련성을 인정받지 못해 대부분 감점되었기 때문입니다. 1번 문서에는 코미디, 드라마, SF 장르가 명시되어 있지만, 2번 문서의 SF, 액션, 모험과 3번 문서의 스릴러, 범죄, 코미디는 영화 디거와 직접 연결되지 않아 관련성이 낮게 평가되어 점수가 낮아졌습니다."
+    },
+    {
+      "question_id": 41,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없어 점수는 1.00입니다. 검색된 문서와 모순되는 주장이 전혀 발견되지 않았습니다."
+    },
+    {
+      "question_id": 42,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답과 정답 답변이 완전히 일치합니다. 영화 마이클의 장르로 '음악, 드라마'를 동일하게 제시했으므로, 핵심 사실이 누락되거나 다른 내용이 없습니다. 평가 기준에 따라 모든 조건을 충족하여 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 42,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문에 대한 답변이 정확하고 관련성이 높으며, 질문과 관련 없다고 판단된 문장이 하나도 없기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 42,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서가 영화 마이클의 장르를 음악, 드라마로 직접 명시하여 질문에 정확히 답할 수 있는 정보를 제공했기 때문입니다. 2번 문서와 3번 문서는 각각 옵세션, 하우 투 메이크 어 킬링이라는 다른 영화를 다루고 있어 질문과 무관하지만, 첫 번째 검색 문서에서 필요한 정보를 모두 충족하여 감점 없이 만점을 받았습니다."
+    },
+    {
+      "question_id": 42,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 완전히 뒷받침되기 때문입니다. 1번 문서에 '장르: 음악, 드라마'라고 명시되어 있어 정답 답변의 내용이 직접적으로 확인되며, 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 42,
+      "metric": "Context Relevancy",
+      "score": 0.07692307692307693,
+      "passed": false,
+      "reason": "점수가 0.08인 이유는 검색된 문서 중 1번 문서에서만 질문과 관련된 문장이 하나 발견되었지만, 나머지 문서들은 질문과 무관한 내용으로 구성되어 있어 관련 문서 비율이 매우 낮았기 때문입니다. 감점된 항목은 대부분의 검색된 문서가 질문과 관련이 없다는 점에서 발생했으며, 이로 인해 전체 점수가 크게 낮아졌습니다."
+    },
+    {
+      "question_id": 42,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 검색된 문서와 충돌하는 주장이 없어 점수가 1.00입니다."
+    },
+    {
+      "question_id": 43,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "실제 출력(답)은 '코요테 vs. 애크미의 장르는 코미디, 모험, 가족, 애니메이션입니다.'로, 정답 답변의 핵심 사실인 장르 목록(코미디, 모험, 가족, 애니메이션)을 모두 포함하고 있습니다. 질문의 영화 제목도 정확히 언급되어 있으며, 정답 답변과 다른 사실이 없습니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 43,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 검색된 문서들이 영화 코요테와 애크미의 장르 정보를 충분히 제공하여 답변이 질문에 완전히 부합했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 43,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서가 코요테 vs. 애크미의 장르를 정확히 제공하여 유용하다고 판정되었고, 2번과 3번 문서는 다른 영화 정보라 무관하여 유용하지 않다고 판정되었으나, 첫 번째 문서가 정답에 필요한 정보를 충분히 담고 있어 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 43,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 장르 정보가 1번 문서의 '장르: 코미디, 모험, 가족, 애니메이션' 부분에서 직접 명시되어 있어 모든 문장이 검색된 문서로 뒷받침되기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 43,
+      "metric": "Context Relevancy",
+      "score": 0.058823529411764705,
+      "passed": false,
+      "reason": "점수가 0.06으로 낮은 이유는 검색된 문서에서 질문과 관련 있다고 판단된 문장이 1번 문서의 장르 정보 하나뿐이고, 나머지 문서들은 질문과 무관하다고 평가되어 관련 근거가 매우 부족했기 때문입니다."
+    },
+    {
+      "question_id": 43,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 모순된 주장이 발견되지 않아 점수가 1.00입니다."
+    },
+    {
+      "question_id": 44,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 동일하게 '전쟁, 드라마'라는 장르 정보를 정확히 제시하고 있어 핵심 사실이 모두 일치한다. 빠진 내용이나 다른 사실이 없으므로 감점 사유가 없다."
+    },
+    {
+      "question_id": 44,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 검색된 문서들이 영화 '모스키토 볼: 전장의 마지막 터치다운'의 장르 정보를 정확히 포함하고 있어 질문과 완전히 일치하기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 44,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서에 영화 '모스키토 볼: 전장의 마지막 터치다운'의 장르가 '전쟁, 드라마'로 정확히 명시되어 있어 정답 답변에 필요한 정보를 제공했기 때문입니다. 감점된 항목은 없으며, 2번 문서와 3번 문서는 각각 '드러머 보이'와 '미니언즈 & 몬스터즈'라는 다른 영화의 정보를 담고 있어 해당 질문과 무관하지만, 1번 문서가 충분한 정보를 제공하여 만점을 받았습니다."
+    },
+    {
+      "question_id": 44,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 뒷받침되기 때문입니다. 감점된 항목은 없습니다. 1번 문서의 '장르: 전쟁, 드라마' 부분에서 정답 답변이 직접 확인됩니다."
+    },
+    {
+      "question_id": 44,
+      "metric": "Context Relevancy",
+      "score": 0.1,
+      "passed": false,
+      "reason": "점수가 0.10인 이유는 검색된 문서에서 질문과 관련 있다고 판단된 문장이 '장르: 전쟁, 드라마' 하나뿐이고, 나머지 8개 문서는 모두 질문과 관련이 없다고 평가되어 관련 정보가 매우 부족했기 때문입니다. 감점된 항목은 관련 없는 문서가 다수 포함된 점으로, 1번부터 9번까지의 문서 중 1번 문서만 질문에 부합하는 장르 정보를 담고 있고 나머지 문서들은 영화 장르와 무관한 내용이어서 점수가 낮아졌습니다."
+    },
+    {
+      "question_id": 44,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 감점된 주장이 하나도 없어서 모든 주장이 검색된 문서로 뒷받침되었기 때문입니다."
+    },
+    {
+      "question_id": 45,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 완전히 일치하여 모든 핵심 사실(SF, 액션, 모험)을 정확히 포함하고 있습니다. 빠진 정보나 다른 사실이 없으며, 평가 기준에 따라 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 45,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서에 어벤져스: 둠스데이의 장르 정보가 포함되어 있어 질문에 정확히 답변할 수 있었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 45,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서가 어벤져스: 둠스데이의 장르를 SF, 액션, 모험으로 정확히 명시하여 질문에 완전히 부합하는 정보를 제공했기 때문에 감점 없이 1.00점을 받았습니다. 2번과 3번 문서는 각각 레지던트 이블과 디거라는 무관한 영화 정보라 쓸모가 없었지만, 가장 높은 순위의 1번 문서가 정답을 충분히 뒷받침하여 점수에 영향을 주지 않았습니다."
+    },
+    {
+      "question_id": 45,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 1번 문서의 '장르: SF, 액션, 모험' 부분과 정확히 일치하여 검색된 문서로 완전히 뒷받침되기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 45,
+      "metric": "Context Relevancy",
+      "score": 0.058823529411764705,
+      "passed": false,
+      "reason": "점수가 0.06으로 낮은 이유는 검색된 문서 중 1번 문서에서만 질문과 관련된 문장(장르: SF, 액션, 모험)이 발견되었고, 나머지 문서들은 질문과 관련이 없다고 판단되었기 때문입니다. 관련 문장이 단 하나만 존재하여 충분한 정보를 제공하지 못해 점수가 낮게 산출되었습니다."
+    },
+    {
+      "question_id": 45,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없으므로 점수가 1.00입니다. 검색된 문서와 충돌하는 주장이 전혀 없어 모든 내용이 검색된 문서와 일치합니다."
+    },
+    {
+      "question_id": 46,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 핵심 사실(장르: 스릴러)이 정확히 일치한다. 정답 답변의 핵심 내용인 '스릴러입니다'가 답에 그대로 포함되어 있으며, 다른 사실이나 누락이 없다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 46,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문에 대한 답변이 정확하고 관련성이 높기 때문입니다. 감점된 항목이 없으므로 모든 내용이 질문과 직접적으로 관련되어 있습니다."
+    },
+    {
+      "question_id": 46,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 1번 문서가 질문에 필요한 장르 정보를 직접적으로 제공하여 정답 답변에 쓸모가 있다고 판정되었고, 2번과 3번 문서는 다른 영화의 정보를 담고 있어 무관하다고 판정되었지만, 쓸모 있는 문서가 가장 높은 검색 순위에 배치되어 감점이 발생하지 않았기 때문입니다."
+    },
+    {
+      "question_id": 46,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 '스릴러입니다.'가 1번 문서의 '장르: 스릴러' 부분에서 직접 확인되므로, 모든 문장이 검색된 문서로 뒷받침되어 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 46,
+      "metric": "Context Relevancy",
+      "score": 0.16666666666666666,
+      "passed": false,
+      "reason": "점수가 0.17인 이유는 검색된 문서 중 1번 문서에서 질문과 관련된 장르 정보를 찾았지만, 나머지 문서들은 질문과 무관하다고 판단되어 감점되었기 때문입니다. 관련 문장이 하나뿐이고 다른 문서들은 질문과 연결되지 않아 점수가 낮게 나왔습니다."
+    },
+    {
+      "question_id": 46,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 모순된 주장이 발견되지 않아 점수가 1.00으로 부여되었습니다."
+    },
+    {
+      "question_id": 47,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 핵심 사실(장르: 코미디, 드라마)이 정확히 일치하며, 누락된 정보나 다른 사실이 없습니다. 정답 답변이 간결한 형태이고 답은 영화 제목을 포함한 완전한 문장으로 표현했지만, 이는 사실 관계의 일치에 영향을 주지 않으므로 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 47,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문에 대한 답변이 정확하고 관련성이 높기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 47,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 첫 번째 문서가 질문의 정답인 장르 정보를 정확히 포함하고 있어 유용하다고 판정되었기 때문입니다. 감점된 항목은 없으며, 두 번째와 세 번째 문서는 다른 영화의 정보를 담고 있어 질문과 무관하지만, 첫 번째 문서가 이미 정확한 정보를 제공했기 때문에 점수에 영향을 주지 않았습니다."
+    },
+    {
+      "question_id": 47,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 1번 문서의 '장르: 코미디, 드라마' 부분에서 직접 확인되어 완전히 뒷받침되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 47,
+      "metric": "Context Relevancy",
+      "score": 0.1,
+      "passed": false,
+      "reason": "점수가 0.10인 이유는 검색된 문서 중 1번 문서에서 '장르: 코미디, 드라마'라는 관련 문장을 찾았지만, 나머지 8개 문서는 질문과 무관한 내용으로 구성되어 있어 대부분의 문서가 관련성을 인정받지 못했기 때문입니다."
+    },
+    {
+      "question_id": 47,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 주장이 없어 점수가 1.00입니다. 검색된 문서에서 모순되는 내용이 발견되지 않았습니다."
+    },
+    {
+      "question_id": 48,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 핵심 사실(장르: 액션, 스릴러)이 정확히 일치하며, 누락된 정보나 다른 사실이 없습니다. 평가 기준에 따라 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 48,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 뮤티니 영화의 장르에 대한 정보가 검색된 문서에서 충분히 제공되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 48,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서에 질문에서 묻는 영화 제목과 장르 정보가 정확히 포함되어 있어 검색이 완벽했고, 2번과 3번 문서는 다른 영화 정보라 쓸모가 없었지만 1번 문서가 첫 번째에 있어 필요한 정보를 바로 찾을 수 있었기 때문에 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 48,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변의 모든 문장이 1번 문서의 '장르: 액션, 스릴러' 부분에서 직접 확인되어 완전히 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 48,
+      "metric": "Context Relevancy",
+      "score": 0.09090909090909091,
+      "passed": false,
+      "reason": "검색된 문서에서 질문과 관련 있다고 판단한 문장이 하나뿐이고, 나머지 문서들은 관련 문장을 포함하지 않아 점수가 0.09로 낮게 나왔습니다. 감점된 항목은 관련 문장을 찾지 못한 나머지 문서들입니다."
+    },
+    {
+      "question_id": 48,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없어 점수가 1.00입니다. 검색된 문서와 충돌하는 주장이 전혀 없었기 때문에 감점 없이 만점을 받았습니다."
+    },
+    {
+      "question_id": 49,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 핵심 사실(장르: 스릴러)이 정확히 일치하며, 영화 제목을 포함한 완전한 문장으로 답변하여 평가 기준에 부합한다."
+    },
+    {
+      "question_id": 49,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 검색된 문서들이 질문에 정확히 부합하는 정보를 포함하고 있어 감점된 항목이 없기 때문입니다."
+    },
+    {
+      "question_id": 49,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서가 질문에 정확히 부합하는 정보를 제공해 감점 없이 만점 1.00을 받았습니다. 2번과 3번 문서는 다른 영화 정보라 쓸모가 없었지만, 가장 높은 순위의 1번 문서가 이미 정답을 명확히 제시했기 때문에 점수에 영향을 주지 않았습니다."
+    },
+    {
+      "question_id": 49,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 '스릴러입니다'가 1번 문서의 '장르: 스릴러' 부분에서 직접 확인되어 모든 문장이 검색된 문서로 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 49,
+      "metric": "Context Relevancy",
+      "score": 0.058823529411764705,
+      "passed": false,
+      "reason": "검색된 문서 중 1번 문서에서 '장르: 스릴러'라는 관련 문장을 찾았지만, 질문과 관련 없다고 판단된 문장이 16개 모두 None으로 처리되어 대부분의 문서가 질문과 무관하다고 평가되었기 때문에 점수가 0.06으로 낮게 나왔습니다."
+    },
+    {
+      "question_id": 49,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서와 모순되는 주장이 하나도 없었기 때문입니다."
+    },
+    {
+      "question_id": 50,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답과 정답 답변은 모두 영화 라마야나의 장르를 액션, 모험, 판타지, 드라마로 동일하게 제시하고 있어 핵심 사실이 정확히 일치합니다. 영화 제목의 표기 방식(「라마야나」 대 라마야나)에 약간의 차이가 있으나, 이는 의미 전달에 영향을 주지 않는 사소한 표현 차이입니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 50,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 검색된 문서들이 영화 라마야나의 장르에 대한 정보를 적절히 제공했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 50,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 첫 번째 문서가 질문에 필요한 장르 정보를 정확히 포함하고 있어 유용하다고 판정되었고, 나머지 문서들은 질문과 무관하여 감점되지 않았기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 50,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 1번 문서의 '장르: 액션, 모험, 판타지, 드라마' 부분에서 확인되어 완전히 뒷받침되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 50,
+      "metric": "Context Relevancy",
+      "score": 0.3333333333333333,
+      "passed": false,
+      "reason": "검색된 1번 문서에서 장르 정보를 확인할 수 있어 관련성은 인정되지만, irrelevant_statements가 모두 None으로 표시되어 질문과 무관한 문장에 대한 감점 평가가 이루어지지 않았고, 관련 문장 하나만으로 점수를 산출하면서 0.33으로 낮게 평가되었습니다."
+    },
+    {
+      "question_id": 50,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 주장이 없어 점수가 1.00입니다. 검색된 문서에서 모델의 모든 주장이 확인되어 모순이 발생하지 않았습니다."
+    },
+    {
+      "question_id": 51,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답과 정답 답변은 모두 '와일드 호스 나인'의 원제가 'Wild Horse Nine'이라고 동일하게 명시하고 있어 핵심 사실이 정확히 일치합니다. 표현 방식에 약간의 차이가 있으나 사실 관계에는 오류가 없으므로 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 51,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 정확히 부합하여 감점된 항목이 전혀 없기 때문입니다."
+    },
+    {
+      "question_id": 51,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색된 문서 중 1번 문서만 질문에 직접 도움이 되어 감점 없이 1.00점을 받았습니다. 2번과 3번 문서는 다른 영화 정보를 담고 있어 질문과 무관했지만, 관련 없는 문서가 검색 순위에 섞여 있어도 1번 문서가 정확히 정답을 제공했기 때문에 점수가 깎이지 않았습니다."
+    },
+    {
+      "question_id": 51,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변의 모든 문장이 검색된 문서로 뒷받침되어 감점된 항목이 없으며, 1번 문서의 '원제: Wild Horse Nine' 부분에서 해당 정보를 확인할 수 있어 점수가 1.00입니다."
+    },
+    {
+      "question_id": 51,
+      "metric": "Context Relevancy",
+      "score": 0.11764705882352941,
+      "passed": false,
+      "reason": "검색된 문서에서 질문과 관련 있다고 판단한 문장이 2개뿐이고, 나머지 13개 문서는 모두 관련 없다고 평가되어 점수가 낮게 나왔습니다. 감점된 항목은 관련 없는 문서가 다수 포함된 점이며, 1번 문서부터 15번 문서 중 1번 문서와 2번 문서만 관련 문장으로 인정되고 나머지 문서들은 질문과 무관한 내용으로 판단되어 점수가 0.12로 계산되었습니다."
+    },
+    {
+      "question_id": 51,
+      "metric": "Faithfulness",
+      "score": 0.0,
+      "passed": false,
+      "reason": "검색된 문서로 확인할 수 없는 주장이 포함되어 있어 감점되었고, 최종 점수는 0.00 점입니다."
+    },
+    {
+      "question_id": 52,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 '클라라와 태양의 원제는 Klara and the Sun입니다.'라고 제시했고, 정답 답변은 'Klara and the Sun'입니다. 핵심 사실인 원제 'Klara and the Sun'이 답에 정확히 포함되어 있으며, 추가적인 설명('클라라와 태양의 원제는 ~입니다.')이 있지만 이는 정답 답변의 내용과 모순되지 않습니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 52,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 완전히 부합하여 감점된 항목이 없기 때문입니다. irrelevant_statements가 빈 목록이므로 질문과 관련 없다고 판단된 문장이 없으며, 클라라와 태양의 원제에 대한 정보가 정확하게 제공되어 모든 평가 기준을 충족했습니다."
+    },
+    {
+      "question_id": 52,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색된 문서 중 1번 문서만 질문에 필요한 정보를 포함하고 있어 유용하다고 판정되었고, 2번과 3번 문서는 질문과 무관하여 유용하지 않다고 판정되었습니다. 유용한 문서가 검색 순위 1위에 정확히 배치되어 있어 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 52,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변인 'Klara and the Sun'이 1번 문서의 '원제: Klara and the Sun' 및 '제목: 클라라와 태양' 부분에서 그대로 확인되어, 정답 답변의 모든 문장이 검색된 문서로 완전히 뒷받침되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 52,
+      "metric": "Context Relevancy",
+      "score": 0.13333333333333333,
+      "passed": false,
+      "reason": "검색된 문서에서 질문과 관련 있다고 판단한 문장이 2개뿐이고, 나머지 13개 문장은 모두 질문과 무관하다고 평가되어 점수가 0.13으로 낮게 나왔습니다. 감점된 항목은 관련 문장이 적고 무관한 문장이 많아 문서의 전반적인 관련성이 부족했기 때문입니다."
+    },
+    {
+      "question_id": 52,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서들과 답변의 주장이 모두 일치하여 모순이 전혀 발견되지 않았기 때문입니다."
+    },
+    {
+      "question_id": 53,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "실제 출력(답)은 영화 '코요테 vs. 애크미'의 원제가 'Coyote vs. Acme'라고 정확히 제시했으며, 이는 정답 답변(expected_output)의 핵심 사실(원제 'Coyote vs. Acme')과 완전히 일치한다. 핵심 사실인 원제 명칭이 누락되지 않았고, 다른 사실이 포함되어 있지도 않다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 53,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 검색된 문서들이 영화 '코요테 vs. 애크미'의 원제에 대한 정보를 정확히 포함하고 있기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 53,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 첫 번째 문서가 질문에 필요한 영화의 원제를 정확히 포함하고 있어 정답 생성에 완전히 쓸모 있다고 판정되었기 때문입니다. 감점된 항목은 없으며, 나머지 두 문서는 다른 영화 정보를 담고 있어 질문과 무관하다는 이유로 쓸모 없다고 판정되었지만, 첫 번째 문서가 충분한 정보를 제공했기 때문에 점수에 영향을 주지 않았습니다."
+    },
+    {
+      "question_id": 53,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 1번 문서에서 직접 확인되어 뒷받침되었기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 53,
+      "metric": "Context Relevancy",
+      "score": 0.08333333333333333,
+      "passed": false,
+      "reason": "점수가 0.08인 이유는 검색된 문서에서 질문과 관련 있다고 판단된 문장이 '제목: 코요테 vs. 애크미'와 '원제: Coyote vs. Acme' 단 두 개뿐이고, 나머지 22개 문장은 모두 관련 없다고 평가되어 관련 문장 비율이 매우 낮았기 때문입니다. 감점된 항목은 관련 없는 문장이 22개나 되어 전체 문장 대비 관련 문장 비율이 극히 낮았다는 점입니다."
+    },
+    {
+      "question_id": 53,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없으므로 점수는 1.00입니다. 검색된 문서와 모순되는 주장이 전혀 없어 모든 주장이 검색된 문서로 뒷받침됩니다."
+    },
+    {
+      "question_id": 54,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답과 정답 답변 모두 영화 '토이 스토리 5'의 원제가 'Toy Story 5'라고 동일하게 명시하고 있어 핵심 사실이 정확히 일치합니다. expected_output의 주요 내용인 원제 'Toy Story 5'가 actual_output에 누락되지 않았고, 서로 다른 사실도 없습니다. 따라서 평가 기준에 따라 높은 점수를 부여합니다."
+    },
+    {
+      "question_id": 54,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 정확히 부합하여 감점 요소가 전혀 없었기 때문입니다. 질문과 관련 없다고 판단된 문장이 없고, 답변이 영화 '토이 스토리 5'의 원제를 정확히 제시했습니다."
+    },
+    {
+      "question_id": 54,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 첫 번째 문서가 질문에 필요한 원제 정보를 정확히 포함하고 있어 유용하다고 판정되었고, 나머지 문서들은 질문과 무관한 다른 영화 정보라서 유용하지 않다고 판정되었지만, 유용한 문서가 검색 순위 첫 번째에 배치되어 감점 없이 만점을 받았기 때문입니다."
+    },
+    {
+      "question_id": 54,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변의 모든 문장이 1번 문서의 '제목: 토이 스토리 5\\n원제: Toy Story 5' 부분에서 직접적으로 확인되어 감점된 항목이 없으므로 점수가 1.00입니다."
+    },
+    {
+      "question_id": 54,
+      "metric": "Context Relevancy",
+      "score": 0.07142857142857142,
+      "passed": false,
+      "reason": "점수가 0.07로 낮은 이유는 검색된 문서 중 1번 문서만 질문과 관련 있다고 판단되었고, 나머지 문서들은 모두 관련성을 인정받지 못해 대부분 감점되었기 때문입니다. 관련 있다고 본 문장은 '제목: 토이 스토리 5, 원제: Toy Story 5' 하나뿐이어서 충분한 근거를 확보하지 못한 점이 점수에 반영되었습니다."
+    },
+    {
+      "question_id": 54,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 점수가 1.00인 것은 검색된 문서들과 답변 간에 모순되는 내용이 전혀 발견되지 않았기 때문입니다."
+    },
+    {
+      "question_id": 55,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 동일한 'Fall 2: Deadpoint'를 포함하고 있으며, '폴2: 데드포인트의 원제는'이라는 질문 맥락에 맞게 자연스럽게 서술되어 있다. 핵심 사실(제목)이 정확히 일치하고 누락된 정보나 다른 사실이 없으므로 평가 기준에 부합한다."
+    },
+    {
+      "question_id": 55,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 답변이 질문에 정확히 부합하여 감점된 항목이 없기 때문입니다. irrelevant_statements가 빈 목록이므로 질문과 관련 없다고 판단된 문장이 없으며, 검색된 문서에서 데드포인트의 원제 정보를 정확히 제공하여 완벽한 관련성을 보였습니다."
+    },
+    {
+      "question_id": 55,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서에 정답이 명확히 포함되어 있어 감점 없이 1.00점을 받았습니다. 2번과 3번 문서는 다른 영화 정보를 담고 있어 질문과 무관하지만, 첫 번째 검색 결과에서 이미 정확한 답변을 얻을 수 있으므로 점수에 영향을 주지 않았습니다."
+    },
+    {
+      "question_id": 55,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 정보가 1번 문서에서 확인되어 뒷받침되지 않는 문장이 하나도 없기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 55,
+      "metric": "Context Relevancy",
+      "score": 0.09090909090909091,
+      "passed": false,
+      "reason": "점수가 0.09로 낮은 이유는 관련 있다고 판단된 문장이 2개에 불과하고, 나머지 18개 문장은 질문과 무관하다고 평가되었기 때문입니다. 감점된 항목은 대부분 문장이 '원제'나 '제목' 정보를 포함하지 않아 질문의 핵심을 다루지 못한 점입니다."
+    },
+    {
+      "question_id": 55,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없어 점수가 1.00입니다. 검색된 문서와 충돌하는 주장이 하나도 없었기 때문입니다."
+    },
+    {
+      "question_id": 56,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "실제 출력(답)은 '드러머 보이'의 한국어 제목과 원제를 각각 「드러머 보이」, 「Drummer Boy」로 명확히 제시했으며, 이는 정답 답변(드러머 보이(Drummer Boy)입니다)의 핵심 사실인 한국어 제목과 원제 간 대응을 정확히 포함하고 있다. 핵심 사실 누락이나 다른 사실이 없으므로 높은 점수를 준다."
+    },
+    {
+      "question_id": 56,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 검색된 문서들이 드러머 보이 영화의 한국어 제목과 원제 사이의 대응 관계를 정확히 제공했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 56,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서가 드러머 보이의 한국어 제목과 원제 대응을 정확히 제공하여 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 56,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 검색된 문서로 완전히 뒷받침되기 때문입니다. 감점된 항목은 없으며, 1번 문서의 제목 '드러머 보이'와 원제 'Drummer Boy' 정보가 정답 답변의 해당 문장과 정확히 일치하여 완벽한 근거를 제공합니다."
+    },
+    {
+      "question_id": 56,
+      "metric": "Context Relevancy",
+      "score": 0.1875,
+      "passed": false,
+      "reason": "질문과 직접 관련된 드러머 보이의 한국어 제목과 원제 대응 정보는 1번 문서에서 정확히 추출되었으나, 2번 문서에서 아더 마미라는 무관한 영화 정보가 함께 포함되어 관련 없는 내용이 혼입된 점이 감점 요인으로 작용하여 0.19점이 산출되었습니다."
+    },
+    {
+      "question_id": 56,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 모순된 주장이 발견되지 않아 점수가 1.00입니다."
+    },
+    {
+      "question_id": 57,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 'Shelter입니다'로, 정답 답변인 'Shelter'와 핵심 사실이 일치합니다. 원제라는 질문에 대해 정확한 영문 제목을 제시했으며, 불필요한 추가 정보 없이 간결하게 답변하여 평가 기준에 부합합니다."
+    },
+    {
+      "question_id": 57,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문이 명확하고, 검색된 문서에서 쉘터의 원제에 대한 정보를 정확히 찾아 답변했기 때문에 감점된 항목이 없습니다."
+    },
+    {
+      "question_id": 57,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 첫 번째 문서가 질문에 대한 정답을 직접적으로 제공하여 가장 높은 관련성을 보였고, 나머지 문서들은 질문과 무관하여 감점되지 않았기 때문입니다."
+    },
+    {
+      "question_id": 57,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변인 'Shelter'가 1번 문서의 제목 '쉘터'와 원제 'Shelter' 정보와 직접적으로 일치하여 모든 문장이 검색된 문서로 뒷받침되므로 감점 없이 1.00점을 받았습니다."
+    },
+    {
+      "question_id": 57,
+      "metric": "Context Relevancy",
+      "score": 0.25,
+      "passed": false,
+      "reason": "검색된 문서 중 1번 문서에서 '원제: Shelter'라는 정답을 명확히 찾을 수 있어 관련성은 높지만, 2번 문서와 3번 문서는 질문과 무관한 다른 영화의 원제를 담고 있어 관련 정보가 아닌 문장이 포함되어 감점되었기 때문에 0.25점이 되었습니다."
+    },
+    {
+      "question_id": 57,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 모순이 발견되지 않아 점수가 1.00입니다."
+    },
+    {
+      "question_id": 58,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답과 정답 답변 모두 영화 '페르마프로스트'의 원제가 'Permafrost'라고 동일하게 명시하고 있어 핵심 사실이 정확히 일치합니다. 숫자, 이름, 방식 등 주요 정보에서 누락이나 차이가 없으며, 두 문장 모두 답변 가능한 내용을 담고 있어 평가 기준에 부합합니다."
+    },
+    {
+      "question_id": 58,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 감점 항목이 하나도 없고, 검색된 문서들이 질문과 관련된 내용만 담고 있기 때문입니다. 질문과 관련 없다고 본 문장이 없으므로 모든 문서가 영화 '페르마프로스트'의 원제에 대한 정보를 제공하여 완벽한 점수를 받았습니다."
+    },
+    {
+      "question_id": 58,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "검색 순위 1번 문서가 질문에서 요구한 영화의 원제를 직접적으로 제시하고 있어 정답 답변에 쓸모가 있다고 판정되었고, 2번 문서와 3번 문서는 각각 전혀 다른 영화에 대한 정보여서 관련이 없다고 판정되었습니다. 쓸모 있는 문서가 가장 높은 순위에 배치되어 감점 없이 1.00 점을 받았습니다."
+    },
+    {
+      "question_id": 58,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변의 모든 문장이 검색된 문서로 뒷받침되어 감점 없이 1.00점을 받았습니다. 1번 문서의 '원제: Permafrost' 부분에서 해당 정보를 확인할 수 있습니다."
+    },
+    {
+      "question_id": 58,
+      "metric": "Context Relevancy",
+      "score": 0.0625,
+      "passed": false,
+      "reason": "검색된 문서에서 질문과 관련 있다고 판단한 문장이 '원제: Permafrost' 하나뿐이고, 나머지 14개 문장은 모두 질문과 무관하다고 평가되어 관련 정보의 비중이 매우 낮았기 때문에 점수가 0.06으로 낮게 나왔습니다."
+    },
+    {
+      "question_id": 58,
+      "metric": "Faithfulness",
+      "score": 0.0,
+      "passed": false,
+      "reason": "검색된 문서로 확인되지 않는 주장이 있어 감점되었고, 최종 점수는 0.00입니다."
+    },
+    {
+      "question_id": 59,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 'Steps'라고 정확히 제시했으며, 정답 답변인 'Steps'와 핵심 사실이 일치합니다. 원제를 묻는 질문에 대해 정확한 영문 제목을 답변했으므로 평가 기준에 부합합니다."
+    },
+    {
+      "question_id": 59,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단한 문장이 하나도 없고, 검색된 문서에서 스텝스의 원제에 대한 정보를 정확히 제공했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 59,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "1번 문서에 스텝스의 원제가 'Steps'라고 명시되어 있어 정답을 정확히 제공하므로 감점 없이 1.00점을 받았습니다. 2번과 3번 문서는 각각 다른 영화의 정보를 담고 있어 질문과 무관하지만, 1번 문서가 충분한 정보를 제공했기 때문에 점수에 영향을 주지 않았습니다."
+    },
+    {
+      "question_id": 59,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 정답 답변의 모든 문장이 1번 문서의 줄거리로 뒷받침되어 감점 항목이 없기 때문입니다."
+    },
+    {
+      "question_id": 59,
+      "metric": "Context Relevancy",
+      "score": 0.15,
+      "passed": false,
+      "reason": "점수가 0.15인 이유는 검색된 문서에서 질문과 관련 있다고 판단된 문장이 3개뿐이고, 나머지 14개 문장은 모두 질문과 무관하다고 평가되어 대부분의 문장이 감점되었기 때문입니다. 구체적으로 1번부터 14번 문서까지 각 문서에서 추출된 문장들이 스텝스의 원제와 직접적인 연관이 없다고 판단되어 관련 없는 문장으로 분류되었고, 이로 인해 전체 점수가 낮게 산출되었습니다."
+    },
+    {
+      "question_id": 59,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없고 모순이 발견되지 않아 점수가 1.00 으로 매겨졌습니다."
+    },
+    {
+      "question_id": 60,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "답은 정답 답변과 정확히 일치한다. 헝거게임 50번째 추첨의 날의 원제가 'The Hunger Games: Sunrise on the Reaping'이라는 핵심 사실을 정확히 제시했으며, 누락된 정보나 다른 사실이 없다. 따라서 평가 기준에 따라 높은 점수를 부여한다."
+    },
+    {
+      "question_id": 60,
+      "metric": "Answer Relevancy",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 질문과 관련 없다고 판단된 문장이 하나도 없고, 1번 문서에서 '헝거게임 50번째 추첨의 날'의 원제를 정확히 찾아 답변했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 60,
+      "metric": "Context Precision",
+      "score": 1.0,
+      "passed": true,
+      "reason": "점수가 1.00인 이유는 첫 번째 검색 문서가 질문에 필요한 원제를 정확히 제공하여 정답 구성에 완전히 기여했기 때문입니다. 감점된 항목은 없습니다."
+    },
+    {
+      "question_id": 60,
+      "metric": "Context Recall",
+      "score": 1.0,
+      "passed": true,
+      "reason": "정답 답변의 제목이 1번 문서의 '원제: The Hunger Games: Sunrise on the Reaping' 부분에서 그대로 확인되어 모든 문장이 검색된 문서로 뒷받침되므로 감점 없이 1.00점입니다."
+    },
+    {
+      "question_id": 60,
+      "metric": "Context Relevancy",
+      "score": 0.1,
+      "passed": false,
+      "reason": "점수가 0.10인 이유는 검색된 문서에서 질문과 관련 있다고 판단된 문장이 2개뿐이고, 나머지 18개 문장은 모두 질문과 무관하다고 평가되었기 때문입니다. 감점된 항목은 관련 없는 문장이 다수 포함된 것으로, 1번 문서부터 여러 문서에 걸쳐 질문과 직접 연결되지 않는 내용이 많아 점수가 낮아졌습니다."
+    },
+    {
+      "question_id": 60,
+      "metric": "Faithfulness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "감점된 항목이 없어 점수가 1.00입니다. 검색된 문서에서 모순된 주장이 발견되지 않았습니다."
+    },
+    {
+      "question_id": 61,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "실제 출력(답)과 기대 출력(정답 답변)이 모두 \"검색된 영화 정보만으로는 답변할 수 없습니다.\"로 완전히 일치한다. 평가 단계 1에 따라 사실이 정확히 일치하며, 핵심 사실 누락이나 다른 사실도 없다. 기대 출력이 답변 불가 문장이므로 평가 단계 4에 따라 실제 출력도 답변 불가로 응답해 높은 점수를 받을 조건을 충족한다."
+    },
+    {
+      "question_id": 62,
+      "metric": "Answer Correctness",
+      "score": 1.0,
+      "passed": true,
+      "reason": "실제 출력(답)과 정답 답변 모두 '검색된 영화 정보만으로는 답변할 수 없습니다.'로 완전히 일치한다. 평가 단계 4에 따라 정답 답변이 답변할 수 없다는 문장이므로, 실제 출력도 동일하게 답변할 수 없다고 했을 때 높은 점수를 주어야 한다. 핵심 사실 누락이나 다른 사실이 없으므로 만점을 부여한다."
+    }
+  ]
+}

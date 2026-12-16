@@ -1,11 +1,17 @@
+from __future__ import annotations
+
 from functools import lru_cache
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
 
 from movie_documents import load_movie_documents
+
+if TYPE_CHECKING:
+    from movie_metadata_filter import MovieFilterSpec
 
 COLLECTION_NAME = "movies_2026"
 CHROMA_DIR = Path(__file__).resolve().parent / "chroma_db"
@@ -37,11 +43,13 @@ def search_movies(query: str, k: int = 3) -> list[tuple[Document, float]]:
 
 
 def search_movies_with_metadata_filter(
-    question: str, k: int = 3
+    question: str,
+    k: int = 3,
+    filter_spec: MovieFilterSpec | None = None,
 ) -> tuple[list[tuple[Document, float]], dict]:
     from movie_metadata_filter import build_chroma_filter, extract_movie_filter
 
-    spec = extract_movie_filter(question)
+    spec = filter_spec or extract_movie_filter(question)
     where, filter_reason = build_chroma_filter(spec)
     if where is None:
         return search_movies(question, k=k), {
