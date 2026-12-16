@@ -3,6 +3,7 @@
 import os
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 from zoneinfo import ZoneInfo
 
 from dotenv import dotenv_values
@@ -63,7 +64,7 @@ def _build_system_prompt(today: str) -> str:
 - 결과를 찾지 못했거나 도구가 실패하면 그 사실을 분명히 알린다."""
 
 
-def run_agent(messages: list[dict[str, str]]) -> dict:
+def run_agent(messages: list[Any]) -> dict:
     """대화 메시지를 에이전트에 전달하고 전체 실행 결과를 돌려준다."""
     _load_upstage_api_key()
     today = datetime.now(SEOUL).date().isoformat()
