@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>안 1 · 단일 StateGraph | 최종 구조도</title>
+  <style>
+:root { color-scheme: light; --ink:#102941; --muted:#42576c; --blue:#285b9e; --teal:#166751; --purple:#64448e; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f2f6fb; color:var(--ink); font:16px/1.55 system-ui,"Malgun Gothic",sans-serif; }
+main { max-width:1144px; padding:24px 16px 36px; margin:auto; }
+h1 { font-size:clamp(1.55rem,4vw,2.22rem); margin:0; line-height:1.25; }
+header p { color:var(--muted); margin:8px 0; }
+a { color:#164c94; text-underline-offset:.2em; }
+figure { margin:18px 0 0; }
+figcaption { display:flex; flex-wrap:wrap; gap:8px 18px; margin:0 0 10px; font-size:14px; }
+.key::before { content:""; display:inline-block; width:17px; height:10px; margin-right:6px; border:1px solid var(--key-border,#b38124); background:var(--key-fill,#fff0cd); vertical-align:baseline; border-radius:3px; }
+.key.interview { --key-border:#39846d; --key-fill:#e5f5ed; }
+.key.report { --key-border:#8b70ab; --key-fill:#f3ecfc; }
+.key.transfer { --key-border:#166751; --key-fill:#edf9f3; }
+.key.transfer::before { border-style:dashed; }
+.scroller { overflow-x:auto; border:1px solid #cad7e5; border-radius:14px; background:#fff; }
+.scroller:focus-visible, summary:focus-visible { outline:2px solid #23599c; outline-offset:3px; }
+.chart { position:relative; width:1080px; margin:auto; isolation:isolate; }
+.chart > div { position:absolute; }
+.zone { border:1px solid #dce7f2; border-radius:14px; background:#f7fafe; z-index:0; }
+.zone.child { border:2px dashed #57947e; background:#f4faf7; }
+.zone-heading { position:absolute; left:16px; top:11px; margin:0; color:#37596f; font-size:14px; font-weight:750; }
+.child .zone-heading { color:#226451; }
+.node { display:grid; place-content:center; text-align:center; border:1.5px solid #8ba7c4; border-radius:10px; color:#17324b; background:#edf4ff; line-height:1.28; z-index:3; padding:5px 8px; }
+.node strong { font-size:14.5px; font-weight:720; }
+.node small { margin-top:4px; font-size:12px; color:#435a6e; }
+.node.decision { border-color:#b18128; background:#fff3d6; }
+.node.work { border-color:#498a76; background:#e8f6ee; }
+.node.report { border-color:#8e73b4; background:#f3ebfc; }
+.node.end, .node.start { background:#e6edf5; border-color:#6c8198; border-radius:999px; }
+.wire { z-index:1; height:0; border-top:2px solid var(--stroke,#537490); transform-origin:0 0; }
+.wire.transfer { --stroke:#18785e; border-top-style:dashed; }
+.tip::after { content:""; position:absolute; right:-1px; top:-5px; border:4px solid transparent; border-left:7px solid var(--stroke,#537490); border-right:0; }
+.branch { z-index:2; color:#344d62; background:#fff; border-radius:4px; padding:0 4px; white-space:nowrap; font-size:11.5px; line-height:1.4; }
+.branch.transfer { color:#16644f; background:#edf9f3; font-weight:700; }
+.note { font-size:14px; color:var(--muted); margin:10px 0 0; }
+details { margin-top:16px; background:#fff; border:1px solid #cad7e5; border-radius:10px; padding:10px 14px; }
+summary { font-weight:680; }
+table { border-collapse:collapse; width:100%; margin-top:10px; font-size:14px; }
+th,td { padding:6px 10px; text-align:left; border-bottom:1px solid #dae4ee; }
+th { background:#edf4fd; }
+@media print {
+  body { background:white; }
+  .scroller { overflow:visible; }
+  .chart { zoom:.65; }
+  .chart,.chart * { print-color-adjust:exact; }
+  nav, details { display:none; }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>안 1 · 단일 StateGraph</h1>
+      <p>한 그래프에서 새 세션 시작과 발화 분류, 채점과 5라운드 종료까지 처리합니다.</p>
+      <nav aria-label="설계안 비교"><a href="최종_그래프_안2_하위그래프.html">안 2 · 면접 하위 그래프 구조도 보기 →</a></nav>
+    </header>
+    <figure>
+      <figcaption><span class="key">조건 분기</span><span class="key interview">질문·채점</span><span class="key report">결과 조회·생성</span></figcaption>
+      <div class="scroller" tabindex="0" aria-label="안 1 · 단일 StateGraph 흐름도">
+        <div class="chart" style="height:856px" aria-hidden="true">
+
+          <div class="wire tip" style="left:535px;top:64px;width:29px;transform:rotate(90deg)"></div>
+          <div class="wire" style="left:450px;top:119px;width:325px;transform:rotate(180deg)"></div>
+          <div class="wire tip" style="left:125px;top:119px;width:64px;transform:rotate(90deg)"></div>
+          <div class="branch" style="left:294px;top:95px">새 세션</div>
+          <div class="wire tip" style="left:535px;top:145px;width:38px;transform:rotate(90deg)"></div>
+          <div class="branch" style="left:548px;top:165px">채팅 입력</div>
+          <div class="wire tip" style="left:125px;top:235px;width:40px;transform:rotate(90deg)"></div>
+          <div class="branch" style="left:136px;top:258px">입력 있음</div>
+          <div class="wire" style="left:209px;top:209px;width:124px;transform:rotate(0deg)"></div>
+          <div class="wire tip" style="left:333px;top:209px;width:66px;transform:rotate(90deg)"></div>
+          <div class="branch" style="left:231px;top:187px">입력 누락</div>
+          <div class="wire tip" style="left:125px;top:327px;width:38px;transform:rotate(90deg)"></div>
+          <div class="branch" style="left:137px;top:349px">선택 확인</div>
+          <div class="wire tip" style="left:209px;top:301px;width:49px;transform:rotate(0deg)"></div>
+          <div class="branch" style="left:197px;top:276px">선택 모호</div>
+          <div class="wire tip" style="left:333px;top:327px;width:29px;transform:rotate(90deg)"></div>
+          <div class="wire tip" style="left:535px;top:235px;width:40px;transform:rotate(90deg)"></div>
+          <div class="wire tip" style="left:535px;top:327px;width:57px;transform:rotate(90deg)"></div>
+          <div class="branch" style="left:548px;top:353px">답변</div>
+          <div class="wire" style="left:448px;top:410px;width:115px;transform:rotate(180deg)"></div>
+          <div class="wire tip" style="left:333px;top:410px;width:44px;transform:rotate(90deg)"></div>
+          <div class="branch" style="left:343px;top:388px">채점할 질문 없음</div>
+          <div class="wire tip" style="left:333px;top:506px;width:39px;transform:rotate(90deg)"></div>
+          <div class="wire" style="left:622px;top:301px;width:87px;transform:rotate(0deg)"></div>
+          <div class="wire" style="left:709px;top:301px;width:68px;transform:rotate(90deg)"></div>
+          <div class="wire tip" style="left:709px;top:369px;width:112px;transform:rotate(0deg)"></div>
+          <div class="branch" style="left:718px;top:347px">결과 요청</div>
+          <div class="wire" style="left:1021px;top:369px;width:27px;transform:rotate(0deg)"></div>
+          <div class="wire" style="left:1048px;top:369px;width:427px;transform:rotate(90deg)"></div>
+          <div class="wire tip" style="left:1048px;top:796px;width:71px;transform:rotate(180deg)"></div>
+          <div class="wire" style="left:622px;top:301px;width:87px;transform:rotate(0deg)"></div>
+          <div class="wire" style="left:709px;top:301px;width:161px;transform:rotate(90deg)"></div>
+          <div class="wire tip" style="left:709px;top:462px;width:112px;transform:rotate(0deg)"></div>
+          <div class="branch" style="left:718px;top:440px">면접관 변경</div>
+          <div class="wire" style="left:1021px;top:462px;width:27px;transform:rotate(0deg)"></div>
+          <div class="wire" style="left:1048px;top:462px;width:334px;transform:rotate(90deg)"></div>
+          <div class="wire tip" style="left:1048px;top:796px;width:71px;transform:rotate(180deg)"></div>
+          <div class="wire" style="left:622px;top:301px;width:87px;transform:rotate(0deg)"></div>
+          <div class="wire" style="left:709px;top:301px;width:254px;transform:rotate(90deg)"></div>
+          <div class="wire tip" style="left:709px;top:555px;width:112px;transform:rotate(0deg)"></div>
+          <div class="branch" style="left:718px;top:533px">잡담</div>
+          <div class="wire" style="left:1021px;top:555px;width:27px;transform:rotate(0deg)"></div>
+          <div class="wire" style="left:1048px;top:555px;width:241px;transform:rotate(90deg)"></div>
+          <div class="wire tip" style="left:1048px;top:796px;width:71px;transform:rotate(180deg)"></div>
+          <div class="wire" style="left:622px;top:301px;width:87px;transform:rotate(0deg)"></div>
+          <div class="wire" style="left:709px;top:301px;width:347px;transform:rotate(90deg)"></div>
+          <div class="wire tip" style="left:709px;top:648px;width:112px;transform:rotate(0deg)"></div>
+          <div class="branch" style="left:718px;top:626px">의도 불명확</div>
+          <div class="wire" style="left:1021px;top:648px;width:27px;transform:rotate(0deg)"></div>
+          <div class="wire" style="left:1048px;top:648px;width:148px;transform:rotate(90deg)"></div>
+          <div class="wire tip" style="left:1048px;top:796px;width:71px;transform:rotate(180deg)"></div>
+          <div class="wire" style="left:125px;top:417px;width:287px;transform:rotate(90deg)"></div>
+          <div class="wire tip" style="left:125px;top:704px;width:107px;transform:rotate(0deg)"></div>
+          <div class="branch" style="left:142px;top:682px">첫 질문</div>
+          <div class="wire tip" style="left:535px;top:436px;width:49px;transform:rotate(90deg)"></div>
+          <div class="branch" style="left:549px;top:459px">채점 가능</div>
+          <div class="wire tip" style="left:535px;top:537px;width:38px;transform:rotate(90deg)"></div>
+          <div class="wire" style="left:438px;top:601px;width:100px;transform:rotate(180deg)"></div>
+          <div class="wire tip" style="left:338px;top:601px;width:77px;transform:rotate(90deg)"></div>
+          <div class="branch" style="left:369px;top:579px">1~4건</div>
+          <div class="wire" style="left:535px;top:627px;width:22px;transform:rotate(90deg)"></div>
+          <div class="wire" style="left:535px;top:649px;width:89px;transform:rotate(0deg)"></div>
+          <div class="wire tip" style="left:624px;top:649px;width:29px;transform:rotate(90deg)"></div>
+          <div class="branch" style="left:557px;top:627px">5건</div>
+          <div class="wire" style="left:338px;top:730px;width:66px;transform:rotate(90deg)"></div>
+          <div class="wire tip" style="left:338px;top:796px;width:87px;transform:rotate(0deg)"></div>
+          <div class="wire" style="left:624px;top:730px;width:66px;transform:rotate(90deg)"></div>
+          <div class="wire tip" style="left:624px;top:796px;width:89px;transform:rotate(180deg)"></div>
+          <div class="node start" style="left:484px;top:26px;width:102px;height:38px"><strong>START</strong></div>
+          <div class="node decision" style="left:450px;top:93px;width:170px;height:52px"><strong>입력 종류로 분기</strong><small>화면 이벤트 / 채팅</small></div>
+          <div class="node " style="left:41px;top:183px;width:168px;height:52px"><strong>세션 입력 확인</strong><small>회사와 직무</small></div>
+          <div class="node " style="left:41px;top:275px;width:168px;height:52px"><strong>면접관 고르기</strong><small>Jev Choice</small></div>
+          <div class="node " style="left:41px;top:365px;width:168px;height:52px"><strong>세션 확정</strong><small>회사·직무·면접관 저장</small></div>
+          <div class="node " style="left:258px;top:275px;width:150px;height:52px"><strong>입력 보완 안내</strong></div>
+          <div class="node end" style="left:292px;top:356px;width:82px;height:36px"><strong>END</strong></div>
+          <div class="node " style="left:451px;top:183px;width:168px;height:52px"><strong>발화 분류</strong><small>Jev Choice</small></div>
+          <div class="node decision" style="left:448px;top:275px;width:174px;height:52px"><strong>의도별 조건 분기</strong><small>분류 결과 사용</small></div>
+          <div class="node decision" style="left:448px;top:384px;width:174px;height:52px"><strong>답변 상태 확인</strong><small>대기 중인 질문 확인</small></div>
+          <div class="node " style="left:250px;top:454px;width:166px;height:52px"><strong>면접 상태 안내</strong><small>완료 또는 질문 없음</small></div>
+          <div class="node end" style="left:292px;top:545px;width:82px;height:36px"><strong>END</strong></div>
+          <div class="node report" style="left:821px;top:343px;width:200px;height:52px"><strong>결과 조회</strong><small>진행 현황 / 저장 리포트</small></div>
+          <div class="node " style="left:821px;top:436px;width:200px;height:52px"><strong>변경 안내</strong><small>새 세션에서 선택</small></div>
+          <div class="node " style="left:821px;top:529px;width:200px;height:52px"><strong>잡담 응답</strong><small>대기 중인 질문 유지</small></div>
+          <div class="node " style="left:821px;top:622px;width:200px;height:52px"><strong>추가 확인</strong><small>무엇을 원하는지 다시 질문</small></div>
+          <div class="node end" style="left:865px;top:776px;width:112px;height:40px"><strong>END</strong></div>
+          <div class="node work" style="left:428px;top:485px;width:214px;height:52px"><strong>답변 채점</strong><small>Solar · 1~5점과 피드백</small></div>
+          <div class="node decision" style="left:438px;top:575px;width:194px;height:52px"><strong>채점 기록 수로 분기</strong><small>완료 라운드 판단</small></div>
+          <div class="node work" style="left:232px;top:678px;width:212px;height:52px"><strong>질문 생성</strong><small>첫 질문 또는 다음 질문 하나</small></div>
+          <div class="node report" style="left:512px;top:678px;width:224px;height:52px"><strong>최종 리포트 생성</strong><small>총점 · 강점 · 약점 · 다음 연습</small></div>
+          <div class="node end" style="left:425px;top:776px;width:110px;height:40px"><strong>END</strong></div>
+        </div>
+      </div>
+    </figure>
+    <p class="note"><code>END</code>는 한 턴의 종료입니다. 다음 채팅은 같은 <code>thread_id</code>에서 새 턴으로 시작합니다.</p>
+    <details>
+      <summary>노드 연결 목록</summary>
+      <table>
+        <thead><tr><th scope="col">출발</th><th scope="col">조건</th><th scope="col">도착</th></tr></thead>
+        <tbody>
+          <tr><td>START</td><td>처리 후</td><td>입력 종류로 분기</td></tr>
+          <tr><td>입력 종류로 분기</td><td>새 세션</td><td>세션 입력 확인</td></tr>
+          <tr><td>입력 종류로 분기</td><td>채팅 입력</td><td>발화 분류</td></tr>
+          <tr><td>세션 입력 확인</td><td>입력 있음</td><td>면접관 고르기</td></tr>
+          <tr><td>세션 입력 확인</td><td>입력 누락</td><td>입력 보완 안내</td></tr>
+          <tr><td>면접관 고르기</td><td>선택 확인</td><td>세션 확정</td></tr>
+          <tr><td>면접관 고르기</td><td>선택 모호</td><td>입력 보완 안내</td></tr>
+          <tr><td>입력 보완 안내</td><td>처리 후</td><td>END</td></tr>
+          <tr><td>발화 분류</td><td>처리 후</td><td>의도별 조건 분기</td></tr>
+          <tr><td>의도별 조건 분기</td><td>답변</td><td>답변 상태 확인</td></tr>
+          <tr><td>답변 상태 확인</td><td>채점할 질문 없음</td><td>면접 상태 안내</td></tr>
+          <tr><td>면접 상태 안내</td><td>처리 후</td><td>END</td></tr>
+          <tr><td>의도별 조건 분기</td><td>결과 요청</td><td>결과 조회</td></tr>
+          <tr><td>결과 조회</td><td>처리 후</td><td>END</td></tr>
+          <tr><td>의도별 조건 분기</td><td>면접관 변경</td><td>변경 안내</td></tr>
+          <tr><td>변경 안내</td><td>처리 후</td><td>END</td></tr>
+          <tr><td>의도별 조건 분기</td><td>잡담</td><td>잡담 응답</td></tr>
+          <tr><td>잡담 응답</td><td>처리 후</td><td>END</td></tr>
+          <tr><td>의도별 조건 분기</td><td>의도 불명확</td><td>추가 확인</td></tr>
+          <tr><td>추가 확인</td><td>처리 후</td><td>END</td></tr>
+          <tr><td>세션 확정</td><td>첫 질문</td><td>질문 생성</td></tr>
+          <tr><td>답변 상태 확인</td><td>채점 가능</td><td>답변 채점</td></tr>
+          <tr><td>답변 채점</td><td>처리 후</td><td>채점 기록 수로 분기</td></tr>
+          <tr><td>채점 기록 수로 분기</td><td>1~4건</td><td>질문 생성</td></tr>
+          <tr><td>채점 기록 수로 분기</td><td>5건</td><td>최종 리포트 생성</td></tr>
+          <tr><td>질문 생성</td><td>처리 후</td><td>END</td></tr>
+          <tr><td>최종 리포트 생성</td><td>처리 후</td><td>END</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </main>
+</body>
+</html>

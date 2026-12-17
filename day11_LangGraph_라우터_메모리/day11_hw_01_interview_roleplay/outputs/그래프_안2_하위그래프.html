@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>안 2 · 면접 하위 그래프</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #14283c;
+  --muted: #465e75;
+  --line: #cbd9e6;
+  --blue: #eaf2ff;
+  --teal: #e6f5ee;
+  --gold: #fff2d5;
+  --violet: #f3ecff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f2f6fb; color: var(--ink); font: 16px/1.6 system-ui, "Malgun Gothic", sans-serif; }
+main { width: min(100% - 32px, 1140px); margin: 32px auto 44px; }
+header, section { background: white; border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 3vw, 26px); margin-bottom: 16px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.28; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.05rem; }
+p + p, h2 + p, h3 + p, nav { margin-top: 8px; }
+header p, .note { color: var(--muted); }
+a { color: #144f9c; text-underline-offset: .2em; }
+.flow { margin: 10px 0 0; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.node { display: inline-block; border: 1px solid #bacddf; border-radius: 8px; padding: 6px 10px; background: var(--blue); font-weight: 680; }
+.node.boundary { background: #edf1f5; }
+.node.route { background: var(--gold); }
+.node.work { background: var(--teal); }
+.node.report { background: var(--violet); }
+.arrow { color: #446783; }
+.lane, .split { border-left: 3px solid #7398bf; margin-top: 12px; padding: 8px 12px; background: #f6f9fd; }
+.subgraph { border: 2px dashed #5d9c85; background: #f5fbf8; }
+.subgraph .lane, .subgraph .split { background: white; border-color: #5d9c85; }
+ul { padding-left: 22px; margin: 8px 0 0; }
+li + li { margin-top: 6px; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .95rem; }
+th, td { text-align: left; padding: 10px; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { background: #edf3fa; }
+caption { text-align: left; font-weight: 650; }
+.examples { margin-top: 12px; }
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>안 2 · 상위 그래프와 면접 하위 그래프</h1>
+      <p>상위 그래프가 발화를 분류하고, 하위 그래프가 첫 질문이나 채점 이후의 면접 흐름을 처리합니다.</p>
+      <nav aria-label="다른 설계안"><a href="그래프_안1_단일그래프.html">안 1 · 단일 StateGraph 보기 →</a></nav>
+    </header>
+    <section>
+      <h2>1. 진입과 새 세션</h2>
+      <div class="flow"><span class="node boundary">START</span><span class="arrow">→</span><span class="node route">입력 종류로 분기</span></div>
+      <div class="lane"><h3>Streamlit의 새 세션 요청</h3><div class="flow"><span class="node">세션 입력 확인</span><span class="arrow">→</span><span class="node route">면접관 고르기</span><span class="arrow">→</span><span class="node">세션 확정</span><span class="arrow">→</span><span class="node work">면접 하위 그래프</span><span class="arrow">→</span><span class="node boundary">END</span></div><p class="note">회사·직무와 원하는 면접관을 입력합니다. Jev Choice가 기술·인성·압박 중 입력에 맞는 면접관을 고르면 설정을 확정합니다. 새 세션의 첫 질문은 1번이고 완료 라운드는 0/5입니다. 질문을 만들 때는 회사·직무·면접관과 이전 질문을 참고합니다.</p></div>
+      <div class="lane"><h3>설정 입력 누락 또는 선택 불명확</h3><div class="flow"><span class="node">입력 보완 안내</span><span class="arrow">→</span><span class="node boundary">END</span></div><p class="note">회사·직무 입력이 비었거나 면접관 선택이 모호하면 부족한 내용을 다시 입력하도록 안내합니다.</p></div>
+      <div class="lane"><h3>저장된 세션의 채팅 입력</h3><div class="flow"><span class="node route">발화 분류</span><span class="arrow">→</span><span class="node route">의도별 조건 분기</span></div><p class="note">현재 질문과 면접 완료 여부를 참고해 Jev Choice로 분류합니다. 라우팅 함수가 분류 결과를 아래 경로에 연결합니다.</p></div>
+    </section>
+    <section>
+      <h2>2. 답변 확인 · 상위 그래프</h2>
+      <div class="flow"><span class="node route">답변 상태 확인</span></div><p class="note">대기 중인 질문이 있으면 채점할 수 있습니다. “잘 모르겠습니다”도 현재 질문에 대한 답변입니다.</p>
+      <div class="lane"><h3>채점 가능</h3><div class="flow"><span class="node work">면접 하위 그래프</span><span class="arrow">→</span><span class="node boundary">END</span></div><p class="note">하위 그래프에 현재 질문과 답변을 넘깁니다. 변경한 공통 상태가 돌아오면 상위 그래프의 턴을 마칩니다.</p></div>
+      <div class="lane"><h3>채점할 질문이 없음</h3><div class="flow"><span class="node">면접 상태 안내</span><span class="arrow">→</span><span class="node boundary">END</span></div><p class="note">완료 후 들어온 답변에는 완료와 결과 조회 방법을 안내합니다. 면접 중이라면 현재 상태와 이어가는 방법을 안내합니다.</p></div>
+    </section>
+    <section class="subgraph">
+      <h2>3. 면접 하위 그래프</h2>
+      <div class="flow"><span class="node boundary">하위 START</span><span class="arrow">→</span><span class="node route">호출 종류로 분기</span></div>
+      <div class="lane"><h3>새 세션의 첫 질문</h3><div class="flow"><span class="node work">질문 생성</span><span class="arrow">→</span><span class="node boundary">하위 END</span></div><p class="note">질문 생성은 회사·직무·면접관과 이전 질문을 참고해 질문 하나를 만들고, 현재 대기 중인 질문으로 저장합니다.</p></div>
+      <div class="lane"><h3>상위에서 채점 가능하다고 판단한 답변</h3><div class="flow"><span class="node work">답변 채점</span><span class="arrow">→</span><span class="node route">채점 기록 수로 분기</span></div><p class="note">Solar 구조화 출력의 1~5점, 잘한 점, 고칠 점을 검증하고 해당 질문·답변의 라운드 기록을 한 건 저장합니다. 그 질문의 답변 대기를 해제하고, 채점 기록 수를 완료 라운드로 봅니다.</p></div>
+      <div class="lane"><h3>채점 후 1~4라운드</h3><div class="flow"><span class="node work">질문 생성</span><span class="arrow">→</span><span class="node boundary">하위 END</span></div><p class="note">이번 피드백과 다음 질문 하나를 보여 줍니다.</p></div><div class="lane"><h3>채점 후 5라운드</h3><div class="flow"><span class="node report">최종 리포트 생성</span><span class="arrow">→</span><span class="node boundary">하위 END</span></div><p class="note">마지막 피드백과 최종 리포트를 보여 줍니다. 다섯 점수의 합은 최대 25점이며, 강점·약점·다음에 연습할 항목은 Solar 구조화 출력으로 받아 저장합니다.</p></div>
+      <div class="split"><h3>상위로 복귀</h3><div class="flow"><span class="node boundary">하위 END</span><span class="arrow">→</span><span class="node work">면접 하위 그래프에서 반환</span><span class="arrow">→</span><span class="node boundary">상위 END</span></div></div>
+    </section>
+    <section>
+      <h2>4. 답변 외 발화 · 상위 그래프</h2>
+      <p>모든 경로는 대화에 기록됩니다. 진행 중인 질문, 완료 라운드와 채점 기록을 유지합니다.</p>
+      <table>
+        <thead><tr><th scope="col">의도</th><th scope="col">경로</th><th scope="col">응답 내용</th></tr></thead>
+        <tbody>
+          <tr><td>결과 요청</td><td>결과 조회 → END</td><td>진행 중이면 완료·남은 라운드와 현재 점수 합, 완료 후에는 저장한 최종 리포트</td></tr>
+          <tr><td>면접관 변경 요청</td><td>변경 안내 → END</td><td>새 세션에서 다른 면접관을 고르도록 안내</td></tr>
+          <tr><td>잡담</td><td>잡담 응답 → END</td><td>짧게 답하고 진행 중이면 기존 질문으로 복귀 안내</td></tr>
+          <tr><td>불명확한 발화</td><td>추가 확인 → END</td><td>어떤 요청인지 다시 질문</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>세션 저장과 재개</h2>
+      <ul>
+        <li>SQLite 체크포인터가 세션 설정, 대화, 대기 중인 질문, 라운드별 채점 기록과 최종 리포트를 저장합니다. 상위에 체크포인터를 연결하고 하위 그래프가 상속받습니다. 여러 턴의 기록은 상위와 공유하는 상태에 둡니다.</li>
+        <li>Streamlit의 목록은 별도 테이블에서 읽습니다. 세션을 선택하면 저장된 질문과 대화를 먼저 표시하고, 다음 입력을 같은 <code>thread_id</code>의 새 턴으로 보냅니다.</li>
+        <li><code>END</code>는 한 턴의 종료입니다. 최종 리포트가 생기기 전에도 매번 턴은 끝나며 질문에 대한 입력을 기다릴 수 있습니다.</li>
+      </ul>
+      <p><a href="https://docs.langchain.com/oss/python/langgraph/checkpointers">LangGraph 체크포인터 문서</a> · <a href="https://docs.langchain.com/oss/python/langgraph/use-subgraphs">LangGraph 하위 그래프 문서</a></p>
+    </section>
+    <section>
+      <h2>장단점</h2>
+      <p><strong>장점</strong> 면접 흐름을 따로 확인하거나 여러 상위 흐름에서 재사용하기 쉽습니다.</p>
+      <p><strong>단점</strong> 호출 조건, 공통 상태와 체크포인터 상속까지 함께 확인해야 합니다.</p>
+    </section>
+  </main>
+</body>
+</html>
