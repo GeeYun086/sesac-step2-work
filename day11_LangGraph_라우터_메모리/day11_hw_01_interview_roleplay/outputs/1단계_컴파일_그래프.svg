@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="780" viewBox="0 0 1160 780" role="img" aria-labelledby="title description">
+  <title id="title">1단계 컴파일 그래프</title>
+  <desc id="description">StateGraph 컴파일 결과에서 추출한 노드와 엣지입니다. 답변 채점과 질문 생성은 자리 표시 노드이며, 답변 채점 뒤에는 END로 이어집니다.</desc>
+  <defs>
+    <marker id="arrow-setup" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10 Z" fill="#1E5C93" /></marker>
+    <marker id="arrow-chat" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10 Z" fill="#5D4B9C" /></marker>
+    <marker id="arrow-interview" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10 Z" fill="#137456" /></marker>
+    <marker id="arrow-notice" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10 Z" fill="#52687B" /></marker>
+  </defs>
+  <style>
+    text { font-family: "Malgun Gothic", "맑은 고딕", system-ui, sans-serif; fill: #142C43; }
+    .heading { font-size: 30px; font-weight: 750; }
+    .subheading { font-size: 15px; fill: #476075; }
+    .edges path { fill: none; stroke-width: 1.75px; stroke-linejoin: round; }
+    .edges text { stroke: #fff; stroke-width: 4px; paint-order: stroke; stroke-linejoin: round; }
+    .edge-label { font-size: 12.5px; font-weight: 650; text-anchor: middle; }
+    .nodes rect { stroke-width: 1.2px; }
+    .node-label { font-size: 15px; font-weight: 720; text-anchor: middle; }
+    .node-detail { font-size: 12px; fill: #435971; text-anchor: middle; }
+    .footer { font-size: 13px; fill: #476075; }
+  </style>
+  <rect width="1160" height="780" fill="#fff" />
+  <text class="heading" x="34" y="52">1단계 컴파일 그래프</text>
+  <text class="subheading" x="35" y="78">단일 StateGraph · Jev 발화 분류와 면접관 고르기</text>
+  <g class="edges">
+    <g data-from="START" data-to="세션 입력 확인" data-condition="새 세션">
+      <path d="M565 143 V163 H284 V192" stroke="#1E5C93" marker-end="url(#arrow-setup)" />
+      <text class="edge-label" x="342" y="151" fill="#1E5C93">새 세션</text>
+    </g>
+    <g data-from="START" data-to="발화 분류" data-condition="채팅 입력">
+      <path d="M565 143 V163 H635 V192" stroke="#5D4B9C" marker-end="url(#arrow-chat)" />
+      <text class="edge-label" x="669" y="175" fill="#5D4B9C">채팅 입력</text>
+    </g>
+    <g data-from="세션 입력 확인" data-to="면접관 고르기" data-condition="회사·직무 입력 확인">
+      <path d="M284 244 V290" stroke="#1E5C93" marker-end="url(#arrow-setup)" />
+      <text class="edge-label" x="354" y="269" fill="#1E5C93">회사·직무 입력 확인</text>
+    </g>
+    <g data-from="세션 입력 확인" data-to="입력 보완 안내" data-condition="회사·직무 누락">
+      <path d="M209 218 H94 V290" stroke="#52687B" marker-end="url(#arrow-notice)" />
+      <text class="edge-label" x="148" y="206" fill="#52687B">회사·직무 누락</text>
+    </g>
+    <g data-from="면접관 고르기" data-to="세션 확정" data-condition="면접관 선택 확정">
+      <path d="M284 342 V388" stroke="#1E5C93" marker-end="url(#arrow-setup)" />
+      <text class="edge-label" x="345" y="367" fill="#1E5C93">면접관 선택 확정</text>
+    </g>
+    <g data-from="면접관 고르기" data-to="입력 보완 안내" data-condition="선택 모호">
+      <path d="M209 316 H171.5" stroke="#52687B" marker-end="url(#arrow-notice)" />
+      <text class="edge-label" x="194" y="281" fill="#52687B">선택 모호</text>
+    </g>
+    <g data-from="입력 보완 안내" data-to="END">
+      <path d="M94 342 V396" stroke="#52687B" marker-end="url(#arrow-notice)" />
+
+    </g>
+    <g data-from="세션 확정" data-to="질문 생성">
+      <path d="M284 440 V570" stroke="#1E5C93" marker-end="url(#arrow-setup)" />
+
+    </g>
+    <g data-from="발화 분류" data-to="답변 상태 확인" data-condition="답변">
+      <path d="M635 244 V294" stroke="#5D4B9C" marker-end="url(#arrow-chat)" />
+      <text class="edge-label" x="665" y="270" fill="#5D4B9C">답변</text>
+    </g>
+    <g data-from="답변 상태 확인" data-to="면접 상태 안내" data-condition="채점할 질문 없음">
+      <path d="M547 320 H441 V374" stroke="#52687B" marker-end="url(#arrow-notice)" />
+      <text class="edge-label" x="490" y="307" fill="#52687B">채점할 질문 없음</text>
+    </g>
+    <g data-from="면접 상태 안내" data-to="END">
+      <path d="M441 426 V448" stroke="#52687B" marker-end="url(#arrow-notice)" />
+
+    </g>
+    <g data-from="답변 상태 확인" data-to="답변 채점" data-condition="채점할 질문 있음">
+      <path d="M635 346 V402" stroke="#137456" marker-end="url(#arrow-interview)" />
+      <text class="edge-label" x="702" y="373" fill="#137456">채점할 질문 있음</text>
+    </g>
+    <g data-from="질문 생성" data-to="END">
+      <path d="M284 622 V660 H460 V688" stroke="#137456" marker-end="url(#arrow-interview)" />
+
+    </g>
+    <g data-from="발화 분류" data-to="결과 조회" data-condition="결과 요청">
+      <path d="M721 218 H770 V288 H865" stroke="#5D4B9C" marker-end="url(#arrow-chat)" />
+      <text class="edge-label" x="816" y="275" fill="#5D4B9C">결과 요청</text>
+    </g>
+    <g data-from="발화 분류" data-to="변경 안내" data-condition="면접관 변경 요청">
+      <path d="M721 218 H770 V378 H865" stroke="#5D4B9C" marker-end="url(#arrow-chat)" />
+      <text class="edge-label" x="815" y="362" fill="#5D4B9C">면접관 변경 요청</text>
+    </g>
+    <g data-from="발화 분류" data-to="잡담 응답" data-condition="잡담">
+      <path d="M721 218 H770 V468 H865" stroke="#5D4B9C" marker-end="url(#arrow-chat)" />
+      <text class="edge-label" x="815" y="455" fill="#5D4B9C">잡담</text>
+    </g>
+    <g data-from="발화 분류" data-to="추가 확인" data-condition="불명확한 발화">
+      <path d="M721 218 H770 V558 H865" stroke="#5D4B9C" marker-end="url(#arrow-chat)" />
+      <text class="edge-label" x="817" y="545" fill="#5D4B9C">불명확한 발화</text>
+    </g>
+    <g data-from="결과 조회" data-to="END">
+      <path d="M1045 288 H1093 V678 H1000" stroke="#52687B" marker-end="url(#arrow-notice)" />
+
+    </g>
+    <g data-from="변경 안내" data-to="END">
+      <path d="M1045 378 H1093 V678 H1000" stroke="#52687B" marker-end="url(#arrow-notice)" />
+
+    </g>
+    <g data-from="잡담 응답" data-to="END">
+      <path d="M1045 468 H1093 V678 H1000" stroke="#52687B" marker-end="url(#arrow-notice)" />
+
+    </g>
+    <g data-from="추가 확인" data-to="END">
+      <path d="M1045 558 H1093 V678 H1000" stroke="#52687B" marker-end="url(#arrow-notice)" />
+
+    </g>
+  <g data-from="답변 채점" data-to="END"><path d="M635 454 V660 H460 V688" stroke="#137456" marker-end="url(#arrow-interview)" /></g></g>
+  <g class="nodes">
+    <g data-node="START" transform="translate(565 124)">
+      <rect x="-52" y="-19" width="104" height="38" rx="18" fill="#E7EEF7" stroke="#263F56" />
+      <text class="node-label" y="5">START</text>
+
+    </g>
+    <g data-node="세션 입력 확인" transform="translate(284 218)">
+      <rect x="-75" y="-26" width="150" height="52" rx="10" fill="#EDF5FE" stroke="#1E5C93" />
+      <text class="node-label" y="-3">세션 입력 확인</text>
+      <text class="node-detail" y="15">회사와 직무 확인</text>
+    </g>
+    <g data-node="면접관 고르기" transform="translate(284 316)">
+      <rect x="-75" y="-26" width="150" height="52" rx="10" fill="#EDF5FE" stroke="#1E5C93" />
+      <text class="node-label" y="-3">면접관 고르기</text>
+      <text class="node-detail" y="15">Jev Choice</text>
+    </g>
+    <g data-node="세션 확정" transform="translate(284 414)">
+      <rect x="-75" y="-26" width="150" height="52" rx="10" fill="#EDF5FE" stroke="#1E5C93" />
+      <text class="node-label" y="-3">세션 확정</text>
+      <text class="node-detail" y="15">세션 설정 확정</text>
+    </g>
+    <g data-node="입력 보완 안내" transform="translate(94 316)">
+      <rect x="-77.5" y="-26" width="155" height="52" rx="10" fill="#F0F4F7" stroke="#52687B" />
+      <text class="node-label" y="-3">입력 보완 안내</text>
+      <text class="node-detail" y="15">다시 입력 안내</text>
+    </g>
+    <g data-node="END" transform="translate(94 414)">
+      <rect x="-43" y="-18" width="86" height="36" rx="18" fill="#E7EEF7" stroke="#263F56" />
+      <text class="node-label" y="5">END</text>
+
+    </g>
+    <g data-node="발화 분류" transform="translate(635 218)">
+      <rect x="-86" y="-26" width="172" height="52" rx="10" fill="#F2EFFE" stroke="#5D4B9C" />
+      <text class="node-label" y="-3">발화 분류</text>
+      <text class="node-detail" y="15">Jev Choice</text>
+    </g>
+    <g data-node="답변 상태 확인" transform="translate(635 320)">
+      <rect x="-88" y="-26" width="176" height="52" rx="10" fill="#F2EFFE" stroke="#5D4B9C" />
+      <text class="node-label" y="-3">답변 상태 확인</text>
+      <text class="node-detail" y="15">대기 중인 질문 확인</text>
+    </g>
+    <g data-node="면접 상태 안내" transform="translate(441 400)">
+      <rect x="-80" y="-26" width="160" height="52" rx="10" fill="#F0F4F7" stroke="#52687B" />
+      <text class="node-label" y="-3">면접 상태 안내</text>
+      <text class="node-detail" y="15">현재 상태 안내</text>
+    </g>
+    <g data-node="END" transform="translate(441 466)">
+      <rect x="-43" y="-18" width="86" height="36" rx="18" fill="#E7EEF7" stroke="#263F56" />
+      <text class="node-label" y="5">END</text>
+
+    </g>
+    <g data-node="답변 채점" transform="translate(635 428)">
+      <rect x="-87" y="-26" width="174" height="52" rx="10" fill="#E8F6EF" stroke="#137456" />
+      <text class="node-label" y="-3">답변 채점</text>
+      <text class="node-detail" y="15">1~5점 · 잘한 점 · 고칠 점</text>
+    </g>
+    <g data-node="질문 생성" transform="translate(284 596)">
+      <rect x="-92" y="-26" width="184" height="52" rx="10" fill="#E8F6EF" stroke="#137456" />
+      <text class="node-label" y="-3">질문 생성</text>
+      <text class="node-detail" y="15">첫 질문 또는 다음 질문</text>
+    </g>
+    <g data-node="END" transform="translate(460 706)">
+      <rect x="-45" y="-18" width="90" height="36" rx="18" fill="#E7EEF7" stroke="#263F56" />
+      <text class="node-label" y="5">END</text>
+
+    </g>
+    <g data-node="결과 조회" transform="translate(955 288)">
+      <rect x="-90" y="-26" width="180" height="52" rx="10" fill="#F0F4F7" stroke="#52687B" />
+      <text class="node-label" y="-3">결과 조회</text>
+      <text class="node-detail" y="15">진행 현황 / 저장 리포트</text>
+    </g>
+    <g data-node="변경 안내" transform="translate(955 378)">
+      <rect x="-90" y="-26" width="180" height="52" rx="10" fill="#F0F4F7" stroke="#52687B" />
+      <text class="node-label" y="-3">변경 안내</text>
+      <text class="node-detail" y="15">새 세션 안내</text>
+    </g>
+    <g data-node="잡담 응답" transform="translate(955 468)">
+      <rect x="-90" y="-26" width="180" height="52" rx="10" fill="#F0F4F7" stroke="#52687B" />
+      <text class="node-label" y="-3">잡담 응답</text>
+      <text class="node-detail" y="15">짧게 응답</text>
+    </g>
+    <g data-node="추가 확인" transform="translate(955 558)">
+      <rect x="-90" y="-26" width="180" height="52" rx="10" fill="#F0F4F7" stroke="#52687B" />
+      <text class="node-label" y="-3">추가 확인</text>
+      <text class="node-detail" y="15">의도를 다시 질문</text>
+    </g>
+    <g data-node="END" transform="translate(955 678)">
+      <rect x="-45" y="-18" width="90" height="36" rx="18" fill="#E7EEF7" stroke="#263F56" />
+      <text class="node-label" y="5">END</text>
+
+    </g>
+  </g>
+  <path d="M34 745 H1126" stroke="#D6E0E8" />
+  <text class="footer" x="35" y="765">답변 채점은 자리 표시 노드입니다. 다음 질문과 최종 리포트는 이후 단계에서 연결합니다.</text>
+</svg>
