@@ -1,4 +1,4 @@
-"""면접 롤플레잉 1단계의 StateGraph와 콘솔 확인 예시."""
+"""면접 롤플레잉 2단계의 StateGraph와 콘솔 확인 예시."""
 
 import argparse
 import json
@@ -11,13 +11,23 @@ from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage
 from langchain_typesafe import Choice, ChoiceAnswer, TypeSafeClassifier
 from langchain_typesafe.client import TypeSafeError
+from langchain_upstage import ChatUpstage
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
+
+from interview_solar import (
+    MAX_ROUNDS,
+    Interviewer,
+    RoundResult,
+    SolarRequestError,
+    request_grade,
+    request_question,
+    round_focus,
+)
 
 HERE = Path(__file__).resolve().parent
 JEV_URL = "https://api.timelyrouter.ai"
 
-Interviewer = Literal["기술", "인성", "압박"]
 InterviewerChoice = Literal["기술", "인성", "압박", "선택 불명확"]
 Intent = Literal["답변", "결과 요청", "면접관 변경 요청", "잡담", "불명확한 발화"]
 
@@ -29,7 +39,8 @@ class InterviewState(TypedDict):
     job_role: NotRequired[str]
     interviewer_choice: NotRequired[InterviewerChoice]
     interviewer: NotRequired[Interviewer]
-    current_question: NotRequired[str]
+    current_question: NotRequired[str | None]
+    round_results: NotRequired[list[RoundResult]]
     intent: NotRequired[Intent]
     intent_probabilities: NotRequired[dict[str, float]]
     interviewer_probabilities: NotRequired[dict[str, float]]
@@ -73,8 +84,6 @@ INTENT_ROUTES = {
     "불명확한 발화": "추가 확인",
 }
 PLACEHOLDER_REPLIES = {
-    "질문 생성": "[질문 생성 자리 표시] 면접관을 확정했어요.",
-    "답변 채점": "[답변 채점 자리 표시] 답변을 받았어요.",
     "면접 상태 안내": "[면접 상태 안내 자리 표시] 지금은 대기 중인 질문이 없어요.",
     "결과 조회": "[결과 조회 자리 표시] 결과 요청을 받았어요.",
     "변경 안내": "[변경 안내 자리 표시] 새 세션에서 다른 면접관을 골라 주세요.",
@@ -88,13 +97,29 @@ class ChoiceRequestError(RuntimeError):
 
 
 @cache
-def load_jev() -> TypeSafeClassifier:
+def load_project_env() -> None:
     root = next(folder for folder in HERE.parents if (folder / "pyproject.toml").is_file())
     load_dotenv(root / ".env", override=True)
+
+
+@cache
+def load_jev() -> TypeSafeClassifier:
+    load_project_env()
     api_key = os.environ.get("TIMELY_API_KEY")
     if not api_key:
         raise ChoiceRequestError("TIMELY_API_KEY를 실행 환경에서 찾을 수 없어요.")
     return TypeSafeClassifier(model="jev", api_key=api_key, base_url=JEV_URL, timeout=12)
+
+
+@cache
+def load_solar() -> ChatUpstage:
+    load_project_env()
+    api_key = os.environ.get("UPSTAGE_API_KEY")
+    if not api_key:
+        raise SolarRequestError("UPSTAGE_API_KEY를 실행 환경에서 찾을 수 없어요.")
+    return ChatUpstage(
+        model="solar-mini-4-5", api_key=api_key, temperature=0, timeout=25, max_retries=0
+    )
 
 
 def ask_choice(
@@ -155,7 +180,11 @@ def confirm_session(state: InterviewState) -> dict[str, object]:
     choice = state.get("interviewer_choice")
     if choice not in INTERVIEWERS:
         raise ValueError("면접관을 확정하기 전에 유효한 선택이 필요해요.")
-    return {"interviewer": cast(Interviewer, choice)}
+    return {
+        "interviewer": cast(Interviewer, choice),
+        "current_question": None,
+        "round_results": [],
+    }
 
 
 def request_session_input(state: InterviewState) -> dict[str, object]:
@@ -216,9 +245,9 @@ def route_intent(state: InterviewState) -> Intent:
 
 def check_answer_state(state: InterviewState) -> dict[str, object]:
     """답변 경로에서 공백뿐인 질문도 없는 것으로 처리한다."""
-    question = state.get("current_question", "")
-    if question != question.strip():
-        return {"current_question": question.strip()}
+    question = state.get("current_question")
+    if question is not None and not question.strip():
+        return {"current_question": None}
     return {}
 
 
@@ -226,11 +255,76 @@ def route_answer(state: InterviewState) -> str:
     return "채점할 질문 있음" if state.get("current_question") else "채점할 질문 없음"
 
 
+def generate_question(
+    state: InterviewState, *, solar: ChatUpstage | None = None
+) -> dict[str, object]:
+    history = state.get("round_results", [])
+    if state.get("current_question") or len(history) >= MAX_ROUNDS:
+        return {}
+    try:
+        question = request_question(
+            solar if solar is not None else load_solar(),
+            company=state["company"],
+            job_role=state["job_role"],
+            interviewer=state["interviewer"],
+            round_no=len(history) + 1,
+            history=history,
+        )
+    except SolarRequestError as error:
+        return {"messages": [AIMessage(content=f"질문을 만들지 못했어요. {error}")]}
+
+    return {"current_question": question, "messages": [AIMessage(content=question)]}
+
+
+def grade_answer(
+    state: InterviewState, *, solar: ChatUpstage | None = None
+) -> dict[str, object]:
+    question = state.get("current_question")
+    history = state.get("round_results", [])
+    if not question or len(history) >= MAX_ROUNDS:
+        return {}
+    answer = latest_user_text(state)
+    try:
+        grade = request_grade(solar if solar is not None else load_solar(), question=question, answer=answer)
+    except SolarRequestError as error:
+        return {"messages": [AIMessage(content=f"채점을 완료하지 못했어요. {error}")]}
+
+    round_no = len(history) + 1
+    record: RoundResult = {
+        "round_no": round_no,
+        "focus": round_focus(state["interviewer"], round_no),
+        "question": question,
+        "answer": answer,
+        "score": grade.score,
+        "strength": grade.strength,
+        "improvement": grade.improvement,
+    }
+    feedback = (
+        f"{round_no}라운드 피드백\n"
+        f"점수: {grade.score}/5\n"
+        f"잘한 점: {grade.strength}\n"
+        f"고칠 점: {grade.improvement}"
+    )
+    return {
+        "round_results": [*history, record],
+        "current_question": None,
+        "messages": [AIMessage(content=feedback)],
+    }
+
+
+def route_after_grade(state: InterviewState) -> str:
+    if state.get("current_question"):
+        return "채점 실패"
+    if len(state.get("round_results", [])) >= MAX_ROUNDS:
+        return "5라운드 완료"
+    return "1~4라운드 완료"
+
+
 def placeholder(_state: InterviewState, *, reply: str) -> dict[str, object]:
     return {"messages": [AIMessage(content=reply)]}
 
 
-def build_graph(jev: TypeSafeClassifier | None = None):
+def build_graph(jev: TypeSafeClassifier | None = None, solar: ChatUpstage | None = None):
     builder = StateGraph(InterviewState)
     builder.add_node("세션 입력 확인", validate_session_input)
     builder.add_node("면접관 고르기", partial(choose_interviewer, jev=jev))
@@ -238,6 +332,8 @@ def build_graph(jev: TypeSafeClassifier | None = None):
     builder.add_node("입력 보완 안내", request_session_input)
     builder.add_node("발화 분류", partial(classify_utterance, jev=jev))
     builder.add_node("답변 상태 확인", check_answer_state)
+    builder.add_node("질문 생성", partial(generate_question, solar=solar))
+    builder.add_node("답변 채점", partial(grade_answer, solar=solar))
     for name, reply in PLACEHOLDER_REPLIES.items():
         builder.add_node(name, partial(placeholder, reply=reply))
 
@@ -258,6 +354,11 @@ def build_graph(jev: TypeSafeClassifier | None = None):
         "답변 상태 확인", route_answer,
         {"채점할 질문 있음": "답변 채점", "채점할 질문 없음": "면접 상태 안내"},
     )
+    builder.add_conditional_edges(
+        "답변 채점", route_after_grade,
+        {"채점 실패": END, "5라운드 완료": END, "1~4라운드 완료": "질문 생성"},
+    )
+    builder.add_edge("질문 생성", END)
 
     builder.add_edge("입력 보완 안내", END)
     for name in PLACEHOLDER_REPLIES:
@@ -275,7 +376,7 @@ def new_session_input(company: str, job_role: str, text: str) -> InterviewState:
 
 
 def chat_input(session: InterviewState, text: str) -> InterviewState:
-    # 1단계에서는 저장소 대신 이전 실행에서 받은 상태를 이어 전달한다.
+    # 체크포인터를 연결하기 전에는 이전 실행의 상태를 이어 전달한다.
     return {
         **session,
         "event": "chat",
@@ -285,6 +386,7 @@ def chat_input(session: InterviewState, text: str) -> InterviewState:
 
 def trace_turn(graph, inputs: InterviewState) -> tuple[InterviewState, dict]:
     visited = []
+    new_messages = []
     final_state = inputs
     decision = {}
     for part in graph.stream(inputs, stream_mode=["updates", "values"], version="v2"):
@@ -293,6 +395,8 @@ def trace_turn(graph, inputs: InterviewState) -> tuple[InterviewState, dict]:
         elif part["type"] == "updates":
             for name, update in part["data"].items():
                 visited.append(name)
+                if update:
+                    new_messages.extend(message.content for message in update.get("messages", []))
                 if name == "발화 분류":
                     decision = {
                         "choice": update["intent"],
@@ -304,20 +408,27 @@ def trace_turn(graph, inputs: InterviewState) -> tuple[InterviewState, dict]:
                         "probabilities": update["interviewer_probabilities"],
                     }
 
+    rounds = final_state.get("round_results", [])
     return final_state, {
         "입력": latest_user_text(inputs),
         "choice": decision.get("choice"),
         "probabilities": decision.get("probabilities"),
         "지난 노드": visited,
+        "새 메시지": new_messages,
         "State의 면접관": final_state.get("interviewer"),
+        "State의 완료 라운드": len(rounds),
+        "State의 대기 라운드": len(rounds) + 1 if final_state.get("current_question") else None,
+        "State의 라운드별 점수": [
+            {"라운드": result["round_no"], "점수": result["score"]} for result in rounds
+        ],
     }
 
 
 def save_compiled_diagram(graph) -> Path:
-    path = HERE / "outputs" / "1단계_컴파일_그래프.md"
+    path = HERE / "outputs" / "2단계_컴파일_그래프.md"
     mermaid = graph.get_graph().draw_mermaid()
     path.write_text(
-        "# 1단계 컴파일 그래프\n\n"
+        "# 2단계 컴파일 그래프\n\n"
         "`interview_graph.py`에서 컴파일한 StateGraph가 내보낸 Mermaid 그림입니다.\n\n"
         f"```mermaid\n{mermaid.rstrip()}\n```\n",
         encoding="utf-8",
@@ -326,35 +437,30 @@ def save_compiled_diagram(graph) -> Path:
 
 
 def run_demo(graph) -> None:
-    company = "새싹테크"
-    job_role = "백엔드 개발자"
+    company = "네이버"
+    job_role = "검색 백엔드 개발자"
     session, result = trace_turn(
         graph, new_session_input(company, job_role, "압박 면접으로 할래")
     )
-    print(json.dumps({"회사": company, "직무": job_role, "새 세션": result}, ensure_ascii=False))
+    print(json.dumps({"회사": company, "직무": job_role, "새 세션": result}, ensure_ascii=False), flush=True)
     if not session.get("interviewer"):
         raise ChoiceRequestError("예시 입력에서 면접관을 확정하지 못했어요.")
 
-    # 각 유형을 동일한 초기 질문과 면접관으로 비교한다.
-    session["current_question"] = "팀에서 예상치 못한 갈등을 어떻게 해결했나요?"
-    for text in (
-        "잘 모르겠습니다",
-        "결과 보여 줘",
-        "인성 면접관으로 바꿔 줘",
-        "오늘 날씨 어때",
-        "그거 해 줘",
-    ):
-        _, result = trace_turn(graph, chat_input(session, text))
-        print(json.dumps(result, ensure_ascii=False))
-
-    for company_input, selection in (("", "압박 면접으로 할래"), (company, ""), (company, "오늘 날씨 어때")):
-        _, result = trace_turn(graph, new_session_input(company_input, job_role, selection))
-        print(json.dumps({"회사 입력": company_input, "보완 경로": result}, ensure_ascii=False))
+    while session.get("current_question"):
+        print(f"질문: {session['current_question']}", flush=True)
+        try:
+            text = input("답변을 입력하세요 (빈 줄은 종료): ")
+        except EOFError:
+            break
+        if not text.strip():
+            break
+        session, result = trace_turn(graph, chat_input(session, text))
+        print(json.dumps(result, ensure_ascii=False), flush=True)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--diagram-only", action="store_true", help="Jev 호출 없이 컴파일 구조도만 저장")
+    parser.add_argument("--diagram-only", action="store_true", help="모델 호출 없이 컴파일 구조도만 저장")
     args = parser.parse_args()
     graph = build_graph()
     print(f"컴파일 구조도: {save_compiled_diagram(graph)}")
