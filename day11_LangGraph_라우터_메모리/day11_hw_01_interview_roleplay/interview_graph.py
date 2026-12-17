@@ -9,9 +9,11 @@ from typing import Annotated, Literal, NotRequired, TypedDict, cast
 
 from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.runnables import RunnableConfig
 from langchain_typesafe import Choice, ChoiceAnswer, TypeSafeClassifier
 from langchain_typesafe.client import TypeSafeError
 from langchain_upstage import ChatUpstage
+from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 
@@ -437,7 +439,12 @@ def placeholder(_state: InterviewState, *, reply: str) -> dict[str, object]:
     return {"messages": [AIMessage(content=reply)]}
 
 
-def build_graph(jev: TypeSafeClassifier | None = None, solar: ChatUpstage | None = None):
+def build_graph(
+    jev: TypeSafeClassifier | None = None,
+    solar: ChatUpstage | None = None,
+    *,
+    checkpointer: BaseCheckpointSaver | None = None,
+):
     builder = StateGraph(InterviewState)
     builder.add_node("세션 입력 확인", validate_session_input)
     builder.add_node("면접관 고르기", partial(choose_interviewer, jev=jev))
@@ -486,7 +493,7 @@ def build_graph(jev: TypeSafeClassifier | None = None, solar: ChatUpstage | None
 
     for name in ("입력 보완 안내", "질문 생성", "최종 리포트 생성", "면접 상태 안내", "변경 안내", *PLACEHOLDER_REPLIES):
         builder.add_edge(name, END)
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)
 
 
 def new_session_input(company: str, job_role: str, text: str) -> InterviewState:
@@ -507,12 +514,14 @@ def chat_input(session: InterviewState, text: str) -> InterviewState:
     }
 
 
-def trace_turn(graph, inputs: InterviewState) -> tuple[InterviewState, dict]:
+def trace_turn(
+    graph, inputs: InterviewState, config: RunnableConfig | None = None
+) -> tuple[InterviewState, dict]:
     visited = []
     new_messages = []
     final_state = inputs
     decision = {}
-    for part in graph.stream(inputs, stream_mode=["updates", "values"], version="v2"):
+    for part in graph.stream(inputs, config, stream_mode=["updates", "values"], version="v2"):
         if part["type"] == "values":
             final_state = part["data"]
         elif part["type"] == "updates":
