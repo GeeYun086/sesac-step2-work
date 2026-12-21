@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import sys
 from pathlib import Path
 
 from dotenv import get_key
@@ -37,12 +38,17 @@ async def main():
         tools = await group.list_tools()
         names = [tool.name for tool in tools]
         print("[도구 목록]", flush=True)
-        for name in names:
-            print(name, flush=True)
+        for tool in tools:
+            annotations = tool.annotations
+            read_only = annotations.read_only_hint if annotations else None
+            destructive = annotations.destructive_hint if annotations else None
+            print(f"{tool.name}\t{read_only}\t{destructive}", flush=True)
         assert any(name.startswith("assistant_") for name in names)
         assert any(name.startswith("discord_") for name in names)
         assert all(name.startswith(("assistant_", "discord_")) for name in names)
         print(f"\n서버 접두사 확인: 통과 ({len(names)}개)", flush=True)
+        if "--tools-only" in sys.argv:
+            return
 
         print("\n[텍스트 채널 이름과 ID]", flush=True)
         info = await group.call_tool("discord_discord_get_server_info", {"guildId": GUILD_ID})
