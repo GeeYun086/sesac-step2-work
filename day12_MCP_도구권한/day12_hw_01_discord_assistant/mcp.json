@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "assistant": {
+      "command": "uv",
+      "args": ["run", "python", "assistant_server.py"]
+    },
+    "discord": {
+      "command": "npx.cmd",
+      "args": ["-y", "mcp-discord@1.5.4"]
+    }
+  }
+}
