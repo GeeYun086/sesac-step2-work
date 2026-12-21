@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7185a0"/></marker></defs>
+<rect width="900" height="480" fill="#f6f8fc"/>
+<path d="M450 85 L450 125" fill="none" stroke="#7185a0" stroke-width="2" marker-end="url(#a)"/>
+<path d="M450 175 L730 250" fill="none" stroke="#7185a0" stroke-width="2" marker-end="url(#a)"/>
+<path d="M450 175 L450 250" fill="none" stroke="#7185a0" stroke-width="2" marker-end="url(#a)"/>
+<path d="M450 175 L170 250" fill="none" stroke="#7185a0" stroke-width="2" marker-end="url(#a)"/>
+<path d="M730 300 L450 395" fill="none" stroke="#7185a0" stroke-width="2" marker-end="url(#a)"/>
+<path d="M450 300 L450 395" fill="none" stroke="#7185a0" stroke-width="2" marker-end="url(#a)"/>
+<path d="M170 300 L450 395" fill="none" stroke="#7185a0" stroke-width="2" marker-end="url(#a)"/>
+<rect x="350" y="35" width="200" height="50" rx="14" fill="#ffffff" stroke="#7185a0" stroke-width="2"/><text x="450" y="67" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="19" fill="#20324d">START</text>
+<rect x="350" y="125" width="200" height="50" rx="14" fill="#ffffff" stroke="#7185a0" stroke-width="2"/><text x="450" y="157" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="19" fill="#20324d">분류</text>
+<rect x="70" y="250" width="200" height="50" rx="14" fill="#ffffff" stroke="#7185a0" stroke-width="2"/><text x="170" y="282" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="19" fill="#20324d">할 일·일정</text>
+<rect x="350" y="250" width="200" height="50" rx="14" fill="#ffffff" stroke="#7185a0" stroke-width="2"/><text x="450" y="282" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="19" fill="#20324d">디스코드</text>
+<rect x="630" y="250" width="200" height="50" rx="14" fill="#ffffff" stroke="#7185a0" stroke-width="2"/><text x="730" y="282" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="19" fill="#20324d">일반 대화</text>
+<rect x="350" y="395" width="200" height="50" rx="14" fill="#ffffff" stroke="#7185a0" stroke-width="2"/><text x="450" y="427" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="19" fill="#20324d">END</text>
+</svg>
