@@ -54,7 +54,7 @@ def weather_by_date(start: date, end: date, tool_results: list[dict]) -> dict[st
     return days
 
 
-def validate_itinerary(answer: str, places: list[dict], weather: dict[str, str]) -> list[str]:
+def validate_itinerary(answer: str, places: list[dict], weather: dict[str, str], indoor_requested: bool = True) -> list[str]:
     """날짜와 장소가 검증된 입력에 맞고 날씨 조건을 지키는지 검사합니다."""
     try:
         days = parse_object(answer)["days"]
@@ -81,7 +81,7 @@ def validate_itinerary(answer: str, places: list[dict], weather: dict[str, str])
             errors.append(f"{day_date}: 검증되지 않은 장소가 있습니다.")
         if len(names) > 3 or len(names) != len(set(names)):
             errors.append(f"{day_date}: 중복 없이 장소를 최대 3개까지 배치하세요.")
-        if weather[day_date] != "dry" and names:
+        if indoor_requested and weather[day_date] == "wet" and names:
             errors.append(f"{day_date}: 비·눈이 오거나 예보가 없어 확인된 실내 활동이 필요합니다.")
         if weather[day_date] == "dry" and allowed and not names:
             errors.append(f"{day_date}: 비·눈이 없고 후보가 있지만 일정이 비었습니다.")
