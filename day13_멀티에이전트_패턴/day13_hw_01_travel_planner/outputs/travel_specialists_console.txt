@@ -1,0 +1,342 @@
+
+=== 날씨 ===
+??:
+기준일은 2026-12-22입니다. 이번 주 금요일인 2026-12-25부터 2026-12-27까지 2박 3일 도쿄 여행을 갑니다. 항공권 제외 예산은 800,000원입니다. 비가 오는 날은 실내 위주로 일정을 짜 주세요.
+
+?? ??: get_forecast {"city": "Tokyo", "start_date": "2026-12-25", "end_date": "2026-12-27"}
+
+?? ?? (get_forecast, ?? ID: call_b59f0113396043fc8d4652be):
+도쿄(도쿄 도, 일본) 날씨 예보, 출처 Open-Meteo, 받은 날 2026-12-22
+2026-12-25: 약한 이슬비(비나 눈 옴), 최고 11.0도, 최저 5.1도, 강수 확률 67%, 강수량 1.3mm
+2026-12-26: 약한 눈(비나 눈 옴), 최고 7.0도, 최저 0.1도, 강수 확률 50%, 강수량 1.8mm
+2026-12-27: 흐림(비나 눈 없음), 최고 5.0도, 최저 -3.2도, 강수 확률 9%, 강수량 0.0mm
+
+?? ??:
+도쿄(도쿄 도, 일본) 2026-12-25~27 예보입니다. 출처: Open-Meteo, 조회일: 2026-12-22.
+
+- **2026-12-25(금)**: 약한 이슬비(비나 눈 옴), 최고 11.0°C / 최저 5.1°C, 강수 확률 67%, 강수량 1.3mm
+- **2026-12-26(토)**: 약한 눈(비나 눈 옴), 최고 7.0°C / 최저 0.1°C, 강수 확률 50%, 강수량 1.8mm
+- **2026-12-27(일)**: 흐림(비나 눈 없음), 최고 5.0°C / 최저 -3.2°C, 강수 확률 9%, 강수량 0.0mm
+
+비가 오는 12월 25일과 26일은 실내 위주로 일정을 짜시면 되고, 27일은 흐리지만 강수 가능성이 낮아 야외 일정도 가능합니다. 다만 구체적인 일정 추천은 요청하지 않으셔서 날씨 정보만 전달드립니다.
+
+=== 환율·예산 ===
+??:
+기준일은 2026-12-22입니다. 이번 주 금요일인 2026-12-25부터 2026-12-27까지 2박 3일 도쿄 여행을 갑니다. 항공권 제외 예산은 800,000원입니다. 비가 오는 날은 실내 위주로 일정을 짜 주세요. 원화를 일본 엔으로 환산해 주세요.
+
+?? ??: convert_currency {"amount": 800000, "from_currency": "KRW", "to_currency": "JPY"}
+
+?? ?? (convert_currency, ?? ID: call_dfa1137fc22d4792984401e4):
+800,000 KRW = 96,976 JPY (환율 1 KRW = 0.12122 JPY, 2026-12-21 기준, 유럽중앙은행(ECB) 기준 환율, Frankfurter 로 받음)
+
+?? ??:
+원화 800,000원을 일본 엔으로 환산했습니다.
+
+- **입력 금액:** 800,000 KRW
+- **적용 환율:** 1 KRW = 0.12122 JPY
+- **기준일:** 2026-12-21 (유럽중앙은행(ECB) 기준 환율, 영업일에만 발표되어 오늘보다 하루 늦을 수 있음)
+- **환산 결과:** 96,976 JPY
+- **출처:** 유럽중앙은행(ECB) 기준 환율
+
+참고로, 숙소비나 식비 등 항목별 비용은 주어지지 않아 임의로 배정하지 않았습니다. 항목별 예산 배분이 필요하시면 각 항목의 금액을 알려 주세요. 또한 여행 일정이나 날씨 관련 추천은 요청하지 않으셔서 제공하지 않았습니다.
+
+=== 여행지 ===
+??:
+기준일은 2026-12-22입니다. 이번 주 금요일인 2026-12-25부터 2026-12-27까지 2박 3일 도쿄 여행을 갑니다. 항공권 제외 예산은 800,000원입니다. 비가 오는 날은 실내 위주로 일정을 짜 주세요.
+
+날씨 담당자의 답변:
+도쿄(도쿄 도, 일본) 2026-12-25~27 예보입니다. 출처: Open-Meteo, 조회일: 2026-12-22.
+
+- **2026-12-25(금)**: 약한 이슬비(비나 눈 옴), 최고 11.0°C / 최저 5.1°C, 강수 확률 67%, 강수량 1.3mm
+- **2026-12-26(토)**: 약한 눈(비나 눈 옴), 최고 7.0°C / 최저 0.1°C, 강수 확률 50%, 강수량 1.8mm
+- **2026-12-27(일)**: 흐림(비나 눈 없음), 최고 5.0°C / 최저 -3.2°C, 강수 확률 9%, 강수량 0.0mm
+
+비가 오는 12월 25일과 26일은 실내 위주로 일정을 짜시면 되고, 27일은 흐리지만 강수 가능성이 낮아 야외 일정도 가능합니다. 다만 구체적인 일정 추천은 요청하지 않으셔서 날씨 정보만 전달드립니다.
+
+환율·예산 담당자의 답변:
+원화 800,000원을 일본 엔으로 환산했습니다.
+
+- **입력 금액:** 800,000 KRW
+- **적용 환율:** 1 KRW = 0.12122 JPY
+- **기준일:** 2026-12-21 (유럽중앙은행(ECB) 기준 환율, 영업일에만 발표되어 오늘보다 하루 늦을 수 있음)
+- **환산 결과:** 96,976 JPY
+- **출처:** 유럽중앙은행(ECB) 기준 환율
+
+참고로, 숙소비나 식비 등 항목별 비용은 주어지지 않아 임의로 배정하지 않았습니다. 항목별 예산 배분이 필요하시면 각 항목의 금액을 알려 주세요. 또한 여행 일정이나 날씨 관련 추천은 요청하지 않으셔서 제공하지 않았습니다.
+
+?? ??: travel_guide {"city": "Tokyo", "section": "See"}
+
+?? ??: travel_guide {"city": "Tokyo", "section": "Do"}
+
+?? ??: travel_guide {"city": "Tokyo", "section": "Eat"}
+
+?? ??: travel_guide {"city": "Tokyo", "section": "Sleep"}
+
+?? ?? (travel_guide, ?? ID: call_32d18b0b6b8b4f54a54d60c4):
+출처: Wikivoyage 'Tokyo' 글의 See 절(CC BY-SA, 앞 2500자)
+Tokyo has a vast array of sights, but the first items on the agenda of most visitors are the temples of Asakusa, the gardens of the Imperial Palace (in Chiyoda) and the Meiji Shrine (明治神宮 Meiji-jingū, in Harajuku).
+Tokyo has many commercial centres for shopping, eating and simply wandering around for experiencing the modern Japanese urban phenomenon. Each of these areas have unique characteristics, such as dazzling Shinjuku, youthful Shibuya and upmarket Ginza. These areas are bustling throughout the day, but they really come to life in the evenings.
+If you are looking for a viewing platform, Tokyo has plenty of options:
+
+The Tokyo SkyTree is Tokyo's latest attraction in Sumida, not to mention it's also the third-tallest structure in the world at 634 m above the ground. However, its location away from downtown means the view is a distant jumble of buildings.
+The more familiar Tokyo Tower in Minato is still around, and it is not as expensive as the latter and newest rival, but neither is the view as good as some alternatives.
+
+For a view that is light on your wallet, head to the Tokyo Metropolitan Government Center (in effect, Tokyo's City Hall) in Shinjuku. Its twin towers have viewing platforms that are absolutely free, and offer a great view over Tokyo and beyond.
+Another equally light-on-your-wallet option is the Carrot Tower in Setagaya, just 3.2 km west of Shibuya Station. It has a restaurant on the 26th floor with views to the west and south (Yokohama) — the views can be enjoyed without having to eat at the restaurant.
+Tokyo City View in Roppongi has an observation deck with great views of Tokyo Bay and downtown Tokyo including the nearby Tokyo Tower — admission is a steep ¥1,800-2,300 though, but includes admission to the Mori Art Museum.
+The Rainbow Bridge linking Tokyo to Odaiba is another good option, if you don't mind traffic noise and smell. The bridge's pedestrian walkways (open until 20:00) are free, and the night-time view across Tokyo Bay is impressive. Odaiba Rainbow Bus starting at Shinagawa and Tamachi stations is a cheap way (\220) to enjoy the view.
+The Bunkyo Civic Center next to the Tokyo Dome in Bunkyo, dubbed by one newspaper as a "colossal Pez candy dispenser", has a free observation deck on the 25th floor offering an iconic view of Shinjuku against Mount Fuji on a clear day.
+The city is dotted with museums, large and small, which center on every possible interest from pens to antique clocks to traditional and modern arts. Many of
+
+?? ?? (travel_guide, ?? ID: call_14758c17d97a49559e7c8a65):
+출처: Wikivoyage 'Tokyo' 글의 Do 절(CC BY-SA, 앞 2500자)
+See the tuna auction at the Toyosu Market and eat a sushi breakfast at the former Tsukiji Fish Market.
+Take a boat ride on the Sumida River from Asakusa.
+Lose yourself in the dazzling neon jungle outside major train stations in the evenings. Shibuya and east Shinjuku at night can make Times Square or Piccadilly Circus look rural in comparison — it has to be seen to be believed.
+Enjoy a soak in a local "sento" or public bath. Or one of the onsen theme parks such as LaQua at the Tokyo Dome (Bunkyo).
+Go to an amusement park such as Tokyo Disney Resort, which consists of Tokyo Disneyland and Tokyo DisneySea which are Asia's most visited (in Urayasu City Chiba) and second most visited theme parks respectively, or the more Japanese Sanrio Puroland (in Tama), home to more Hello Kitties than you can imagine.
+Join and bar hop or pub crawl along with events groups in Roppongi,
+Check out the hip and young crowd at Harajuku's Takeshita-Dori (Takeshita Street) or the more grown up Omotesando.
+In the spring, take a boatride in Kichijoji's lovely Inokashira Park, and afterwards visit the Ghibli Studios Museum (well known for their amazing movies, like Spirited Away, and Princess Mononoke), but you will need to buy tickets for these in advance at a Lawson convenience store.
+Take the Yurikamome elevated train across the bay bridge from Shimbashi station to the bayside Odaiba district, and startle at the scenery including a giant Unicorn Gundam robot statue.
+Watch a baseball game, namely the Yomiuri Giants at the Tokyo Dome, or the Tokyo Yakult Swallows at Jingu Stadium. Nearby Chiba hosts the Chiba Lotte Marines.
+Take a stroll through the Imperial Palace's East Gardens (open to the public daily at 09:00, except Fridays and Mondays).
+Have a picnic in a park during the cherry blossom (Sakura). Unfortunately Sakura only lasts for about 10-14 days in Spring. But be warned, parks are usually very crowded during this time.
+Join a local for a short lunch or dinner homestay with Nagomi Visit's home visit program or participate in their cooking classes.
+Raising a glass in this colourful nightlife at Shinjuku district.
+Joining the Harajuku's eccentric fashion tribes as they shop.
+Losing yourself in the vestiges of the old area Yanesen (Yanaka-Nezu-Sendagi).
+Akihabara — Venturing into the belly of pop culture beast.
+
+
+=== Festivals ===
+Sanja Matsuri (三社祭), third weekend in May. Tokyo's largest festival, held near Sensoji Temple in Asakusa, this three-day extravaganza sees up to 2 mil
+
+?? ?? (travel_guide, ?? ID: call_872f7e331bee4d0e935366eb):
+출처: Wikivoyage 'Tokyo' 글의 Eat 절(CC BY-SA, 앞 2500자)
+Visitors from Western countries may be surprised to find that despite its justified reputation for being an expensive city, eating out in Tokyo can be surprisingly affordable. While fine dining establishments in Tokyo can be some of the most expensive in the world, at the budget end of the spectrum, it is fairly easy to find a basic rice or noodle joint serving up meals starting from ¥400; a price that is unmatched even by McDonald's or other fast food chains in the West.
+Tokyo has a large quantity and variety of food. Department stores have food halls, typically in the basement, with food which is comparable to top delicatessans in other world cities (though mostly Japanese and Japanized foreign food). Some basements of train stations have supermarkets with free taste testers. It's a great way to sample some of the strange dishes they have for free.
+Tokyo has a large number of restaurants, so see the main Japan guide for the types of food you will encounter and some popular chains. Menus are often posted outside, so you can check the prices. Some shops have the famous plastic food in their front windows. Don't hesitate to drag the waiting staff out to the front to point at what you want. Always carry cash. Many restaurants will not accept credit cards.
+Tokyo has tens of thousands of restaurants representing many cuisines in the world, though sometimes adjusted for local tastes, but it also offers a few unique local specialties. Within Japan, Tokyo cuisine is best known for 3 dishes: sushi, tempura, and unagi (freshwater eel). Nigirizushi (fish pressed onto rice), known around the world simply as "sushi," in fact originates from Tokyo, and within Japan is known as Edo-mae zushi (Edo-style sushi). Another is monjayaki (もんじゃ焼き), a gooey, cabbage-filled version of okonomiyaki that uses a very thin batter to achieve a sticky, caramelized consistency. It is originally from the Tsukishima area of Chuo and today there are many restaurants near Asakusa offering monjayaki.
+
+
+=== Budget ===
+
+Go to a convenience store (konbini), there is one on every second corner. Really, the options may surprise you. You can get rice balls (onigiri), bread-rolls, salads, prepared foods (like nikuman and oden), and drinks (both hot and cold) for ¥100-150, bentō lunch boxes for around ¥500 and sandwiches for ¥250-350. At most convenience stores, microwaves are available to heat up your food for no additional cost. Supermarkets (sūpā) are usually cheaper and offer a wider choice, but 
+
+?? ?? (travel_guide, ?? ID: call_a1b042b0b44f4b4eab77eb32):
+출처: Wikivoyage 'Tokyo' 글의 Sleep 절(CC BY-SA, 앞 2500자)
+There are thousands of hotels in the Tokyo area, ranging from cheap to very expensive. They are distributed throughout the city, with some of the high end and the low end almost everywhere. Many Western-style hotels, especially those affiliated with American hotel chains, have English-speaking staff.
+Long a great deal by world standards, Tokyo hotel prices have skyrocketed since Japan's post-COVID opening in 2022 due to the ongoing tourist boom plus inflation. Anything under ¥10,000 is cheap (and usually for a reason), cramped business hotels are ¥20,000 and up, and luxury accommodation can easily go over ¥100,000/night.
+For long-term accommodation, be prepared to splurge as Tokyo's real estate prices are among the highest in the world, and apartments in the area are typically very cramped. Many locals actually live in the neighbouring cities and commute to Tokyo for work every day due to the astronomical rents in Tokyo, and one-way commuting times can often last more than 2 hours.
+
+
+=== Budget ===
+Much of Tokyo's budget accommodation can be found in the Taito area, especially Asakusa and Ueno. Beware that many have curfew times around 22:00 to 23:00, so double-check if you plan to party all night.
+Capsule hotels are generally the cheapest option. They may be reluctant to play host to foreigners as there are quite a few rules of behavior which may be difficult to explain; see the Japan article for the full scoop. Most capsule hotels are men-only. Akihabara Capsule Inn is among the very few to have women-only floors.
+See Japan#Last resorts for a run-down of emergency options like all night internet cafes (manga kissa), karaoke boxes, camping in parks, etc.
+
+
+=== Mid-range ===
+There is a wide range of choices in hotels while at Tokyo, most of the hotels are rated 3 stars or more. In Tokyo, as in most Japanese cities, the most common mid-range option is a business hotel. The rooms are usually tiny, but they are near stations and rates start from around ¥15000. Staff may speak minimal English, but it's not too hard to figure out. These are the best options for solo travelers. Affordable chains found throughout Tokyo include Tokyu Stay, which offers free internet access and breakfast, Toyoko Inn, Chisun and Sunroute.
+Tokyo has some self-proclaimed ryokan (Japanese inns) that cater largely to foreign tourists, mostly concentrated around Ueno and Asakusa. While not as opulent as the real thing, they offer a sample of Japanese home life at affordable rates.
+Japan'
+
+?? ??:
+## 도쿄 2박 3일(2026-12-25~27) 참고 정보
+
+**예산:** 800,000원 ≈ 96,976엔 (1 KRW = 0.12122 JPY, 2026-12-21 ECB 기준). 숙소비·식비 등 항목별 배분은 주어지지 않아 임의로 나누지 않았습니다.
+
+**날씨(Open-Meteo, 2026-12-22 조회):**
+- 12/25(금): 약한 이슬비, 11.0°C/5.1°C, 강수 확률 67%, 1.3mm
+- 12/26(토): 약한 눈, 7.0°C/0.1°C, 강수 확률 50%, 1.8mm
+- 12/27(일): 흐림, 5.0°C/-3.2°C, 강수 확률 9%, 0.0mm
+
+### 12/25(금)·12/26(토) — 비/눈 예보, 실내 위주
+Wikivoyage 'Tokyo' Do 절에 나온 실내 활동 후보입니다.
+- **도요스 시장 참치 경매 관람 + 쓰키지 옛 시장에서 스시 아침 식사** (Do 절)
+- **도쿄돔의 온천 테마파크 라쿠아(LaQua)에서 온천욕** (Do 절)
+- **롯폰기에서 이벤트 그룹과 함께 바 호핑/펍 크롤** (Do 절)
+- **아키하바라 탐방** — 팝컬처 관련 실내 쇼핑·체험 성격 (Do 절)
+- **메이지 신궁(하라주쿠)** — 신사 관람이지만 야외 성격이 강하므로, 비/눈 예보일에는 실내 위주로 대체하거나 짧게 조정하는 편이 좋습니다. (See 절)
+
+실내 여부는 도구 결과에 명시되어 있지 않아, 위 활동들의 실내/야외 여부는 **확인되지 않았습니다**. 특히 시장·온천·바 호핑은 실내로 보이나, 이는 제가 확인한 정보가 아니라 일반적 추정입니다.
+
+### 12/27(일) — 흐림, 강수 가능성 낮음, 야외 가능
+- **아사쿠사 사찰(센소지)** — See 절의 대표 볼거리 (야외)
+- **황궁 동정원(Imperial Palace East Gardens)** — 매일 09:00 개방, 단 **금요일과 월요일 휴관**이므로 일요일 방문은 가능 (Do 절)
+- **메이지 신궁** (See 절)
+- **시부야·오모테산도·하라주쿠 다케시타 거리 산책** (Do 절)
+- **신주쿠·시부야 야경/네온 거리** — 저녁 번화가 (Do 절)
+- **전망대**: 도쿄도청 전망대(무료), 세타가야 캐럿 타워(레스토랑 26층, 식사 없이 전망 가능), 도쿄 시티 뷰(롯폰기, 입장료 ¥1,800~2,300, 모리 아트 미술관 포함) (See 절)
+
+전망대는 실내/실외 여부가 결과에 명시되지 않아 **확인되지 않았습니다**. 무료 전망대라는 점만 확인됩니다.
+
+### 먹거리
+- 도쿄 대표 음식: 스시(에도마에), 덴푸라, 장어(우나기), 몬자야키(쓰키시마·아사쿠사 일대) (Eat 절)
+- 예산형: 편의점 도시락 약 ¥500, 샌드위치 ¥250~350, 간편식 ¥100~150 수준 (Eat 절)
+- 백화점 지하 식품관, 역 지하 슈퍼마켓 시식 (Eat 절)
+- 많은 식당이 신용카드를 받지 않을 수 있어 **현금 소지**가 권장됩니다 (Eat 절)
+
+### 숙소
+- 도쿄 숙소는 저렴부터 고가까지 다양하며, 2022년 이후 가격이 크게 올랐다고 서술됨. ¥10,000 미만은 저렴한 편(보통 이유가 있음), 비즈니스 호텔은 ¥20,000 이상, 고급은 1박 ¥100,000 초과 가능 (Sleep 절)
+- 예산형 숙소는 **다이토 구(아사쿠사·우에노)** 에 많고, 일부는 22:00~23:00 통금 시간이 있으니 확인 필요 (Sleep 절)
+- 캡슐 호텔이 대체로 가장 저렴하나 외국인 규정이 까다로울 수 있고 대부분 남성 전용. **아카하바라 캡슐 인**은 여성 전용 층을 둔 드문 사례 (Sleep 절)
+- 중급 비즈니스 호텔: 도큐 스테이(무료 인터넷·조식), 도요코 인, 지순, 선루트 등, 역 근처·객실 협소·요금 약 ¥15,000부터 (Sleep 절)
+- 우에노·아사쿠사에는 비교적 저렴한 료칸 스타일 숙소가 있음 (Sleep 절)
+
+**주의:** 위 가격대는 Wikivoyage의 일반적 서술이며, 2026-12-25~27 실제 객실 요금이나 해당 날짜의 가용성은 확인되지 않았습니다. 또한 12/26은 최저 0.1°C로 추울 수 있어 방한 준비가 필요합니다.
+
+=== 일정표 ===
+??:
+원래 요청:
+기준일은 2026-12-22입니다. 이번 주 금요일인 2026-12-25부터 2026-12-27까지 2박 3일 도쿄 여행을 갑니다. 항공권 제외 예산은 800,000원입니다. 비가 오는 날은 실내 위주로 일정을 짜 주세요.
+
+날씨 담당자의 답변:
+도쿄(도쿄 도, 일본) 2026-12-25~27 예보입니다. 출처: Open-Meteo, 조회일: 2026-12-22.
+
+- **2026-12-25(금)**: 약한 이슬비(비나 눈 옴), 최고 11.0°C / 최저 5.1°C, 강수 확률 67%, 강수량 1.3mm
+- **2026-12-26(토)**: 약한 눈(비나 눈 옴), 최고 7.0°C / 최저 0.1°C, 강수 확률 50%, 강수량 1.8mm
+- **2026-12-27(일)**: 흐림(비나 눈 없음), 최고 5.0°C / 최저 -3.2°C, 강수 확률 9%, 강수량 0.0mm
+
+비가 오는 12월 25일과 26일은 실내 위주로 일정을 짜시면 되고, 27일은 흐리지만 강수 가능성이 낮아 야외 일정도 가능합니다. 다만 구체적인 일정 추천은 요청하지 않으셔서 날씨 정보만 전달드립니다.
+
+환율·예산 담당자의 답변:
+원화 800,000원을 일본 엔으로 환산했습니다.
+
+- **입력 금액:** 800,000 KRW
+- **적용 환율:** 1 KRW = 0.12122 JPY
+- **기준일:** 2026-12-21 (유럽중앙은행(ECB) 기준 환율, 영업일에만 발표되어 오늘보다 하루 늦을 수 있음)
+- **환산 결과:** 96,976 JPY
+- **출처:** 유럽중앙은행(ECB) 기준 환율
+
+참고로, 숙소비나 식비 등 항목별 비용은 주어지지 않아 임의로 배정하지 않았습니다. 항목별 예산 배분이 필요하시면 각 항목의 금액을 알려 주세요. 또한 여행 일정이나 날씨 관련 추천은 요청하지 않으셔서 제공하지 않았습니다.
+
+여행지 담당자의 답변:
+## 도쿄 2박 3일(2026-12-25~27) 참고 정보
+
+**예산:** 800,000원 ≈ 96,976엔 (1 KRW = 0.12122 JPY, 2026-12-21 ECB 기준). 숙소비·식비 등 항목별 배분은 주어지지 않아 임의로 나누지 않았습니다.
+
+**날씨(Open-Meteo, 2026-12-22 조회):**
+- 12/25(금): 약한 이슬비, 11.0°C/5.1°C, 강수 확률 67%, 1.3mm
+- 12/26(토): 약한 눈, 7.0°C/0.1°C, 강수 확률 50%, 1.8mm
+- 12/27(일): 흐림, 5.0°C/-3.2°C, 강수 확률 9%, 0.0mm
+
+### 12/25(금)·12/26(토) — 비/눈 예보, 실내 위주
+Wikivoyage 'Tokyo' Do 절에 나온 실내 활동 후보입니다.
+- **도요스 시장 참치 경매 관람 + 쓰키지 옛 시장에서 스시 아침 식사** (Do 절)
+- **도쿄돔의 온천 테마파크 라쿠아(LaQua)에서 온천욕** (Do 절)
+- **롯폰기에서 이벤트 그룹과 함께 바 호핑/펍 크롤** (Do 절)
+- **아키하바라 탐방** — 팝컬처 관련 실내 쇼핑·체험 성격 (Do 절)
+- **메이지 신궁(하라주쿠)** — 신사 관람이지만 야외 성격이 강하므로, 비/눈 예보일에는 실내 위주로 대체하거나 짧게 조정하는 편이 좋습니다. (See 절)
+
+실내 여부는 도구 결과에 명시되어 있지 않아, 위 활동들의 실내/야외 여부는 **확인되지 않았습니다**. 특히 시장·온천·바 호핑은 실내로 보이나, 이는 제가 확인한 정보가 아니라 일반적 추정입니다.
+
+### 12/27(일) — 흐림, 강수 가능성 낮음, 야외 가능
+- **아사쿠사 사찰(센소지)** — See 절의 대표 볼거리 (야외)
+- **황궁 동정원(Imperial Palace East Gardens)** — 매일 09:00 개방, 단 **금요일과 월요일 휴관**이므로 일요일 방문은 가능 (Do 절)
+- **메이지 신궁** (See 절)
+- **시부야·오모테산도·하라주쿠 다케시타 거리 산책** (Do 절)
+- **신주쿠·시부야 야경/네온 거리** — 저녁 번화가 (Do 절)
+- **전망대**: 도쿄도청 전망대(무료), 세타가야 캐럿 타워(레스토랑 26층, 식사 없이 전망 가능), 도쿄 시티 뷰(롯폰기, 입장료 ¥1,800~2,300, 모리 아트 미술관 포함) (See 절)
+
+전망대는 실내/실외 여부가 결과에 명시되지 않아 **확인되지 않았습니다**. 무료 전망대라는 점만 확인됩니다.
+
+### 먹거리
+- 도쿄 대표 음식: 스시(에도마에), 덴푸라, 장어(우나기), 몬자야키(쓰키시마·아사쿠사 일대) (Eat 절)
+- 예산형: 편의점 도시락 약 ¥500, 샌드위치 ¥250~350, 간편식 ¥100~150 수준 (Eat 절)
+- 백화점 지하 식품관, 역 지하 슈퍼마켓 시식 (Eat 절)
+- 많은 식당이 신용카드를 받지 않을 수 있어 **현금 소지**가 권장됩니다 (Eat 절)
+
+### 숙소
+- 도쿄 숙소는 저렴부터 고가까지 다양하며, 2022년 이후 가격이 크게 올랐다고 서술됨. ¥10,000 미만은 저렴한 편(보통 이유가 있음), 비즈니스 호텔은 ¥20,000 이상, 고급은 1박 ¥100,000 초과 가능 (Sleep 절)
+- 예산형 숙소는 **다이토 구(아사쿠사·우에노)** 에 많고, 일부는 22:00~23:00 통금 시간이 있으니 확인 필요 (Sleep 절)
+- 캡슐 호텔이 대체로 가장 저렴하나 외국인 규정이 까다로울 수 있고 대부분 남성 전용. **아카하바라 캡슐 인**은 여성 전용 층을 둔 드문 사례 (Sleep 절)
+- 중급 비즈니스 호텔: 도큐 스테이(무료 인터넷·조식), 도요코 인, 지순, 선루트 등, 역 근처·객실 협소·요금 약 ¥15,000부터 (Sleep 절)
+- 우에노·아사쿠사에는 비교적 저렴한 료칸 스타일 숙소가 있음 (Sleep 절)
+
+**주의:** 위 가격대는 Wikivoyage의 일반적 서술이며, 2026-12-25~27 실제 객실 요금이나 해당 날짜의 가용성은 확인되지 않았습니다. 또한 12/26은 최저 0.1°C로 추울 수 있어 방한 준비가 필요합니다.
+
+?? ??: ??
+
+?? ??:
+# 도쿄 2박 3일 일정표 (2026-12-25~27)
+
+**기준 정보**
+- 예산: 800,000원 ≈ 96,976엔 (1 KRW = 0.12122 JPY, 2026-12-21 ECB 기준)
+- 날씨(Open-Meteo, 2026-12-22 조회):
+  - 12/25(금): 약한 이슬비, 11.0°C/5.1°C, 강수 확률 67%, 1.3mm
+  - 12/26(토): 약한 눈, 7.0°C/0.1°C, 강수 확률 50%, 1.8mm
+  - 12/27(일): 흐림, 5.0°C/-3.2°C, 강수 확률 9%, 0.0mm
+- 숙소비·식비 등 항목별 비용은 주어지지 않아 임의로 배분하지 않았습니다. 아래 일정은 비용 미확인 상태의 동선 제안입니다.
+
+**중요 전제**
+- 아래 활동들의 실내/야외 여부는 전달받은 자료에서 **명시되지 않아 확인되지 않았습니다.** 시장·온천·바 호핑은 실내로 보이나 이는 일반적 추정이며 확인된 정보가 아닙니다. 전망대의 실내/실외 여부도 확인되지 않았습니다(무료라는 점만 확인됨).
+- 가격·예약·개장시간·실제 운영 여부는 전달받지 않아 임의로 만들지 않았습니다. 방문 전 확인이 필요합니다.
+- 12/26은 최저 0.1°C로 추울 수 있어 방한 준비가 필요합니다(자료 안내).
+
+---
+
+## 12/25(금) — 약한 이슬비, 실내 위주
+
+| 시간 | 일정 | 비고 |
+|---|---|---|
+| 오전 | 도착 후 숙소 이동·짐 보관 | 숙소 위치/체크인 시간은 미확인 |
+| 오전~점심 | 도요스 시장 참치 경매 관람 + 쓰키지 옛 시장에서 스시 아침 식사 | 경매 관람 관람 방식·시간, 스시 식당 영업/예약 여부는 미확인. 시장·식당의 실내 여부는 확인되지 않음 |
+| 오후 | 도쿄돔의 온천 테마파크 라쿠아(LaQua)에서 온천욕 | 온천 이용 조건(연령/복장/이용 시간 등)은 미확인 |
+| 저녁 | 롯폰기에서 이벤트 그룹과 함께 바 호핑/펍 크롤 | 그룹 구성·이벤트 참여 방식, 영업 여부 미확인. 바의 실내 여부는 확인되지 않음(실내로 추정) |
+| 밤 | 숙소 복귀 | 통금 등 숙소 규정은 숙소별 확인 필요 |
+
+- 비 예보(67%, 1.3mm)이므로 이동 시간을 여유 있게 잡고 우산을 준비하세요.
+- 메이지 신궁(하라주쿠)은 야외 성격이 강하다고 안내되어 있어 이 날은 제외했습니다.
+
+---
+
+## 12/26(토) — 약한 눈, 실내 위주
+
+| 시간 | 일정 | 비고 |
+|---|---|---|
+| 아침 | 아키하바라 탐방 — 팝컬처 관련 실내 쇼핑·체험 성격 | 개별 매장/체험의 실내 여부와 영업시간은 미확인 |
+| 낮 | (선택) 12/25과 동일하게 라쿠아 온천 등 실내 활동 후보 활용 가능 | 라쿠아 운영 여부·이용 가능 시간은 미확인 |
+| 저녁 | 롯폰기 바 호핑/펍 크롤 또는 아키하바라 중심 저녁 | 식당/바의 영업·현금 결제 여부는 미확인 |
+| 밤 | 숙소 복귀 | 0.1°C 근처 추위 대비 |
+
+- 눈 예보(50%, 1.8mm)이므로 야외 이동은 최소화하고, 이동 전 교통·야외 노출 시간을 확인하세요.
+- 메이지 신궁 등 야외 성격이 강한 일정은 이 날도 제외했습니다.
+
+---
+
+## 12/27(일) — 흐림, 강수 가능성 낮음(9%, 0.0mm), 야외 가능
+
+| 시간 | 일정 | 비고 |
+|---|---|---|
+| 오전 | 아사쿠사 사찰(센소지) | 야외 성격(자료 표기). 개장/관람 시간은 미확인 |
+| 오전~낮 | 황궁 동정원(Imperial Palace East Gardens) | 매일 09:00 개방, 금요일·월요일 휴관이므로 일요일 방문 가능(자료 기준). 실제 개방/입장 조건은 방문 전 확인 필요 |
+| 점심 | 아사쿠사 일대 몬자야키 등 도쿄 대표 음식 고려 | 식당 영업/가격/예약 여부 미확인. 많은 식당이 신용카드를 받지 않을 수 있어 현금 소지 권장(자료 안내) |
+| 오후 | 시부야·오모테산도·하라주쿠 다케시타 거리 산책 | 야외 산책 성격. 혼잡도/영업 미확인 |
+| 저녁 | 신주쿠·시부야 야경/네온 거리 | 야외 번화가 성격. 전망대를 원할 경우 아래 참고 |
+| 밤 | 숙소 복귀 후 종료 | — |
+
+- 야외 일정 중심이지만 기온이 5.0°C/-3.2°C로 낮으므로 방한이 필요합니다.
+- 전망대 옵션: 도쿄도청 전망대(무료), 세타가야 캐럿 타워(레스토랑 26층, 식사 없이 전망 가능), 도쿄 시티 뷰(롯폰기, 입장료 ¥1,800~2,300, 모리 아트 미술관 포함). 단 실내/실외 여부는 확인되지 않았고, 요금·운영시간·예약 여부는 미확인입니다. 무료라는 점만 확인됩니다.
+- 메이지 신궁은 이 날 선택 가능하나 야외 성격입니다.
+
+---
+
+## 예산·결제 관련 확인 사항
+- 총 예산 800,000원 ≈ 96,976엔은 항공권 제외 기준입니다.
+- 숙소비·식비·입장료·교통비의 항목별 금액은 주어지지 않아 임의 배분하지 않았습니다. 실제 예산 배분을 위해 각 항목 금액을 알려 주세요.
+- 자료상 참고 가격대(일반 서술이며 2026-12-25~27 실제 요금·가용성 미확인): 비즈니스 호텔 약 ¥15,000부터, ¥10,000 미만은 저렴한 편(보통 이유 있음), 고급은 1박 ¥100,000 초과 가능. 편의점 도시락 약 ¥500, 샌드위치 ¥250~350, 간편식 ¥100~150 수준.
+- 많은 식당이 신용카드를 받지 않을 수 있어 현금 소지가 권장됩니다.
+
+## 추가 확인 필요
+1. 숙소 위치·요금·체크인/체크아웃 시간·통금 여부(다이토 구 일부 숙소는 22:00~23:00 통금 가능성 안내)
+2. 도요스 시장 참치 경매 관람 가능 시간/방식, 쓰키지 옛 시장 스시 식당 영업·예약
+3. 라쿠아 온천 이용 조건·운영 시간
+4. 롯폰기 바 호핑 이벤트 참여 방식·인원·비용
+5. 아키하바라 방문 매장/체험의 실내 여부와 영업시간
+6. 센소지·황궁 동정원 실제 개방/입장 조건(동정원은 일요일 방문 가능하다는 자료 기준이나 재확인 권장)
+7. 전망대별 운영시간·요금·실내/실외 여부(도쿄 시티 뷰 입장료 ¥1,800~2,300은 자료 기준)
+8. 12/25~27 실제 날씨 변동 가능성(예보는 2026-12-22 조회 기준)
+
+??: C:\Users\HOME\Desktop\sesac\sesac-step2-practice\내작업\day13_멀티에이전트_패턴\day13_hw_01_travel_planner\outputs\travel_specialists.json
